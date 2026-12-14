@@ -8,13 +8,15 @@ import {Grid} from '@mantine/core';
 type EventGeneralInformationProps = RequiredInformationProps;
 
 export function EventGeneralInformation(props: Readonly<EventGeneralInformationProps>): JSX.Element {
-	return <>
-		<EventActionPageTitle title={'event.wizard.step.general.description'}/>
+	return (
+		<>
+			<EventActionPageTitle title={'event.wizard.step.general.description'} />
 
-		<Grid rowGap={'sm'}>
-			<RequiredInformation canRevokeShareable={props.canRevokeShareable}/>
-			<EventTypeMask/>
-			<EventMisc/>
-		</Grid>
-	</>;
+			<Grid rowGap={'sm'}>
+				<RequiredInformation canRevokeShareable={props.canRevokeShareable} />
+				<EventTypeMask />
+				<EventMisc />
+			</Grid>
+		</>
+	);
 }

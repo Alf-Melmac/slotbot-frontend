@@ -31,11 +31,11 @@ function replaceNullWith<T>(obj: T, keys: Array<keyof T>, replacement: unknown):
  */
 export function replaceBooleanStringWithBoolean<T>(obj: T, key: keyof T): T {
 	if (obj[key] === 'true') {
-		// @ts-ignore Caller should know what he is doing
+		// @ts-expect-error Caller should know what he is doing
 		obj[key] = true;
 	}
 	if (obj[key] === 'false') {
-		// @ts-ignore Caller should know what he is doing
+		// @ts-expect-error Caller should know what he is doing
 		obj[key] = false;
 	}
 	return obj;

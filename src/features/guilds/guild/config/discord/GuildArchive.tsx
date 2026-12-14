@@ -31,26 +31,39 @@ export function GuildArchive(props: Readonly<GuildConfigDto>): JSX.Element {
 	}, [archive]);
 
 	const integrationQuery = useGuildDiscordConfig();
-	if (integrationQuery.isError) return <TextInput label={<T k={'guild.config.archive.label'}/>}
-													error={<T k={'guild.config.archive.loadingError'}/>}
-													disabled value={archive ?? '—'}/>;
-	if (integrationQuery.isLoading || !integrationQuery.data) return <Skeleton width={'100%'} height={60.8}/>;
+	if (integrationQuery.isError)
+		return (
+			<TextInput
+				label={<T k={'guild.config.archive.label'} />}
+				error={<T k={'guild.config.archive.loadingError'} />}
+				disabled
+				value={archive ?? '—'}
+			/>
+		);
+	if (integrationQuery.isLoading || !integrationQuery.data) return <Skeleton width={'100%'} height={60.8} />;
 	const {categories} = integrationQuery.data;
 
 	return (
-		<Select label={<T k={'guild.config.archive.label'}/>} placeholder={t('guild.config.archive.select')}
-				clearable searchable value={archive} onChange={setArchive}
-				error={archive && !categories.some(category => category.textChannels
-					.some(textChannel => textChannel.id === archive))
+		<Select
+			label={<T k={'guild.config.archive.label'} />}
+			placeholder={t('guild.config.archive.select')}
+			clearable
+			searchable
+			value={archive}
+			onChange={setArchive}
+			error={
+				archive &&
+				!categories.some((category) => category.textChannels.some((textChannel) => textChannel.id === archive))
 					? t('guild.config.archive.error')
-					: undefined}
-				data={categories.map(category => ({
-					group: category.name,
-					items: category.textChannels.map(textChannel => ({
-						value: textChannel.id,
-						label: `# ${textChannel.name}`,
-					})),
-				}))}
+					: undefined
+			}
+			data={categories.map((category) => ({
+				group: category.name,
+				items: category.textChannels.map((textChannel) => ({
+					value: textChannel.id,
+					label: `# ${textChannel.name}`,
+				})),
+			}))}
 		/>
 	);
 }

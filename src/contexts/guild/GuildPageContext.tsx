@@ -3,7 +3,7 @@ import {createContext, JSX, PropsWithChildren, useContext, useMemo} from 'react'
 type GuildPage = {
 	guildId: string;
 	isAdmin: boolean;
-}
+};
 
 const GuildPageContext = createContext<GuildPage | undefined>(undefined);
 

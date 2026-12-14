@@ -6,10 +6,10 @@
 version: 2
 updates:
   # Enable version updates for npm
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: 'npm'
+    directory: '/'
     schedule:
-      interval: "daily"
+      interval: 'daily'
     cooldown:
       default-days: 14
     open-pull-requests-limit: 10
@@ -18,24 +18,24 @@ updates:
     groups:
       mantine:
         patterns:
-          - "@mantine/*"
+          - '@mantine/*'
       fontawesome:
         patterns:
-          - "@fortawesome/*"
+          - '@fortawesome/*'
         exclude-patterns:
-          - "@fortawesome/react-fontawesome"
+          - '@fortawesome/react-fontawesome'
       fullcalendar:
         patterns:
-          - "@fullcalendar/*"
+          - '@fullcalendar/*'
       tiptap:
         patterns:
-          - "@tiptap/*"
+          - '@tiptap/*'
     ignore:
-      - dependency-name: "@tanstack/react-query" # Spams too much
-      - dependency-name: "@tiptap/*" # Spams too much
+      - dependency-name: '@tanstack/react-query' # Spams too much
+      - dependency-name: '@tiptap/*' # Spams too much
 
   # Enable version updates for GitHub Actions
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: 'github-actions'
+    directory: '/'
     schedule:
-      interval: "weekly"
+      interval: 'weekly'

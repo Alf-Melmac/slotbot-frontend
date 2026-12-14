@@ -11,28 +11,21 @@ type TProps = {
 	 */
 	html?: boolean;
 } & (
-	{
-		count?: TranslationOptions['count'];
-		countAsArgs?: never;
-	}
-	|
-	{
-		count: number;
-		countAsArgs?: TranslationOptions['countAsArgs']
-	}
-	);
+	| {
+			count?: TranslationOptions['count'];
+			countAsArgs?: never;
+	  }
+	| {
+			count: number;
+			countAsArgs?: TranslationOptions['countAsArgs'];
+	  }
+);
 
 export function T(props: Readonly<TProps>): JSX.Element {
 	const {k, args, count, countAsArgs, html} = props;
 	const {t} = useLanguage();
 
-	// @ts-ignore
+	// @ts-expect-error complicated typing
 	const text = t(k, {args, count, countAsArgs});
-	return <>
-		{html ?
-			<Text dangerouslySetInnerHTML={{__html: text}}/>
-			:
-			text
-		}
-	</>;
+	return <>{html ? <Text dangerouslySetInnerHTML={{__html: text}} /> : text}</>;
 }

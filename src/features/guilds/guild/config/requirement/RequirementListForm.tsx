@@ -30,7 +30,7 @@ import {LooseKeys} from '../../../../../utils/typesHelper';
 type RequirementListFormProps = {
 	list?: RequirementListPostDto;
 	onSuccess: () => void;
-}
+};
 
 export function RequirementListForm(props: Readonly<RequirementListFormProps>): JSX.Element {
 	const {
@@ -89,74 +89,104 @@ export function RequirementListForm(props: Readonly<RequirementListFormProps>): 
 	});
 
 	const {t} = useLanguage();
-	return <form onSubmit={form.onSubmit((values) => mutate(values))}>
-		<Stack>
-			<TextInput label={<T k={'name'}/>} placeholder={t('guild.requirementList.name')} required
-					   {...form.getInputProps('name')} key={form.key('name')}/>
-			<Group>
-				<Tooltip label={<T k={'guild.requirementList.memberAssignable.tooltip'}/>} refProp={'rootRef'}>
-					<Checkbox label={<T k={'guild.requirementList.memberAssignable'}/>}
-							  {...form.getInputProps('memberAssignable', {type: 'checkbox'})}
-							  key={form.key('memberAssignable')}/>
-				</Tooltip>
-				<Tooltip label={<T k={'guild.requirementList.enforced.tooltip'}/>} refProp={'rootRef'}>
-					<Checkbox label={<T k={'guild.requirementList.enforced'}/>}
-							  {...form.getInputProps('enforced', {type: 'checkbox'})}
-							  key={form.key('enforced')}/>
-				</Tooltip>
-			</Group>
-			<Divider/>
-
-			<Stack gap={'xs'}>
-				{form.getValues().requirements.map((requirement, index) => (
-					<Group key={requirement.id} wrap={'nowrap'}>
-						<IconUploadFormInput
-							form={form} formPath={`requirements.${index}.icon`}
-							label={'icon'}
-							{...form.getInputProps(`requirements.${index}.icon`)}
-							key={form.key(`requirements.${index}.icon`)}
+	return (
+		<form onSubmit={form.onSubmit((values) => mutate(values))}>
+			<Stack>
+				<TextInput
+					label={<T k={'name'} />}
+					placeholder={t('guild.requirementList.name')}
+					required
+					{...form.getInputProps('name')}
+					key={form.key('name')}
+				/>
+				<Group>
+					<Tooltip label={<T k={'guild.requirementList.memberAssignable.tooltip'} />} refProp={'rootRef'}>
+						<Checkbox
+							label={<T k={'guild.requirementList.memberAssignable'} />}
+							{...form.getInputProps('memberAssignable', {type: 'checkbox'})}
+							key={form.key('memberAssignable')}
 						/>
-						{!!requirement.icon &&
-                            <IconUploadFormInput
-                                form={form} formPath={`requirements.${index}.iconLight`}
-                                label={'icon.light'}
-								{...form.getInputProps(`requirements.${index}.iconLight`)}
-                                key={form.key(`requirements.${index}.iconLight`)}
-                            />
+					</Tooltip>
+					<Tooltip label={<T k={'guild.requirementList.enforced.tooltip'} />} refProp={'rootRef'}>
+						<Checkbox
+							label={<T k={'guild.requirementList.enforced'} />}
+							{...form.getInputProps('enforced', {type: 'checkbox'})}
+							key={form.key('enforced')}
+						/>
+					</Tooltip>
+				</Group>
+				<Divider />
+
+				<Stack gap={'xs'}>
+					{form.getValues().requirements.map((requirement, index) => (
+						<Group key={requirement.id} wrap={'nowrap'}>
+							<IconUploadFormInput
+								form={form}
+								formPath={`requirements.${index}.icon`}
+								label={'icon'}
+								{...form.getInputProps(`requirements.${index}.icon`)}
+								key={form.key(`requirements.${index}.icon`)}
+							/>
+							{!!requirement.icon && (
+								<IconUploadFormInput
+									form={form}
+									formPath={`requirements.${index}.iconLight`}
+									label={'icon.light'}
+									{...form.getInputProps(`requirements.${index}.iconLight`)}
+									key={form.key(`requirements.${index}.iconLight`)}
+								/>
+							)}
+							<TextInput
+								label={<T k={'name'} />}
+								required
+								flex={1}
+								{...form.getInputProps(`requirements.${index}.name`)}
+								key={form.key(`requirements.${index}.name`)}
+							/>
+							<TextInput
+								label={<T k={'abbreviation'} />}
+								{...form.getInputProps(`requirements.${index}.abbreviation`)}
+								key={form.key(`requirements.${index}.abbreviation`)}
+							/>
+							<ActionIcon
+								color={'gray'}
+								variant={'subtle'}
+								size={'input-md'}
+								style={{alignSelf: 'flex-end'}}
+								onClick={() => form.removeListItem('requirements', index)}
+							>
+								<FontAwesomeIcon icon={faTrashCan} />
+							</ActionIcon>
+						</Group>
+					))}
+
+					<AddButton
+						label={'event.details.add'}
+						onClick={() =>
+							form.insertListItem('requirements', {
+								id: randomId(),
+								name: '',
+							})
 						}
-						<TextInput label={<T k={'name'}/>} required flex={1}
-								   {...form.getInputProps(`requirements.${index}.name`)}
-								   key={form.key(`requirements.${index}.name`)}/>
-						<TextInput label={<T k={'abbreviation'}/>}
-								   {...form.getInputProps(`requirements.${index}.abbreviation`)}
-								   key={form.key(`requirements.${index}.abbreviation`)}/>
-						<ActionIcon color={'gray'} variant={'subtle'} size={'input-md'} style={{alignSelf: 'flex-end'}}
-									onClick={() => form.removeListItem('requirements', index)}>
-							<FontAwesomeIcon icon={faTrashCan}/>
-						</ActionIcon>
-					</Group>
-				))}
+					/>
+				</Stack>
 
-				<AddButton label={'event.details.add'} onClick={() => form.insertListItem('requirements', {
-					id: randomId(),
-					name: '',
-				})}/>
+				<Button type={'submit'} disabled={!form.isDirty() || !form.isValid()} style={{alignSelf: 'end'}}>
+					<T k={'action.save'} />
+				</Button>
 			</Stack>
-
-			<Button type={'submit'} disabled={!form.isDirty() || !form.isValid()} style={{alignSelf: 'end'}}><T
-				k={'action.save'}/></Button>
-		</Stack>
-	</form>;
+		</form>
+	);
 }
 
 type IconUploadFormInputProps = {
 	form: UseFormReturnType<RequirementListPostDto>;
-	formPath: LooseKeys<RequirementListPostDto>,
+	formPath: LooseKeys<RequirementListPostDto>;
 	label: TextKey;
 	value?: string | null;
 	defaultValue?: string;
 	onChange?: (value: string | null) => void;
-}
+};
 
 function IconUploadFormInput(props: Readonly<IconUploadFormInputProps>): JSX.Element {
 	const {form, formPath, label, value, defaultValue, onChange, ...rest} = props;
@@ -177,10 +207,10 @@ function IconUploadFormInput(props: Readonly<IconUploadFormInputProps>): JSX.Ele
 	};
 	const {mutate, isPending} = useMutation<string, AxiosError, File>({
 		mutationFn: postImageFile,
-		onSuccess: fileUrl => {
+		onSuccess: (fileUrl) => {
 			handleChange(fileUrl);
 		},
-		onError: error => {
+		onError: (error) => {
 			form.setFieldError(formPath, error.message);
 		},
 	});
@@ -193,20 +223,24 @@ function IconUploadFormInput(props: Readonly<IconUploadFormInputProps>): JSX.Ele
 		enabled: !!_value,
 	});
 
-	return <FileInput label={<T k={label}/>}
-					  accept={'image/*'}
-					  value={_value === null ? undefined : data}
-					  valueComponent={RequirementImage}
-					  onChange={file => file ? mutate(file) : handleChange(null)}
-					  placeholder={<FontAwesomeIcon icon={faImage}/>}
-					  clearable
-					  disabled={isPending}
-					  {...rest}/>;
+	return (
+		<FileInput
+			label={<T k={label} />}
+			accept={'image/*'}
+			value={_value === null ? undefined : data}
+			valueComponent={RequirementImage}
+			onChange={(file) => (file ? mutate(file) : handleChange(null))}
+			placeholder={<FontAwesomeIcon icon={faImage} />}
+			clearable
+			disabled={isPending}
+			{...rest}
+		/>
+	);
 }
 
-function RequirementImage({value}: Readonly<{ value: null | File | File[] }>): JSX.Element {
+function RequirementImage({value}: Readonly<{value: null | File | File[]}>): JSX.Element {
 	if (value === null || Array.isArray(value)) {
 		return <></>;
 	}
-	return <Avatar size={'sm'} src={URL.createObjectURL(value)}/>;
+	return <Avatar size={'sm'} src={URL.createObjectURL(value)} />;
 }

@@ -21,8 +21,8 @@ import {EventDescriptionsForEdit} from './EventDescriptionsForEdit';
 
 type EventEditProps = EventPageParams & {
 	event: EventEditFormType;
-	permissions: Pick<EventEditDto, 'canRevokeShareable' | 'canUploadSlotlist'>
-}
+	permissions: Pick<EventEditDto, 'canRevokeShareable' | 'canUploadSlotlist'>;
+};
 
 export function EventEdit(props: Readonly<EventEditProps>): JSX.Element {
 	const {event, eventId} = props;
@@ -41,18 +41,25 @@ export function EventEdit(props: Readonly<EventEditProps>): JSX.Element {
 		},
 		{
 			title: 'action.edit',
-		}];
+		},
+	];
 
-	return <>
-		<Breadcrumb items={breadcrumbItems}/>
-		<CharacterCountCacheProvider>
-			<EventEditFormWrapper {...props}/>
-		</CharacterCountCacheProvider>
-	</>;
+	return (
+		<>
+			<Breadcrumb items={breadcrumbItems} />
+			<CharacterCountCacheProvider>
+				<EventEditFormWrapper {...props} />
+			</CharacterCountCacheProvider>
+		</>
+	);
 }
 
 function EventEditFormWrapper(props: Readonly<EventEditProps>): JSX.Element {
-	const {eventId, event, permissions: {canRevokeShareable, canUploadSlotlist}} = props;
+	const {
+		eventId,
+		event,
+		permissions: {canRevokeShareable, canUploadSlotlist},
+	} = props;
 	const {cacheRef} = useCharacterCountCache();
 
 	const form = useEventEditForm({
@@ -65,19 +72,19 @@ function EventEditFormWrapper(props: Readonly<EventEditProps>): JSX.Element {
 	const ownerGuild: EventEditDto['ownerGuild'] = (event as unknown as EventEditDto).ownerGuild;
 	return (
 		<EventEditProvider form={form} eventId={eventId} ownerGuild={ownerGuild}>
-			<EventGeneralInformation canRevokeShareable={canRevokeShareable}/>
+			<EventGeneralInformation canRevokeShareable={canRevokeShareable} />
 
-			<Divider my={'lg'}/>
+			<Divider my={'lg'} />
 
-			<EventDescriptionsForEdit/>
+			<EventDescriptionsForEdit />
 
-			<Divider my={'lg'}/>
+			<Divider my={'lg'} />
 
-			<EventDetailsPage/>
+			<EventDetailsPage />
 
-			<Divider my={'lg'}/>
+			<Divider my={'lg'} />
 
-			<EventSlotlist canUploadSlotlist={canUploadSlotlist}/>
+			<EventSlotlist canUploadSlotlist={canUploadSlotlist} />
 		</EventEditProvider>
 	);
 }

@@ -11,11 +11,13 @@ export function GuildConfigLoading(): JSX.Element {
 			<Text>Loading breadcrumb</Text>
 		</DelayedSkeleton>
 
-		<DelayedVisible component={Stack} gap={'lg'}>
-			<Box>
-				<Title order={1}><T k={'configuration'}/></Title>
-				<T k={'configuration.description'}/>
-			</Box>
+			<DelayedVisible component={Stack} gap={'lg'}>
+				<Box>
+					<Title order={1}>
+						<T k={'configuration'} />
+					</Title>
+					<T k={'configuration.description'} />
+				</Box>
 
 			{new Array(3).map((_, i) => (
 				<ConfigItemLoading key={i}/>
@@ -25,10 +27,16 @@ export function GuildConfigLoading(): JSX.Element {
 }
 
 function ConfigItemLoading(): JSX.Element {
-	return <Stack gap={'xs'}>
-		<Skeleton width={180}><Title order={2} size={'h3'}>Title</Title></Skeleton>
-		<Paper p={'md'} withBorder className={classes.card}>
-			<Skeleton height={250}/>
-		</Paper>
-	</Stack>;
+	return (
+		<Stack gap={'xs'}>
+			<Skeleton width={180}>
+				<Title order={2} size={'h3'}>
+					Title
+				</Title>
+			</Skeleton>
+			<Paper p={'md'} withBorder className={classes.card}>
+				<Skeleton height={250} />
+			</Paper>
+		</Stack>
+	);
 }

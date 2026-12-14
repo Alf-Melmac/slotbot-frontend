@@ -25,7 +25,8 @@ export const ImageFileHandler = FileHandler.configure({
 /**
  * RichTextEditor.Control button for uploading images
  */
-export function ImageUpload(): JSX.Element { /*TODO Mantine image update https://mantine.dev/x/tiptap/#image-upload*/
+export function ImageUpload(): JSX.Element {
+	/*TODO Mantine image update https://mantine.dev/x/tiptap/#image-upload*/
 	const {editor} = useRichTextEditorContext();
 	const fileInput = useRef<HTMLInputElement>(null);
 	const {t} = useLanguage();
@@ -36,11 +37,18 @@ export function ImageUpload(): JSX.Element { /*TODO Mantine image update https:/
 		uploadImages(files, editor);
 	}
 
-	return <RichTextEditor.Control onClick={() => fileInput.current?.click()} title={t('editor.control.image')}>
-		<FontAwesomeIcon icon={faImage} size={'xs'}/>
-		<input type={'file'} accept={'image/png, image/jpeg'} onChange={handleFileInput} style={{display: 'none'}}
-			   ref={fileInput}/>
-	</RichTextEditor.Control>;
+	return (
+		<RichTextEditor.Control onClick={() => fileInput.current?.click()} title={t('editor.control.image')}>
+			<FontAwesomeIcon icon={faImage} size={'xs'} />
+			<input
+				type={'file'}
+				accept={'image/png, image/jpeg'}
+				onChange={handleFileInput}
+				style={{display: 'none'}}
+				ref={fileInput}
+			/>
+		</RichTextEditor.Control>
+	);
 }
 
 /**

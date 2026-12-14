@@ -17,33 +17,48 @@ export type EventSlotlistProps = Pick<EventDetailsDto, 'id' | 'squadList' | 'req
  * Displays the slotlist inside the event details
  */
 export function EventSlotlist({id, squadList, requirements}: Readonly<EventSlotlistProps>): JSX.Element {
-	return <>
-		{requirements.length > 0 &&
-            <Alert variant={'outline'} color={'violet'} title={<T k={'slotlist.requirements'}/>}
-                   icon={<FontAwesomeIcon icon={faPuzzlePiece}/>} mb={'md'}>
-                <Box className={classes.requirementsContainer}>
-					{requirements.map((requirementList) => <Fragment key={requirementList.id}>
-						{requirementList.name}
-						<Requirements requirements={requirementList.requirements}/>
-					</Fragment>)}
-                </Box>
-            </Alert>
-		}
+	return (
+		<>
+			{requirements.length > 0 && (
+				<Alert
+					variant={'outline'}
+					color={'violet'}
+					title={<T k={'slotlist.requirements'} />}
+					icon={<FontAwesomeIcon icon={faPuzzlePiece} />}
+					mb={'md'}
+				>
+					<Box className={classes.requirementsContainer}>
+						{requirements.map((requirementList) => (
+							<Fragment key={requirementList.id}>
+								{requirementList.name}
+								<Requirements requirements={requirementList.requirements} />
+							</Fragment>
+						))}
+					</Box>
+				</Alert>
+			)}
 
-		{squadList.length === 0 && <Center><Text><T k={'slotlist.empty'}/></Text></Center>}
+			{squadList.length === 0 && (
+				<Center>
+					<Text>
+						<T k={'slotlist.empty'} />
+					</Text>
+				</Center>
+			)}
 
-		<EventDetailsSlotlistProvider eventId={id}>
-			{squadList.map((squad) => (
-				<Card mb={'md'} key={squad.id}>
-					<Group wrap={'nowrap'} gap={1}>
-						<Text>{squad.name}</Text>
-						<ReservedFor guild={squad.reservedFor}/>
-						<Required itemBefore={!!squad.reservedFor} requirementList={squad.requirements}/>
-					</Group>
+			<EventDetailsSlotlistProvider eventId={id}>
+				{squadList.map((squad) => (
+					<Card mb={'md'} key={squad.id}>
+						<Group wrap={'nowrap'} gap={1}>
+							<Text>{squad.name}</Text>
+							<ReservedFor guild={squad.reservedFor} />
+							<Required itemBefore={!!squad.reservedFor} requirementList={squad.requirements} />
+						</Group>
 
-					<Slots slots={squad.slotList}/>
-				</Card>
-			))}
-		</EventDetailsSlotlistProvider>
-	</>;
+						<Slots slots={squad.slotList} />
+					</Card>
+				))}
+			</EventDetailsSlotlistProvider>
+		</>
+	);
 }

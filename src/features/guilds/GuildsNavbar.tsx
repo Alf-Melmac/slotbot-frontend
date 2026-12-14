@@ -25,7 +25,7 @@ export function GuildsNavbar(props: Readonly<GuildsNavbarProps>): JSX.Element {
 
 	useEffect(() => {
 		if (!guildsQuery.isSuccess) return;
-		const actions = [...guildsQuery.data.active, ...guildsQuery.data.inactive].map(guild => {
+		const actions = [...guildsQuery.data.active, ...guildsQuery.data.inactive].map((guild) => {
 			return {
 				id: guild.id,
 				label: guild.groupIdentifier,
@@ -37,60 +37,78 @@ export function GuildsNavbar(props: Readonly<GuildsNavbarProps>): JSX.Element {
 		props.setActions(actions);
 	}, [guildsQuery.data]);
 
-	return <AppShell.Navbar p={'sm'} pt={NAV_HEIGHT / 3.33}>
-		<SearchControl/>
-		<ScrollArea>
-			{guildsQuery.isLoading ?
-				<>
-					<DelayedSkeleton width={'100%'} height={34} mt={'xs'}/>
-					<DelayedSkeleton width={'100%'} height={34} mt={'xs'}/>
-					<DelayedSkeleton width={'100%'} height={34} mt={'xs'}/>
-					<DelayedSkeleton width={'100%'} height={34} mt={'xs'}/>
-					<DelayedSkeleton width={'100%'} height={34} mt={'xs'}/>
-				</>
-				:
-				<>
-					{guildsQuery.data?.active.map(guild =>
-						<GuildButton key={guild.id} guild={guild} selectedGuildId={guildId}/>)}
-					{!!guildsQuery.data?.inactive.length &&
-						<Accordion mt={'xs'}>
-							<Accordion.Item value="inactive">
-								<Accordion.Control><T k={'guilds.inactive'}/></Accordion.Control>
-								<Accordion.Panel>
-									<Alert variant={'outline'} icon={<FontAwesomeIcon icon={faInfo}/>} color={'blue'}>
-										<T k={'guilds.inactive.description'}/>
-									</Alert>
-									{guildsQuery.data.inactive.map(guild =>
-										<GuildButton key={guild.id} guild={guild} selectedGuildId={guildId}/>)}
-								</Accordion.Panel>
-							</Accordion.Item>
-						</Accordion>
-					}
-				</>
-			}
-		</ScrollArea>
-	</AppShell.Navbar>;
+	return (
+		<AppShell.Navbar p={'sm'} pt={NAV_HEIGHT / 3.33}>
+			<SearchControl />
+			<ScrollArea>
+				{guildsQuery.isLoading ? (
+					<>
+						<DelayedSkeleton width={'100%'} height={34} mt={'xs'} />
+						<DelayedSkeleton width={'100%'} height={34} mt={'xs'} />
+						<DelayedSkeleton width={'100%'} height={34} mt={'xs'} />
+						<DelayedSkeleton width={'100%'} height={34} mt={'xs'} />
+						<DelayedSkeleton width={'100%'} height={34} mt={'xs'} />
+					</>
+				) : (
+					<>
+						{guildsQuery.data?.active.map((guild) => (
+							<GuildButton key={guild.id} guild={guild} selectedGuildId={guildId} />
+						))}
+						{!!guildsQuery.data?.inactive.length && (
+							<Accordion mt={'xs'}>
+								<Accordion.Item value={'inactive'}>
+									<Accordion.Control>
+										<T k={'guilds.inactive'} />
+									</Accordion.Control>
+									<Accordion.Panel>
+										<Alert variant={'outline'} icon={<FontAwesomeIcon icon={faInfo} />} color={'blue'}>
+											<T k={'guilds.inactive.description'} />
+										</Alert>
+										{guildsQuery.data.inactive.map((guild) => (
+											<GuildButton key={guild.id} guild={guild} selectedGuildId={guildId} />
+										))}
+									</Accordion.Panel>
+								</Accordion.Item>
+							</Accordion>
+						)}
+					</>
+				)}
+			</ScrollArea>
+		</AppShell.Navbar>
+	);
 }
 
 type GuildButtonProps = {
 	guild: GuildDto;
 	selectedGuildId?: GuildPageParams['guildId'];
-}
+};
 
 function GuildButton({guild, selectedGuildId}: Readonly<GuildButtonProps>): JSX.Element {
-	return <Button key={guild.id}
-				   variant={selectedGuildId === guild.id ? 'light' : 'subtle'}
-				   mt={'xs'} fullWidth justify={'flex-start'}
-				   className={classes.guildButton}
-				   leftSection={<Avatar src={guild.emojiUrl} classNames={{
-					   image: classes.guildAvatar,
-					   placeholder: classes.guildAvatarPlaceholder,
-				   }}
-										radius={0} size={34}>
-					   <FontAwesomeIcon icon={faPeopleGroup}/>
-				   </Avatar>}
-				   component={AnchorLink}
-				   to={`/guilds/${guild.id}`}>
-		{guild.groupIdentifier}
-	</Button>;
+	return (
+		<Button
+			key={guild.id}
+			variant={selectedGuildId === guild.id ? 'light' : 'subtle'}
+			mt={'xs'}
+			fullWidth
+			justify={'flex-start'}
+			className={classes.guildButton}
+			leftSection={
+				<Avatar
+					src={guild.emojiUrl}
+					classNames={{
+						image: classes.guildAvatar,
+						placeholder: classes.guildAvatarPlaceholder,
+					}}
+					radius={0}
+					size={34}
+				>
+					<FontAwesomeIcon icon={faPeopleGroup} />
+				</Avatar>
+			}
+			component={AnchorLink}
+			to={`/guilds/${guild.id}`}
+		>
+			{guild.groupIdentifier}
+		</Button>
+	);
 }

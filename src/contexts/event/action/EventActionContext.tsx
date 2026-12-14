@@ -3,7 +3,7 @@ import {createContext, JSX, PropsWithChildren, useContext, useMemo} from 'react'
 export type EventAction = {
 	editMode: boolean;
 	ownerGuild?: string;
-}
+};
 
 export function EventActionProvider(props: Readonly<PropsWithChildren<EventAction>>): JSX.Element {
 	const {editMode, ownerGuild, children} = props;

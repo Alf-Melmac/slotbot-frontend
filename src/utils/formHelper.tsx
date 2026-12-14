@@ -44,8 +44,10 @@ export function colorField(field: string): ReactNode {
  * Validates that the field contains a valid url
  */
 export function urlField(field: string): ReactNode {
-	return field !== '' && validate(!/^(https?|attachment):\/\/\S+$/.test(field), <T k={'validation.url'}/>,
-		() => maxLengthField(field, URL));
+	return (
+		field !== '' &&
+		validate(!/^(https?|attachment):\/\/\S+$/.test(field), <T k={'validation.url'} />, () => maxLengthField(field, URL))
+	);
 }
 
 export function validate(check: boolean, error: ReactNode, check2: (() => ReactNode) | null = null): ReactNode {

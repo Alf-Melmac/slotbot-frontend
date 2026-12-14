@@ -13,21 +13,25 @@ export default function Home(): JSX.Element {
 	const [opened, {toggle}] = useDisclosure(false);
 
 	return (
-		<Flex align={{base: 'center', sm: 'start'}} direction={{base: 'column-reverse', sm: 'row'}}
-			  gap={'md'} wrap={'wrap-reverse'}>
+		<Flex
+			align={{base: 'center', sm: 'start'}}
+			direction={{base: 'column-reverse', sm: 'row'}}
+			gap={'md'}
+			wrap={'wrap-reverse'}
+		>
 			<Stack className={classes.homeChild}>
-				{useCheckAccess(ApplicationRoles.ROLE_ADMIN) &&
-                    <>
-                        <AddButton label={'home.blog.add'} onClick={toggle}/>
-                        <Collapse expanded={opened}>
-                            <AddBlogPost onSuccess={toggle}/>
-                        </Collapse>
-                    </>
-				}
-				<HomeBlog/>
+				{useCheckAccess(ApplicationRoles.ROLE_ADMIN) && (
+					<>
+						<AddButton label={'home.blog.add'} onClick={toggle} />
+						<Collapse expanded={opened}>
+							<AddBlogPost onSuccess={toggle} />
+						</Collapse>
+					</>
+				)}
+				<HomeBlog />
 			</Stack>
 
-			<HomeEventList/>
+			<HomeEventList />
 		</Flex>
 	);
 }

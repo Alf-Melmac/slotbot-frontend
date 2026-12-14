@@ -36,14 +36,22 @@ export function FeaturePreview(props: Readonly<FeaturePreviewProps>): JSX.Elemen
 			<FontAwesomeIcon icon={faCircleXmark}/>;
 	}*/
 
-	return <Modal opened={props.opened} onClose={props.onClose} title={<T k={'userMenu.featurePreview'}/>}
-				  size={'xl'} classNames={{body: classes.card}}>
-		<Box pl={'md'}>
-			Thanks for your interest. At the moment, there's no feature being tested. You can find the results of
-			previous trials at <AnchorBlank
-			href={'https://docs.slotbot.de/pers%C3%B6nliche-einstellungen/feature-vorschau'}>https://docs.slotbot.de/persönliche-einstellungen/feature-vorschau</AnchorBlank>
-		</Box>
-		{/*{featureQuery.isSuccess &&
+	return (
+		<Modal
+			opened={props.opened}
+			onClose={props.onClose}
+			title={<T k={'userMenu.featurePreview'} />}
+			size={'xl'}
+			classNames={{body: classes.card}}
+		>
+			<Box pl={'md'}>
+				Thanks for your interest. At the moment, there’s no feature being tested. You can find the results of previous
+				trials at{' '}
+				<AnchorBlank href={'https://docs.slotbot.de/pers%C3%B6nliche-einstellungen/feature-vorschau'}>
+					https://docs.slotbot.de/persönliche-einstellungen/feature-vorschau
+				</AnchorBlank>
+			</Box>
+			{/*{featureQuery.isSuccess &&
 			<Tabs orientation={'vertical'} defaultValue={FeatureFlag.FEATURE_FLAG}
 				  classNames={{tabLabel: classes.tabLabel}}>
 				<Tabs.List>
@@ -66,7 +74,8 @@ export function FeaturePreview(props: Readonly<FeaturePreviewProps>): JSX.Elemen
 				</Tabs.Panel>
 			</Tabs>
 		}*/}
-	</Modal>;
+		</Modal>
+	);
 }
 
 type FeatureToggleProps = {
@@ -77,7 +86,9 @@ type FeatureToggleProps = {
 };
 
 function FeatureToggle({feature, featureFlags, mutate, isPending}: Readonly<FeatureToggleProps>): JSX.Element {
-	return <Button size={'xs'} variant={'default'} loading={isPending} onClick={() => mutate(feature)}>
-		{featureFlags.includes(feature) ? 'Disable' : 'Enable'}
-	</Button>;
+	return (
+		<Button size={'xs'} variant={'default'} loading={isPending} onClick={() => mutate(feature)}>
+			{featureFlags.includes(feature) ? 'Disable' : 'Enable'}
+		</Button>
+	);
 }

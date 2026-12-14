@@ -69,14 +69,14 @@ export function SlotListEntrySettings(props: Readonly<SlotListEntrySettingsProps
 type SlotListEntryModalHeaderModalHeaderProps = {
 	entry: EventActionFormType['squadList'][number] | EventActionFormType['squadList'][number]['slotList'][number];
 	isSlot: boolean;
-}
+};
 
 function SlotListEntryModalHeader(props: Readonly<SlotListEntryModalHeaderModalHeaderProps>): JSX.Element {
 	const {entry, isSlot} = props;
 	const {t} = useLanguage();
 
 	let header = t('slotlistEntry.settings.header');
-	const slot = isSlot ? entry as EventActionFormType['squadList'][number]['slotList'][number] : undefined;
+	const slot = isSlot ? (entry as EventActionFormType['squadList'][number]['slotList'][number]) : undefined;
 	if (isSlot && slot?.number && !Number.isNaN(slot.number)) {
 		header += ` (${slot.number})`;
 	}

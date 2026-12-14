@@ -43,7 +43,11 @@ export function ProfileSteamId(props: Readonly<ProfileSteamIdProps>): JSX.Elemen
 	});
 
 	return (
-		<InlineEditableText label={<T k={'profile.steamId'}/>} {...field.getInputProps()}
-		                    onSubmit={() => mutate()} onCancel={() => field.setValue(savedSteamId)}/>
+		<InlineEditableText
+			label={<T k={'profile.steamId'} />}
+			{...field.getInputProps()}
+			onSubmit={() => mutate()}
+			onCancel={() => field.setValue(savedSteamId)}
+		/>
 	);
 }

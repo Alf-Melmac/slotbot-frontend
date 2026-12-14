@@ -20,10 +20,12 @@ function getLoadingEvents(): EventSourceInput[] {
 		});
 	}
 
-	return [{
-		id: 'loadingSource',
-		events: events,
-	}];
+	return [
+		{
+			id: 'loadingSource',
+			events: events,
+		},
+	];
 }
 
 function enforceTwoDigits(val: number): string {
@@ -42,15 +44,17 @@ export function LoadingCalendar({animated}: Readonly<LoadingCalendarProps>): JSX
 			</Skeleton>
 		);
 	};
-	return <FullCalendar
-		plugins={[dayGridPlugin]}
-		initialView={'dayGridMonth'}
-		locale={useIsGerman() ? de : undefined}
-		eventSources={getLoadingEvents()}
-		eventContent={eventContent}
-		validRange={{
-			start: currentDay.startOf('month').format(DATE_TEMPLATE),
-			end: currentDay.endOf('month').format(DATE_TEMPLATE),
-		}}
-	/>;
+	return (
+		<FullCalendar
+			plugins={[dayGridPlugin]}
+			initialView={'dayGridMonth'}
+			locale={useIsGerman() ? de : undefined}
+			eventSources={getLoadingEvents()}
+			eventContent={eventContent}
+			validRange={{
+				start: currentDay.startOf('month').format(DATE_TEMPLATE),
+				end: currentDay.endOf('month').format(DATE_TEMPLATE),
+			}}
+		/>
+	);
 }

@@ -6,7 +6,10 @@ import {TextInputAndUpload} from '../TextInputAndUpload';
 import {TextInputAndUploadMaxLength} from '../MaxLength/TextInputAndUploadMaxLength';
 import {JSX} from 'react';
 
-type InlineEditableTextProps = PartialBy<InlineEditableProps<TextInputProps>, 'viewModeComponent' | 'editModeComponent'>;
+type InlineEditableTextProps = PartialBy<
+	InlineEditableProps<TextInputProps>,
+	'viewModeComponent' | 'editModeComponent'
+>;
 
 export function InlineEditableText(props: Readonly<InlineEditableTextProps>): JSX.Element {
 	return <InlineEditable viewModeComponent={TextInput}
@@ -21,7 +24,10 @@ export function InlineEditableTextAndUpload(props: Readonly<InlineEditableTextPr
 						   {...props}/>;
 }
 
-type InlineEditableAutocompleteProps = PartialBy<InlineEditableProps<AutocompleteProps>, 'viewModeComponent' | 'editModeComponent'>;
+type InlineEditableAutocompleteProps = PartialBy<
+	InlineEditableProps<AutocompleteProps>,
+	'viewModeComponent' | 'editModeComponent'
+>;
 
 export function InlineEditableAutocomplete(props: Readonly<InlineEditableAutocompleteProps>): JSX.Element {
 	return <InlineEditable viewModeComponent={Autocomplete} editModeComponent={Autocomplete} {...props}/>;

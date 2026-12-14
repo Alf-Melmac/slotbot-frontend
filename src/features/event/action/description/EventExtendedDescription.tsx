@@ -33,7 +33,7 @@ export function EventExtendedDescription({showDescription}: Readonly<EventDescri
 		extensions: [
 			StarterKit.configure({link: false}),
 			Link,
-			Details, /*TODO details & table have no buttons https://mantine.dev/changelog/9-6-0/#richtexteditor-table-controls*/
+			Details /*TODO details & table have no buttons https://mantine.dev/changelog/9-6-0/#richtexteditor-table-controls*/,
 			DetailsSummary,
 			DetailsContent,
 			TableKit,
@@ -54,75 +54,82 @@ export function EventExtendedDescription({showDescription}: Readonly<EventDescri
 
 	const {mutate} = useEventTextChange('extendedDescription', form.values.extendedDescription, () => form.resetDirty());
 
-	return <>
-		<Input.Wrapper error={form.errors.extendedDescription}>
-			<RichTextEditor editor={editor} withCodeHighlightStyles={false}>
-				<RichTextEditor.Toolbar sticky stickyOffset={NAV_HEIGHT}>
-					<RichTextEditor.ControlsGroup>
-						<RichTextEditor.Bold/>
-						<RichTextEditor.Italic/>
-						<RichTextEditor.Underline/>
-						<RichTextEditor.Strikethrough/>
-						<RichTextEditor.Highlight/>
-						<RichTextEditor.Subscript/>
-						<RichTextEditor.Superscript/>
-						<RichTextEditor.Code/>
-						<RichTextEditor.ClearFormatting/>
-					</RichTextEditor.ControlsGroup>
-					<RichTextEditor.ControlsGroup>
-						<ControlDropdown title={'editor.control.headings'} icon={faHeading}
-										 items={[
-											 RichTextEditor.H1,
-											 RichTextEditor.H2,
-											 RichTextEditor.H3,
-											 RichTextEditor.H4,
-										 ]}/>
-						<ControlDropdown title={'editor.control.align'} icon={faAlignLeft}
-										 items={[
-											 RichTextEditor.AlignLeft,
-											 RichTextEditor.AlignCenter,
-											 RichTextEditor.AlignJustify,
-											 RichTextEditor.AlignRight,
-										 ]}/>
-					</RichTextEditor.ControlsGroup>
-					<RichTextEditor.ControlsGroup>
-						<RichTextEditor.BulletList/>
-						<RichTextEditor.OrderedList/>
-						<RichTextEditor.Blockquote/>
-						<RichTextEditor.Hr/>
-					</RichTextEditor.ControlsGroup>
-					<RichTextEditor.ControlsGroup>
-						<RichTextEditor.Link/>
-						<ImageUpload/>
-					</RichTextEditor.ControlsGroup>
-					<RichTextEditor.ControlsGroup ml={'auto'}>
-						<RichTextEditor.Undo/>
-						<RichTextEditor.Redo/>
-					</RichTextEditor.ControlsGroup>
-				</RichTextEditor.Toolbar>
-				{editor && <BubbleMenu editor={editor}>
-					<RichTextEditor.ControlsGroup>
-						<RichTextEditor.Bold/>
-						<RichTextEditor.Italic/>
-						<RichTextEditor.Underline/>
-						<RichTextEditor.Highlight/>
-						<RichTextEditor.Link/>
-						<RichTextEditor.ClearFormatting/>
-					</RichTextEditor.ControlsGroup>
-				</BubbleMenu>}
-				<RichTextEditor.Content/>
-			</RichTextEditor>
-		</Input.Wrapper>
+	return (
+		<>
+			<Input.Wrapper error={form.errors.extendedDescription}>
+				<RichTextEditor editor={editor} withCodeHighlightStyles={false}>
+					<RichTextEditor.Toolbar sticky stickyOffset={NAV_HEIGHT}>
+						<RichTextEditor.ControlsGroup>
+							<RichTextEditor.Bold />
+							<RichTextEditor.Italic />
+							<RichTextEditor.Underline />
+							<RichTextEditor.Strikethrough />
+							<RichTextEditor.Highlight />
+							<RichTextEditor.Subscript />
+							<RichTextEditor.Superscript />
+							<RichTextEditor.Code />
+							<RichTextEditor.ClearFormatting />
+						</RichTextEditor.ControlsGroup>
+						<RichTextEditor.ControlsGroup>
+							<ControlDropdown
+								title={'editor.control.headings'}
+								icon={faHeading}
+								items={[RichTextEditor.H1, RichTextEditor.H2, RichTextEditor.H3, RichTextEditor.H4]}
+							/>
+							<ControlDropdown
+								title={'editor.control.align'}
+								icon={faAlignLeft}
+								items={[
+									RichTextEditor.AlignLeft,
+									RichTextEditor.AlignCenter,
+									RichTextEditor.AlignJustify,
+									RichTextEditor.AlignRight,
+								]}
+							/>
+						</RichTextEditor.ControlsGroup>
+						<RichTextEditor.ControlsGroup>
+							<RichTextEditor.BulletList />
+							<RichTextEditor.OrderedList />
+							<RichTextEditor.Blockquote />
+							<RichTextEditor.Hr />
+						</RichTextEditor.ControlsGroup>
+						<RichTextEditor.ControlsGroup>
+							<RichTextEditor.Link />
+							<ImageUpload />
+						</RichTextEditor.ControlsGroup>
+						<RichTextEditor.ControlsGroup ml={'auto'}>
+							<RichTextEditor.Undo />
+							<RichTextEditor.Redo />
+						</RichTextEditor.ControlsGroup>
+					</RichTextEditor.Toolbar>
+					{editor && (
+						<BubbleMenu editor={editor}>
+							<RichTextEditor.ControlsGroup>
+								<RichTextEditor.Bold />
+								<RichTextEditor.Italic />
+								<RichTextEditor.Underline />
+								<RichTextEditor.Highlight />
+								<RichTextEditor.Link />
+								<RichTextEditor.ClearFormatting />
+							</RichTextEditor.ControlsGroup>
+						</BubbleMenu>
+					)}
+					<RichTextEditor.Content />
+				</RichTextEditor>
+			</Input.Wrapper>
 
-		{useEventAction().editMode &&
-			<Group mt={'xs'} justify={'flex-end'}>
-				<ScrollAffix show={form.isDirty('extendedDescription')} onScroll={showDescription}>
-					<PulsatingButton onClick={() => mutate()}
-									 disabled={!form.isDirty('extendedDescription') || !!form.errors.extendedDescription}>
-						<T k={'action.save'}/>
-					</PulsatingButton>
-				</ScrollAffix>
-			</Group>
-		}
-	</>;
+			{useEventAction().editMode && (
+				<Group mt={'xs'} justify={'flex-end'}>
+					<ScrollAffix show={form.isDirty('extendedDescription')} onScroll={showDescription}>
+						<PulsatingButton
+							onClick={() => mutate()}
+							disabled={!form.isDirty('extendedDescription') || !!form.errors.extendedDescription}
+						>
+							<T k={'action.save'} />
+						</PulsatingButton>
+					</ScrollAffix>
+				</Group>
+			)}
+		</>
+	);
 }

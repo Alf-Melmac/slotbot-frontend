@@ -24,7 +24,9 @@ const DATE_TIME_TEMPLATE = `${DATE_TEMPLATE}T${TIME_TEMPLATE}`;
 export function formatLocalDateTimeToUtcDate(date: string, time: string): string {
 	const timeDate = dayjs(time, TIME_TEMPLATE_SHORT);
 	return dayjs(date)
-		.set('hour', timeDate.hour()).set('minute', timeDate.minute()).set('second', 0)
+		.set('hour', timeDate.hour())
+		.set('minute', timeDate.minute())
+		.set('second', 0)
 		.utc()
 		.format(DATE_TIME_TEMPLATE);
 }
@@ -39,7 +41,10 @@ export function convertUtcDateTimeToLocal(date: string): string {
 /**
  * Parses the given utc date string with the given template into a local date.
  */
-export function convertUtcToLocal(date: Parameters<typeof dayjs.utc>[0], format?: Parameters<typeof dayjs.utc>[1]): Dayjs {
+export function convertUtcToLocal(
+	date: Parameters<typeof dayjs.utc>[0],
+	format?: Parameters<typeof dayjs.utc>[1]
+): Dayjs {
 	return dayjs.utc(date, format).local();
 }
 
@@ -83,7 +88,11 @@ export function getTimeShort(time: Dayjs): string {
 export function isDateEqual(date1String: string, date2String: string): boolean {
 	const date1 = new Date(date1String);
 	const date2 = new Date(date2String);
-	return date1.getDate() === date2.getDate() && date1.getMonth() === date2.getMonth() && date1.getFullYear() === date2.getFullYear();
+	return (
+		date1.getDate() === date2.getDate() &&
+		date1.getMonth() === date2.getMonth() &&
+		date1.getFullYear() === date2.getFullYear()
+	);
 }
 
 /**

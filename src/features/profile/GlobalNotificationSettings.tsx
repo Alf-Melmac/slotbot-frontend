@@ -34,9 +34,13 @@ export function GlobalNotificationSettings(props: Readonly<GlobalNotificationSet
 		mutationFn: postNotificationSettings,
 		onSuccess: (data) => {
 			const noOfNotifications = data.length;
-			successNotification(noOfNotifications === 0
-				? <T k={'notifications.disabled'}/>
-				: <T k={'notifications.enabled'} count={noOfNotifications} countAsArgs/>);
+			successNotification(
+				noOfNotifications === 0 ? (
+					<T k={'notifications.disabled'} />
+				) : (
+					<T k={'notifications.enabled'} count={noOfNotifications} countAsArgs />
+				)
+			);
 			form.setValues({notificationSettings: data});
 			form.resetDirty({notificationSettings: data});
 			queryClient.setQueryData(['ownProfile'], (oldData: UserOwnProfileDto) => {
@@ -53,45 +57,74 @@ export function GlobalNotificationSettings(props: Readonly<GlobalNotificationSet
 	return (
 		<>
 			<Title order={3}>
-				<ElementWithInfo text={<T k={'profile.notifications.title'}/>}
-				                 tooltip={<T k={'profile.notifications.tooltip'}/>}
-				                 multiline tooltipWidth={300} tooltipPosition={'right'}/>
+				<ElementWithInfo
+					text={<T k={'profile.notifications.title'} />}
+					tooltip={<T k={'profile.notifications.tooltip'} />}
+					multiline
+					tooltipWidth={300}
+					tooltipPosition={'right'}
+				/>
 			</Title>
 
 			{form.getValues().notificationSettings.map((setting, index) => {
-					const hoursInputProps = form.getInputProps(`notificationSettings.${index}.hoursBeforeEvent`);
-					const minutesInputProps = form.getInputProps(`notificationSettings.${index}.minutesBeforeEvent`);
-					return <Group key={setting.id ?? `i${index}`}>
-						<ActionIcon color={'gray'} variant={'subtle'}
-						            onClick={() => form.removeListItem('notificationSettings', index)}>
-							<FontAwesomeIcon icon={faTrashCan}/>
+				const hoursInputProps = form.getInputProps(`notificationSettings.${index}.hoursBeforeEvent`);
+				const minutesInputProps = form.getInputProps(`notificationSettings.${index}.minutesBeforeEvent`);
+				return (
+					<Group key={setting.id ?? `i${index}`}>
+						<ActionIcon
+							color={'gray'}
+							variant={'subtle'}
+							onClick={() => form.removeListItem('notificationSettings', index)}
+						>
+							<FontAwesomeIcon icon={faTrashCan} />
 						</ActionIcon>
-						<NumberInput key={`notificationSettings.${index}.hoursBeforeEvent`} {...hoursInputProps}
-						             min={0}
-						             suffix={` ${t('hour', getOptions(form, index, 'hoursBeforeEvent'))}`}/>
-						<NumberInput key={`notificationSettings.${index}.minutesBeforeEvent`} {...minutesInputProps}
-						             min={0}
-						             suffix={` ${t('minute', getOptions(form, index, 'minutesBeforeEvent'))}`}/>
-						<Text><T k={'notifications.input.suffix'}/></Text>
-					</Group>;
-				},
-			)}
+						<NumberInput
+							key={`notificationSettings.${index}.hoursBeforeEvent`}
+							{...hoursInputProps}
+							min={0}
+							suffix={` ${t('hour', getOptions(form, index, 'hoursBeforeEvent'))}`}
+						/>
+						<NumberInput
+							key={`notificationSettings.${index}.minutesBeforeEvent`}
+							{...minutesInputProps}
+							min={0}
+							suffix={` ${t('minute', getOptions(form, index, 'minutesBeforeEvent'))}`}
+						/>
+						<Text>
+							<T k={'notifications.input.suffix'} />
+						</Text>
+					</Group>
+				);
+			})}
 			<Group justify={'space-between'}>
-				<AddButton label={'notifications.add'}
-				           onClick={() => form.insertListItem('notificationSettings', {
-					           hoursBeforeEvent: 0,
-					           minutesBeforeEvent: 0,
-				           })}/>
-				{(form.values.notificationSettings.length > 0 || form.isDirty()) &&
+				<AddButton
+					label={'notifications.add'}
+					onClick={() =>
+						form.insertListItem('notificationSettings', {
+							hoursBeforeEvent: 0,
+							minutesBeforeEvent: 0,
+						})
+					}
+				/>
+				{(form.values.notificationSettings.length > 0 || form.isDirty()) && (
 					<ElementWithInfo
-						text={<ButtonWithDisabledTooltip onClick={() => mutate()}
-						                                 disabled={!form.isDirty()} tooltip={'noChanges'}
-						                                 loading={isPending}>
-							<T k={'notifications.save'}/></ButtonWithDisabledTooltip>
+						text={
+							<ButtonWithDisabledTooltip
+								onClick={() => mutate()}
+								disabled={!form.isDirty()}
+								tooltip={'noChanges'}
+								loading={isPending}
+							>
+								<T k={'notifications.save'} />
+							</ButtonWithDisabledTooltip>
 						}
-						tooltip={<T k={'profile.notifications.save.tooltip'}/>}
-						iconPosition={YPosition.LEFT} multiline tooltipWidth={250} tooltipPosition={'left'}/>
-				}
+						tooltip={<T k={'profile.notifications.save.tooltip'} />}
+						iconPosition={YPosition.LEFT}
+						multiline
+						tooltipWidth={250}
+						tooltipPosition={'left'}
+					/>
+				)}
 			</Group>
 		</>
 	);
@@ -100,7 +133,11 @@ export function GlobalNotificationSettings(props: Readonly<GlobalNotificationSet
 /**
  * getRelativeTimeInputFormatterTranslationOptions
  */
-function getOptions(form: UseFormReturnType<GlobalNotificationSettingsProps>, index: number, key: 'hoursBeforeEvent' | 'minutesBeforeEvent'): TranslationOptions {
+function getOptions(
+	form: UseFormReturnType<GlobalNotificationSettingsProps>,
+	index: number,
+	key: 'hoursBeforeEvent' | 'minutesBeforeEvent'
+): TranslationOptions {
 	const notificationSettingDtoElement = form.getValues().notificationSettings[index][key];
 	return {count: notificationSettingDtoElement};
 }

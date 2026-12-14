@@ -4,5 +4,9 @@ import cx from 'clsx';
 import classes from './UnstyledAnchorLink.module.css';
 
 export function UnstyledAnchorLink(props: Readonly<PropsWithChildren<ReactRouterAnchorProps>>): JSX.Element {
-	return <AnchorLink {...props} className={cx(classes.link, props.className)}>{props.children}</AnchorLink>;
+	return (
+		<AnchorLink {...props} className={cx(classes.link, props.className)}>
+			{props.children}
+		</AnchorLink>
+	);
 }

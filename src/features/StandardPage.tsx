@@ -7,7 +7,7 @@ export function StandardPage(): JSX.Element {
 	return (
 		<Nav>
 			<Container py={'md'}>
-				<Outlet/>
+				<Outlet />
 			</Container>
 		</Nav>
 	);

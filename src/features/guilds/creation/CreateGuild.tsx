@@ -20,10 +20,11 @@ export function CreateGuild(): JSX.Element {
 
 	const {data: guilds} = useGetGuildsCategorised();
 
-	const takenIdentifiers = useMemo(() => new Set(guilds
-		? [...guilds.active, ...guilds.inactive].map((guild) => guild.groupIdentifier.toLowerCase())
-		: [],
-	), [guilds]);
+	const takenIdentifiers = useMemo(
+		() =>
+			new Set(guilds ? [...guilds.active, ...guilds.inactive].map((guild) => guild.groupIdentifier.toLowerCase()) : []),
+		[guilds]
+	);
 
 	function isTaken(value: string) {
 		return takenIdentifiers.has(value.trim().toLowerCase());
@@ -32,8 +33,8 @@ export function CreateGuild(): JSX.Element {
 	const form = useForm<GuildCreateDto>({
 		mode: 'uncontrolled',
 		validate: {
-			groupIdentifier: (value) => requiredFieldWithMaxLength(TEXT)(value)
-				?? validate(isTaken(value), <T k={'guilds.create.taken'}/>),
+			groupIdentifier: (value) =>
+				requiredFieldWithMaxLength(TEXT)(value) ?? validate(isTaken(value), <T k={'guilds.create.taken'} />),
 		},
 		validateInputOnChange: true,
 		transformValues: (values) => ({groupIdentifier: values.groupIdentifier.trim()}),
@@ -55,16 +56,26 @@ export function CreateGuild(): JSX.Element {
 	});
 
 	const error = form.errors.groupIdentifier;
-	return <form onSubmit={form.onSubmit((values) => mutate(values))}>
-		<Stack>
-			<TextInput label={<T k={'guilds.create.label'}/>} placeholder={t('guilds.create.placeholder')}
-					   required key={form.key('groupIdentifier')} {...form.getInputProps('groupIdentifier')}/>
-			<ButtonWithDisabledTooltip type={'submit'}
-									   loading={isPending}
-									   disabled={!!error} tooltipNode={error}
-									   w={'100%'}>
-				<T k={'guilds.create.button'}/>
-			</ButtonWithDisabledTooltip>
-		</Stack>
-	</form>;
+	return (
+		<form onSubmit={form.onSubmit((values) => mutate(values))}>
+			<Stack>
+				<TextInput
+					label={<T k={'guilds.create.label'} />}
+					placeholder={t('guilds.create.placeholder')}
+					required
+					key={form.key('groupIdentifier')}
+					{...form.getInputProps('groupIdentifier')}
+				/>
+				<ButtonWithDisabledTooltip
+					type={'submit'}
+					loading={isPending}
+					disabled={!!error}
+					tooltipNode={error}
+					w={'100%'}
+				>
+					<T k={'guilds.create.button'} />
+				</ButtonWithDisabledTooltip>
+			</Stack>
+		</form>
+	);
 }

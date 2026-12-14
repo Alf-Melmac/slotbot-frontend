@@ -7,14 +7,16 @@ type EventDetailsSlotlist = {
 	eventId: EventDetailsDto['id'];
 };
 
-export function EventDetailsSlotlistProvider(props: Readonly<PropsWithChildren<Pick<EventDetailsSlotlist, 'eventId'>>>): JSX.Element {
+export function EventDetailsSlotlistProvider(
+	props: Readonly<PropsWithChildren<Pick<EventDetailsSlotlist, 'eventId'>>>
+): JSX.Element {
 	const [pendingSlotting, setPendingSlotting] = useState(false);
 
-	const value = useMemo((): EventDetailsSlotlist => ({pendingSlotting, setPendingSlotting, eventId: props.eventId}),
-		[pendingSlotting, props.eventId]);
-	return <EventDetailsSlotlistContext.Provider value={value}>
-		{props.children}
-	</EventDetailsSlotlistContext.Provider>;
+	const value = useMemo(
+		(): EventDetailsSlotlist => ({pendingSlotting, setPendingSlotting, eventId: props.eventId}),
+		[pendingSlotting, props.eventId]
+	);
+	return <EventDetailsSlotlistContext.Provider value={value}>{props.children}</EventDetailsSlotlistContext.Provider>;
 }
 
 const EventDetailsSlotlistContext = createContext({} as EventDetailsSlotlist);

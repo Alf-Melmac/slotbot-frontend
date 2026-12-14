@@ -8,7 +8,7 @@ import {faCaretDown} from '@fortawesome/free-solid-svg-icons';
 type ControlDropdownProps = {
 	title: TextKey;
 	icon: FontAwesomeIconProps['icon'];
-	items: FC<Parameters<typeof H1Control>[0]>[];  //Extract RichTextEditorControlBaseProps from any control as it isn't exported
+	items: FC<Parameters<typeof H1Control>[0]>[]; //Extract RichTextEditorControlBaseProps from any control as it isn't exported
 };
 
 export function ControlDropdown({title, icon, items}: Readonly<ControlDropdownProps>): JSX.Element {
@@ -18,15 +18,15 @@ export function ControlDropdown({title, icon, items}: Readonly<ControlDropdownPr
 			<Menu.Target>
 				<RichTextEditor.Control title={t(title)}>
 					<Group gap={2} px={4}>
-						<FontAwesomeIcon icon={icon} size={'xs'}/>
-						<FontAwesomeIcon icon={faCaretDown} size={'xs'}/>
+						<FontAwesomeIcon icon={icon} size={'xs'} />
+						<FontAwesomeIcon icon={faCaretDown} size={'xs'} />
 					</Group>
 				</RichTextEditor.Control>
 			</Menu.Target>
 
 			<Menu.Dropdown>
 				{items.map((item, index) => (
-					<Menu.Item key={index} component={item}/>
+					<Menu.Item key={index} component={item} />
 				))}
 			</Menu.Dropdown>
 		</Menu>

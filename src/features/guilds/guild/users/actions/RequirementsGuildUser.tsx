@@ -27,17 +27,18 @@ export function RequirementsGuildUser(props: Readonly<GuildUserActionProps>): JS
 		return <></>;
 	}
 
-	return <>
-		<Modal opened={opened} onClose={close} title={<T k={'guild.user.manageRequirements.title'} args={[user.name]}/>}>
-			<RequirementsGuildUserModal {...props}/>
-		</Modal>
-		<Tooltip label={<T k={'guild.user.manageRequirements'}/>}>
-			<ActionIcon color={'gray'} variant={'subtle'}
-						onClick={open}>
-				<FontAwesomeIcon icon={faUserTag}/>
-			</ActionIcon>
-		</Tooltip>
-	</>;
+	return (
+		<>
+			<Modal opened={opened} onClose={close} title={<T k={'guild.user.manageRequirements.title'} args={[user.name]} />}>
+				<RequirementsGuildUserModal {...props} />
+			</Modal>
+			<Tooltip label={<T k={'guild.user.manageRequirements'} />}>
+				<ActionIcon color={'gray'} variant={'subtle'} onClick={open}>
+					<FontAwesomeIcon icon={faUserTag} />
+				</ActionIcon>
+			</Tooltip>
+		</>
+	);
 }
 
 function RequirementsGuildUserModal({user, guildId}: Readonly<GuildUserActionProps>): JSX.Element {
@@ -49,67 +50,83 @@ function RequirementsGuildUserModal({user, guildId}: Readonly<GuildUserActionPro
 	});
 
 	const queryClient = useQueryClient();
-	const putManagedRequirement = ({requirementId, fulfilled}: {
-		requirementId: number,
-		fulfilled: boolean
-	}) => slotbotServerClient
-		.put(`/requirements/${requirementId}/guild/${guildId}/user/${user.id}/${fulfilled}`).then(voidFunction);
-	const {mutate, isPending} = useMutation<void, AxiosError, { requirementId: number, fulfilled: boolean }>({
+	const putManagedRequirement = ({requirementId, fulfilled}: {requirementId: number; fulfilled: boolean}) =>
+		slotbotServerClient
+			.put(`/requirements/${requirementId}/guild/${guildId}/user/${user.id}/${fulfilled}`)
+			.then(voidFunction);
+	const {mutate, isPending} = useMutation<void, AxiosError, {requirementId: number; fulfilled: boolean}>({
 		mutationFn: putManagedRequirement,
 		onSuccess: (_, {requirementId, fulfilled}) => {
-			queryClient.setQueryData(['managedRequirementLists', guildId, user.id], (oldData: ManagedRequirementListDto[]) => {
-				return oldData.map((list) => {
-					return {
-						...list,
-						requirements: list.requirements.map((requirement) => {
-							if (requirement.id === requirementId) {
-								return {...requirement, fulfilled};
-							}
-							return requirement;
-						}),
-					};
-				});
-			});
+			queryClient.setQueryData(
+				['managedRequirementLists', guildId, user.id],
+				(oldData: ManagedRequirementListDto[]) => {
+					return oldData.map((list) => {
+						return {
+							...list,
+							requirements: list.requirements.map((requirement) => {
+								if (requirement.id === requirementId) {
+									return {...requirement, fulfilled};
+								}
+								return requirement;
+							}),
+						};
+					});
+				}
+			);
 			successNotification();
 		},
 		onError: errorNotification,
 	});
 
-	return <Stack>
-		<T k={'guild.user.manageRequirements.description'}/>
-		<Table highlightOnHover stickyHeader stickyHeaderOffset={60}>
-			<Table.Thead>
-				<Table.Tr>
-					<Table.Th><T k={'guild.requirementList'}/></Table.Th>
-					<Table.Th><T k={'Erfüllt'}/></Table.Th>
-				</Table.Tr>
-			</Table.Thead>
-			<Table.Tbody>
-				{isLoading ?
-					<LoadingRows columns={2}/>
-					:
-					data?.map((list) => (
-						<Fragment key={list.id}>
-							<Table.Tr>
-								<Table.Td><Title order={3}>{list.name}</Title></Table.Td>
-							</Table.Tr>
-							{list.requirements.map((requirement) => (
-								<Table.Tr key={requirement.id}>
-									<Table.Td><Requirement requirement={requirement} gap={'sm'}/></Table.Td>
+	return (
+		<Stack>
+			<T k={'guild.user.manageRequirements.description'} />
+			<Table highlightOnHover stickyHeader stickyHeaderOffset={60}>
+				<Table.Thead>
+					<Table.Tr>
+						<Table.Th>
+							<T k={'guild.requirementList'} />
+						</Table.Th>
+						<Table.Th>
+							<T k={'Erfüllt'} />
+						</Table.Th>
+					</Table.Tr>
+				</Table.Thead>
+				<Table.Tbody>
+					{isLoading ? (
+						<LoadingRows columns={2} />
+					) : (
+						data?.map((list) => (
+							<Fragment key={list.id}>
+								<Table.Tr>
 									<Table.Td>
-										<Switch checked={requirement.fulfilled}
-												disabled={isPending}
-												onChange={(event) => mutate({
-													requirementId: requirement.id,
-													fulfilled: event.currentTarget.checked,
-												})}/>
+										<Title order={3}>{list.name}</Title>
 									</Table.Td>
 								</Table.Tr>
-							))}
-						</Fragment>
-					))
-				}
-			</Table.Tbody>
-		</Table>
-	</Stack>;
+								{list.requirements.map((requirement) => (
+									<Table.Tr key={requirement.id}>
+										<Table.Td>
+											<Requirement requirement={requirement} gap={'sm'} />
+										</Table.Td>
+										<Table.Td>
+											<Switch
+												checked={requirement.fulfilled}
+												disabled={isPending}
+												onChange={(event) =>
+													mutate({
+														requirementId: requirement.id,
+														fulfilled: event.currentTarget.checked,
+													})
+												}
+											/>
+										</Table.Td>
+									</Table.Tr>
+								))}
+							</Fragment>
+						))
+					)}
+				</Table.Tbody>
+			</Table>
+		</Stack>
+	);
 }

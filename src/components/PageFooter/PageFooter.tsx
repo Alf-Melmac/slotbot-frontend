@@ -17,7 +17,7 @@ type IconType = {
 	icon: IconDefinition;
 	href: string;
 	iconClass: string;
-}
+};
 
 export function PageFooter(): JSX.Element {
 	let icons: IconType[];
@@ -127,25 +127,33 @@ export function PageFooter(): JSX.Element {
 			break;
 	}
 
-	return <Container className={classes.container} py={40}>
-		<Stack gap={'xs'}>
-			<Logo small/>
-			<Text size={'sm'} className={classes.description} visibleFrom={'xs'}>
-				<FontAwesomeIcon icon={faCopyright} size={'xs'}/> <T k={'footer.author'}/>
-			</Text>
-		</Stack>
-		<Stack gap={'xs'}>
-			<Group gap={'lg'} justify={'right'}>
-				{icons.map((icon) =>
-					<ActionIcon component={AnchorBlank} key={icon.icon.iconName}
-								className={cx(classes.iconLink, icon.iconClass)} href={icon.href}>
-						<FontAwesomeIcon icon={icon.icon} size={'lg'}/>
-					</ActionIcon>,
-				)}
-			</Group>
-			<Text size={'xs'} visibleFrom={'xs'}>
-				<AnchorBlank className={classes.link} href={PUBLISHER}><T k={'footer.legal'}/></AnchorBlank>
-			</Text>
-		</Stack>
-	</Container>;
+	return (
+		<Container className={classes.container} py={40}>
+			<Stack gap={'xs'}>
+				<Logo small />
+				<Text size={'sm'} className={classes.description} visibleFrom={'xs'}>
+					<FontAwesomeIcon icon={faCopyright} size={'xs'} /> <T k={'footer.author'} />
+				</Text>
+			</Stack>
+			<Stack gap={'xs'}>
+				<Group gap={'lg'} justify={'right'}>
+					{icons.map((icon) => (
+						<ActionIcon
+							component={AnchorBlank}
+							key={icon.icon.iconName}
+							className={cx(classes.iconLink, icon.iconClass)}
+							href={icon.href}
+						>
+							<FontAwesomeIcon icon={icon.icon} size={'lg'} />
+						</ActionIcon>
+					))}
+				</Group>
+				<Text size={'xs'} visibleFrom={'xs'}>
+					<AnchorBlank className={classes.link} href={PUBLISHER}>
+						<T k={'footer.legal'} />
+					</AnchorBlank>
+				</Text>
+			</Stack>
+		</Container>
+	);
 }

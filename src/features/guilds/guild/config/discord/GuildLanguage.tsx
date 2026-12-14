@@ -30,17 +30,35 @@ export function GuildLanguage(props: Readonly<GuildConfigDto>): JSX.Element {
 	});
 
 	useDidUpdate(() => {
-		selectedLanguage !== savedLanguage && mutate();
+		if (selectedLanguage !== savedLanguage) {
+			mutate();
+		}
 	}, [selectedLanguage]);
 
 	return (
-		<Radio.Group label={<T k={'guild.config.language'}/>} withAsterisk
-					 value={selectedLanguage} onChange={(value) => setSelectedLanguage(value as Language)}>
+		<Radio.Group
+			label={<T k={'guild.config.language'} />}
+			withAsterisk
+			value={selectedLanguage}
+			onChange={(value) => setSelectedLanguage(value)}
+		>
 			<Group mt={'xs'}>
-				<Radio value={Language.DE}
-					   label={<><DEFlag w={'1rem'} radius={'xs'} display={'inline-block'}/> <T k={'language.german'}/></>}/>
-				<Radio value={Language.EN}
-					   label={<><GBFlag w={'1rem'} radius={'xs'} display={'inline-block'}/> <T k={'language.english'}/></>}/>
+				<Radio
+					value={Language.DE}
+					label={
+						<>
+							<DEFlag w={'1rem'} radius={'xs'} display={'inline-block'} /> <T k={'language.german'} />
+						</>
+					}
+				/>
+				<Radio
+					value={Language.EN}
+					label={
+						<>
+							<GBFlag w={'1rem'} radius={'xs'} display={'inline-block'} /> <T k={'language.english'} />
+						</>
+					}
+				/>
 			</Group>
 		</Radio.Group>
 	);

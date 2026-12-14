@@ -36,9 +36,11 @@ export function GuildUsers(): JSX.Element {
 			columnsDef.push({
 				id: 'guild-user-action',
 				header: '',
-				Cell: (cellProps: TableCellProps) => <Suspense fallback={<></>}>
-					<GuildUserActions {...cellProps}/>
-				</Suspense>,
+				Cell: (cellProps: TableCellProps) => (
+					<Suspense fallback={<></>}>
+						<GuildUserActions {...cellProps} />
+					</Suspense>
+				),
 			});
 		}
 		return columnsDef;

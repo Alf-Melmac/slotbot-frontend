@@ -36,7 +36,7 @@ export interface GuildConfigDto {
 
 export enum Language {
 	DE = 'DE',
-	EN = 'EN'
+	EN = 'EN',
 }
 
 export interface GuildDiscordIntegrationDto {

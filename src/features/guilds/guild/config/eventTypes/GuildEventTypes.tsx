@@ -17,86 +17,98 @@ export function GuildEventTypes(): JSX.Element {
 	const {guildId} = useGuildPage();
 	const {data: eventTypes, isLoading} = useGetEventTypeForGuild(guildId);
 
-	return <ScrollArea h={250}>
-		<Table highlightOnHover stickyHeader>
-			<Table.Thead>
-				<Table.Tr>
-					<Table.Th><T k={'color'}/></Table.Th>
-					<Table.Th><T k={'name'}/></Table.Th>
-					<Table.Th><T k={'settings'}/></Table.Th>
-				</Table.Tr>
-			</Table.Thead>
-			<Table.Tbody>
-				{isLoading ?
-					<LoadingRows columns={3}/>
-					:
-					eventTypes?.map((eventType) => (
-						<Table.Tr key={eventType.id}>
-							<Table.Td>
-								<CopyButton value={eventType.color}>
-									{({copy, copied}) => (
-										<ColorSwatch color={eventType.color} radius={'sm'}
-													 title={eventType.color}
-													 onClick={copy}
-													 classNames={{childrenOverlay: classes.eventTypeColorSwatch}}>
-											{copied && <FontAwesomeIcon icon={faCopy}/>}
-										</ColorSwatch>
-									)}
-								</CopyButton>
-							</Table.Td>
-							<Table.Td>
-								{eventType.name}
-							</Table.Td>
-							<Table.Td>
-								<ActionIcon.Group>
-									<EventDetailDefault id={eventType.id} name={eventType.name}/>
-									<EventDetailRequirements id={eventType.id} name={eventType.name}
-															 guild={eventType.guild}/>
-								</ActionIcon.Group>
-							</Table.Td>
-						</Table.Tr>
-					))
-				}
-			</Table.Tbody>
-		</Table>
-	</ScrollArea>;
+	return (
+		<ScrollArea h={250}>
+			<Table highlightOnHover stickyHeader>
+				<Table.Thead>
+					<Table.Tr>
+						<Table.Th>
+							<T k={'color'} />
+						</Table.Th>
+						<Table.Th>
+							<T k={'name'} />
+						</Table.Th>
+						<Table.Th>
+							<T k={'settings'} />
+						</Table.Th>
+					</Table.Tr>
+				</Table.Thead>
+				<Table.Tbody>
+					{isLoading ? (
+						<LoadingRows columns={3} />
+					) : (
+						eventTypes?.map((eventType) => (
+							<Table.Tr key={eventType.id}>
+								<Table.Td>
+									<CopyButton value={eventType.color}>
+										{({copy, copied}) => (
+											<ColorSwatch
+												color={eventType.color}
+												radius={'sm'}
+												title={eventType.color}
+												onClick={copy}
+												classNames={{childrenOverlay: classes.eventTypeColorSwatch}}
+											>
+												{copied && <FontAwesomeIcon icon={faCopy} />}
+											</ColorSwatch>
+										)}
+									</CopyButton>
+								</Table.Td>
+								<Table.Td>{eventType.name}</Table.Td>
+								<Table.Td>
+									<ActionIcon.Group>
+										<EventDetailDefault id={eventType.id} name={eventType.name} />
+										<EventDetailRequirements id={eventType.id} name={eventType.name} guild={eventType.guild} />
+									</ActionIcon.Group>
+								</Table.Td>
+							</Table.Tr>
+						))
+					)}
+				</Table.Tbody>
+			</Table>
+		</ScrollArea>
+	);
 }
 
 function EventDetailDefault({id, name}: Readonly<Pick<EventTypeDto, 'id' | 'name'>>): JSX.Element {
 	const [opened, {open, close}] = useDisclosure(false);
 
-	return <>
-		<Tooltip label={<T k={'event.details.default'}/>}>
-			<ActionIcon variant={'default'} onClick={open}>
-				<FontAwesomeIcon icon={faReceipt}/>
-			</ActionIcon>
-		</Tooltip>
+	return (
+		<>
+			<Tooltip label={<T k={'event.details.default'} />}>
+				<ActionIcon variant={'default'} onClick={open}>
+					<FontAwesomeIcon icon={faReceipt} />
+				</ActionIcon>
+			</Tooltip>
 
-		<Modal opened={opened} onClose={close} title={name} size={'xl'}>
-			<Stack>
-				<T k={'event.details.default.description'} args={[name]}/>
-				<EventDetailDefaultForm id={id} onSuccess={close}/>
-			</Stack>
-		</Modal>
-	</>;
+			<Modal opened={opened} onClose={close} title={name} size={'xl'}>
+				<Stack>
+					<T k={'event.details.default.description'} args={[name]} />
+					<EventDetailDefaultForm id={id} onSuccess={close} />
+				</Stack>
+			</Modal>
+		</>
+	);
 }
 
 function EventDetailRequirements(props: Readonly<Pick<EventTypeDto, 'id' | 'name' | 'guild'>>): JSX.Element {
 	const {id, name, guild} = props;
 	const [opened, {open, close}] = useDisclosure(false);
 
-	return <>
-		<Tooltip label={<T k={'event.details.requirementList'}/>}>
-			<ActionIcon variant={'default'} disabled={!guild} onClick={open}>
-				<FontAwesomeIcon icon={faListCheck}/>
-			</ActionIcon>
-		</Tooltip>
+	return (
+		<>
+			<Tooltip label={<T k={'event.details.requirementList'} />}>
+				<ActionIcon variant={'default'} disabled={!guild} onClick={open}>
+					<FontAwesomeIcon icon={faListCheck} />
+				</ActionIcon>
+			</Tooltip>
 
-		<Modal opened={opened} onClose={close} title={name} size={'xl'}>
-			<Stack>
-				<T k={'event.details.requirementList.description'}/>
-				<EventDetailRequirementLists id={id}/>
-			</Stack>
-		</Modal>
-	</>;
+			<Modal opened={opened} onClose={close} title={name} size={'xl'}>
+				<Stack>
+					<T k={'event.details.requirementList.description'} />
+					<EventDetailRequirementLists id={id} />
+				</Stack>
+			</Modal>
+		</>
+	);
 }

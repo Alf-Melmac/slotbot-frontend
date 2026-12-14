@@ -35,13 +35,7 @@ export type SortableItemProps = BaseItem & {
 export function SortableItem(props: Readonly<PropsWithChildren<SortableItemProps>>): JSX.Element {
 	const {id, children, sortable, setSorting, itemProps, iconProps} = props;
 
-	const {
-		attributes,
-		listeners,
-		setNodeRef,
-		transform,
-		transition,
-	} = useSortable({id: id});
+	const {attributes, listeners, setNodeRef, transform, transition} = useSortable({id: id});
 
 	const style = {
 		transform: CSS.Transform.toString(transform),
@@ -53,15 +47,12 @@ export function SortableItem(props: Readonly<PropsWithChildren<SortableItemProps
 	}, [style.transform, setSorting]);
 	return (
 		<Group style={style} wrap={'nowrap'} gap={6} {...itemProps}>
-			{sortable &&
-                <ActionIcon color={'gray'} variant={'subtle'}
-                            ref={setNodeRef} {...attributes} {...listeners} {...iconProps}>
-                    <FontAwesomeIcon icon={faArrowsUpDown}/>
-                </ActionIcon>
-			}
-			<Box style={{flex: 1}}>
-				{children}
-			</Box>
+			{sortable && (
+				<ActionIcon color={'gray'} variant={'subtle'} ref={setNodeRef} {...attributes} {...listeners} {...iconProps}>
+					<FontAwesomeIcon icon={faArrowsUpDown} />
+				</ActionIcon>
+			)}
+			<Box style={{flex: 1}}>{children}</Box>
 		</Group>
 	);
 }

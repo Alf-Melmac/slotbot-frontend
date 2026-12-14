@@ -30,12 +30,12 @@ const queryClient = new QueryClient({
 
 export function App(): JSX.Element {
 	return (
-		<Suspense fallback={<Skeleton/>}>
+		<Suspense fallback={<Skeleton />}>
 			<QueryClientProvider client={queryClient}>
-				<ReactQueryDevtools/>
+				<ReactQueryDevtools />
 				<LanguageProvider>
 					<GuildProvider>
-						<MantineApp/>
+						<MantineApp />
 					</GuildProvider>
 				</LanguageProvider>
 			</QueryClientProvider>
@@ -43,18 +43,19 @@ export function App(): JSX.Element {
 	);
 }
 
-function MantineApp(): JSX.Element { /*To be able to use LanguageProvider and GuildProvider in the theme this needs to be its own component*/
+function MantineApp(): JSX.Element {
+	/*To be able to use LanguageProvider and GuildProvider in the theme this needs to be its own component*/
 	const {language} = useLanguage();
 
 	const router = createBrowserRouter(routes);
 
 	return (
 		<MantineProvider theme={useGetThemeOverride()} defaultColorScheme={'dark'}>
-			<ThemeLoader/>
-			<Notifications/>
+			<ThemeLoader />
+			<Notifications />
 			<DatesProvider settings={{locale: language}}>
 				<AuthProvider>
-					<RouterProvider router={router}/>
+					<RouterProvider router={router} />
 				</AuthProvider>
 			</DatesProvider>
 		</MantineProvider>

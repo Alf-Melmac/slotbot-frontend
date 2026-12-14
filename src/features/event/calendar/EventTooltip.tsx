@@ -16,18 +16,31 @@ export function EventTooltip(props: Readonly<EventTooltipProps>): JSX.Element {
 	return (
 		<Stack align={'center'} gap={0}>
 			<Bold>{title}</Bold>
-			<Badge autoContrast color={eventType.color}>{eventType.name}</Badge>
-			{!guild &&
+			<Badge autoContrast color={eventType.color}>
+				{eventType.name}
+			</Badge>
+			{!guild && (
 				<Group gap={4}>
-					<T k={'organizedBy'}/>
-					<OwnerGuild guild={ownerGuild} link={false}/>
+					<T k={'organizedBy'} />
+					<OwnerGuild guild={ownerGuild} link={false} />
 				</Group>
-			}
-			<Text><Text fw={emptySlotsCount > 0 ? 'bold' : ''} span>{emptySlotsCount}/{slotCount}</Text> <T
-				k={'calendar.event.tooltip.emptySlots'}/></Text>
-			{emptyReserveSlotsCount > 0 &&
-				<Bold><T k={'calendar.event.tooltip.emptyReserveSlots'} args={[emptyReserveSlotsCount]}/></Bold>}
-			{missionLength && <Text><Bold span>Dauer:</Bold> {missionLength}</Text>}
+			)}
+			<Text>
+				<Text fw={emptySlotsCount > 0 ? 'bold' : ''} span>
+					{emptySlotsCount}/{slotCount}
+				</Text>{' '}
+				<T k={'calendar.event.tooltip.emptySlots'} />
+			</Text>
+			{emptyReserveSlotsCount > 0 && (
+				<Bold>
+					<T k={'calendar.event.tooltip.emptyReserveSlots'} args={[emptyReserveSlotsCount]} />
+				</Bold>
+			)}
+			{missionLength && (
+				<Text>
+					<Bold span>Dauer:</Bold> {missionLength}
+				</Text>
+			)}
 		</Stack>
 	);
 }

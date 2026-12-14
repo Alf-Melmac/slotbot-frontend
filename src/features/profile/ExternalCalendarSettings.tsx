@@ -18,7 +18,8 @@ export function ExternalCalendarSettings(props: Readonly<ExternalCalendarSetting
 	const [selectedSetting, setSelectedSetting] = useState(externalCalendarIntegrationActive);
 	const [savedSetting, setSavedSetting] = useState(externalCalendarIntegrationActive);
 
-	const postCalendarSetting = () => slotbotServerClient.put(`/user/externalcalendar/${selectedSetting}`).then(voidFunction);
+	const postCalendarSetting = () =>
+		slotbotServerClient.put(`/user/externalcalendar/${selectedSetting}`).then(voidFunction);
 	const {mutate, isPending} = useMutation<void, AxiosError>({
 		mutationFn: postCalendarSetting,
 		onSuccess: () => {
@@ -32,37 +33,50 @@ export function ExternalCalendarSettings(props: Readonly<ExternalCalendarSetting
 	});
 
 	useDidUpdate(() => {
-		selectedSetting !== savedSetting && mutate();
+		if (selectedSetting !== savedSetting) {
+			mutate();
+		}
 	}, [selectedSetting]);
 
 	return (
 		<>
 			<Title order={3}>
-				<ElementWithInfo text={<T k={'profile.externalCalendar.title'}/>}
-				                 tooltip={<T k={'profile.externalCalendar.tooltip'}/>}
-				                 multiline tooltipWidth={300} tooltipPosition={'right'}/>
+				<ElementWithInfo
+					text={<T k={'profile.externalCalendar.title'} />}
+					tooltip={<T k={'profile.externalCalendar.tooltip'} />}
+					multiline
+					tooltipWidth={300}
+					tooltipPosition={'right'}
+				/>
 			</Title>
-			<Switch label={<T k={'profile.externalCalendar.switch'}/>} checked={selectedSetting} disabled={isPending}
-			        onChange={(event) => setSelectedSetting(event.currentTarget.checked)}/>
-			{selectedSetting && <>
-                <Tooltip.Floating label={<T k={'action.clickToCopy'}/>}>
-                    <Box>
-                        <CopyButton value={icsCalendarUrl}>
-							{({copied, copy}) => (
-								<Button color={copied ? 'teal' : 'blue'} variant={'outline'} onClick={copy} w={'100%'}>
-									{icsCalendarUrl}
-								</Button>
-							)}
-                        </CopyButton>
-                    </Box>
-                </Tooltip.Floating>
-                <Text>
-                    <T k={'profile.externalCalendar.tutorial.partOne'}/> <AnchorBlank
-                    href={'https://docs.slotbot.de/integrationen/kalender-synchronisation'}>
-                    <T k={'profile.externalCalendar.tutorial.partTwo'}/></AnchorBlank>.
-                </Text>
-            </>
-			}
+			<Switch
+				label={<T k={'profile.externalCalendar.switch'} />}
+				checked={selectedSetting}
+				disabled={isPending}
+				onChange={(event) => setSelectedSetting(event.currentTarget.checked)}
+			/>
+			{selectedSetting && (
+				<>
+					<Tooltip.Floating label={<T k={'action.clickToCopy'} />}>
+						<Box>
+							<CopyButton value={icsCalendarUrl}>
+								{({copied, copy}) => (
+									<Button color={copied ? 'teal' : 'blue'} variant={'outline'} onClick={copy} w={'100%'}>
+										{icsCalendarUrl}
+									</Button>
+								)}
+							</CopyButton>
+						</Box>
+					</Tooltip.Floating>
+					<Text>
+						<T k={'profile.externalCalendar.tutorial.partOne'} />{' '}
+						<AnchorBlank href={'https://docs.slotbot.de/integrationen/kalender-synchronisation'}>
+							<T k={'profile.externalCalendar.tutorial.partTwo'} />
+						</AnchorBlank>
+						.
+					</Text>
+				</>
+			)}
 		</>
 	);
 }

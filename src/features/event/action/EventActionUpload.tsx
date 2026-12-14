@@ -30,16 +30,19 @@ export function EventActionUpload(props: Readonly<FormTextInputProps>): JSX.Elem
 	const {mutate} = useEventTextChange(formPath, formInputProps.value, setOldValue);
 
 	const translatedInputProps = useTranslationIfPresent(inputProps, ['label']);
-	return (
-		useEventAction().editMode ?
-			<InlineEditableTextAndUpload {...translatedInputProps} position={'group'} wrap={'nowrap'}
-										 {...formInputProps}
-										 onSubmit={() => mutate()}
-										 onCancel={() => form.setFieldValue(formPath, oldValue)}/>
-			:
-			<Group gap={'xs'} preventGrowOverflow={false} grow wrap={'nowrap'}>
-				<TextInputMaxLength {...translatedInputProps} {...formInputProps}/>
-				<ImageUploadModal onSuccess={fileUrl => form.setFieldValue('pictureUrl', fileUrl)}/>
-			</Group>
+	return useEventAction().editMode ? (
+		<InlineEditableTextAndUpload
+			{...translatedInputProps}
+			position={'group'}
+			wrap={'nowrap'}
+			{...formInputProps}
+			onSubmit={() => mutate()}
+			onCancel={() => form.setFieldValue(formPath, oldValue)}
+		/>
+	) : (
+		<Group gap={'xs'} preventGrowOverflow={false} grow wrap={'nowrap'}>
+			<TextInputMaxLength {...translatedInputProps} {...formInputProps} />
+			<ImageUploadModal onSuccess={(fileUrl) => form.setFieldValue('pictureUrl', fileUrl)} />
+		</Group>
 	);
 }

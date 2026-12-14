@@ -19,31 +19,46 @@ export function Guilds(): JSX.Element {
 	return (
 		<Stack gap={'xl'} align={'center'} mt={'xl'}>
 			<Stack align={'center'}>
-				<Title ta={'center'}><T k={'guilds.explore.title'}/></Title>
-				<Text variant={'secondary'} ta={'center'}><T k={'guilds.explore.description'}/></Text>
+				<Title ta={'center'}>
+					<T k={'guilds.explore.title'} />
+				</Title>
+				<Text variant={'secondary'} ta={'center'}>
+					<T k={'guilds.explore.description'} />
+				</Text>
 			</Stack>
 
-			<SearchControl big/>
+			<SearchControl big />
 
 			<SimpleGrid cols={{base: 1, xs: 2}}>
-				<CreateGuildCard icon={faPlus} title={'guilds.create'}
-								 description={user ? 'guilds.create.description' : 'guilds.create.anonymous.description'}
-								 content={user ?
-									 <CreateGuild/>
-									 :
-									 <Button onClick={login} fullWidth
-											 leftSection={<FontAwesomeIcon icon={faArrowRightToBracket}/>}>
-										 <T k={'guilds.create.anonymous.button'}/>
-									 </Button>}
+				<CreateGuildCard
+					icon={faPlus}
+					title={'guilds.create'}
+					description={user ? 'guilds.create.description' : 'guilds.create.anonymous.description'}
+					content={
+						user ? (
+							<CreateGuild />
+						) : (
+							<Button onClick={login} fullWidth leftSection={<FontAwesomeIcon icon={faArrowRightToBracket} />}>
+								<T k={'guilds.create.anonymous.button'} />
+							</Button>
+						)
+					}
 				/>
 
-				<CreateGuildCard icon={faDiscord} title={'guilds.create.discord'}
-								 description={'guilds.create.discord.description'}
-								 content={<Button component={AnchorBlank} fullWidth
-				                                  leftSection={<FontAwesomeIcon icon={faDiscord}/>}
-												  href={'https://slotbot.de/invite'}>
-									 <T k={'integration.discord.invite'}/>
-								 </Button>}
+				<CreateGuildCard
+					icon={faDiscord}
+					title={'guilds.create.discord'}
+					description={'guilds.create.discord.description'}
+					content={
+						<Button
+							component={AnchorBlank}
+							fullWidth
+							leftSection={<FontAwesomeIcon icon={faDiscord} />}
+							href={'https://slotbot.de/invite'}
+						>
+							<T k={'integration.discord.invite'} />
+						</Button>
+					}
 				/>
 			</SimpleGrid>
 		</Stack>
@@ -55,23 +70,29 @@ type CreateGuildCardProps = {
 	title: TextKey;
 	description: TextKey;
 	content: ReactNode;
-}
+};
 
 function CreateGuildCard(props: Readonly<CreateGuildCardProps>): JSX.Element {
 	const {icon, title, description, content} = props;
 
-	return <Card withBorder shadow={'sm'}>
-		<Stack justify={'space-between'} h={'100%'}>
-			<Stack align={'center'}>
-				<ThemeIcon variant={'light'} size={'xl'}>
-					<FontAwesomeIcon icon={icon}/>
-				</ThemeIcon>
-				<Stack gap={2} align={'center'}>
-					<Title order={2} ta={'center'}><T k={title}/></Title>
-					<Text variant={'secondary'} ta={'center'}><T k={description}/></Text>
+	return (
+		<Card withBorder shadow={'sm'}>
+			<Stack justify={'space-between'} h={'100%'}>
+				<Stack align={'center'}>
+					<ThemeIcon variant={'light'} size={'xl'}>
+						<FontAwesomeIcon icon={icon} />
+					</ThemeIcon>
+					<Stack gap={2} align={'center'}>
+						<Title order={2} ta={'center'}>
+							<T k={title} />
+						</Title>
+						<Text variant={'secondary'} ta={'center'}>
+							<T k={description} />
+						</Text>
+					</Stack>
 				</Stack>
+				{content}
 			</Stack>
-			{content}
-		</Stack>
-	</Card>;
+		</Card>
+	);
 }

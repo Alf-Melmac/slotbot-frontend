@@ -18,18 +18,25 @@ export function SlotBlockedSetting(props: Readonly<SlotBlockedSettingProps>): JS
 	const blocked = getFormFieldValue(form, `${path}.${index}.blocked`);
 
 	return (
-		<Input.Wrapper label={<T k={'slotlistEntry.settings.blocked.label'}/>}
-					   description={<T k={'slotlistEntry.settings.blocked.description'}/>}>
+		<Input.Wrapper
+			label={<T k={'slotlistEntry.settings.blocked.label'} />}
+			description={<T k={'slotlistEntry.settings.blocked.description'} />}
+		>
 			<Group gap={'xs'} mt={6}>
 				<ActionIcon color={'gray'} variant={'transparent'} size={'lg'}
 					/*@ts-ignore blocked is always a boolean*/
 							onClick={() => form.setFieldValue(`${path}.${index}.blocked`, !blocked)}>
 					<FontAwesomeIcon icon={blocked ? faLock : faLockOpen} size={'lg'}/>
 				</ActionIcon>
-				{blocked &&
-                    <TextInput placeholder={t('slotlistEntry.settings.blocked.placeholder')} maxLength={TEXT} required
-                               flex={1} {...form.getInputProps(`${path}.${index}.replacementText`)}/>
-				}
+				{blocked && (
+					<TextInput
+						placeholder={t('slotlistEntry.settings.blocked.placeholder')}
+						maxLength={TEXT}
+						required
+						flex={1}
+						{...form.getInputProps(`${path}.${index}.replacementText`)}
+					/>
+				)}
 			</Group>
 		</Input.Wrapper>
 	);

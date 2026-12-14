@@ -59,16 +59,25 @@ export function HomeBlog(): JSX.Element {
 
 	if (isError) return <GeneralError error={error}/>;
 
-	return <>
-		{flatData.map((post, index) => (
-			<HomeBlogItem key={post.id} post={post}
-						  inViewportRef={(hasNextPage && index == flatData.length - 1) ? lastElementRef : undefined}/>
-		))}
-		{isFetching && <HomeBlogLoading/>}
+	return (
+		<>
+			{flatData.map((post, index) => (
+				<HomeBlogItem
+					key={post.id}
+					post={post}
+					inViewportRef={hasNextPage && index == flatData.length - 1 ? lastElementRef : undefined}
+				/>
+			))}
+			{isFetching && <HomeBlogLoading />}
 
-		{!isFetching && !flatData.length && <Stack align={'center'}>
-            <FontAwesomeIcon icon={faHelicopterSymbol} size={'8x'}/>
-            <Text size={'lg'}><T k={'home.blog.empty'}/></Text>
-        </Stack>}
-	</>;
+			{!isFetching && !flatData.length && (
+				<Stack align={'center'}>
+					<FontAwesomeIcon icon={faHelicopterSymbol} size={'8x'} />
+					<Text size={'lg'}>
+						<T k={'home.blog.empty'} />
+					</Text>
+				</Stack>
+			)}
+		</>
+	);
 }

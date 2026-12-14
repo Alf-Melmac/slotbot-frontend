@@ -31,7 +31,8 @@ export function HomeBlogItem(props: Readonly<HomeBlogItemProps>): JSX.Element {
 
 		const htmlElement: HTMLElement | null = contentRef.current.querySelector('p > :is(img)');
 		if (!htmlElement) return;
-		if (htmlElement.previousSibling == null) { //img is the first element
+		if (htmlElement.previousSibling == null) {
+			//img is the first element
 			htmlElement.style.marginTop = spacing.md;
 		}
 	}, [post.content]);
@@ -61,7 +62,7 @@ export function HomeBlogItem(props: Readonly<HomeBlogItemProps>): JSX.Element {
 					if (index !== -1) {
 						newPages[i] = {
 							...page,
-							content: page.content.map((item, itemIndex) => itemIndex === index ? data : item),
+							content: page.content.map((item, itemIndex) => (itemIndex === index ? data : item)),
 						};
 						break;
 					}
@@ -77,25 +78,30 @@ export function HomeBlogItem(props: Readonly<HomeBlogItemProps>): JSX.Element {
 
 	return (
 		<Card withBorder pt={0} className={isAdmin ? classes.adminCard : undefined} ref={mergedRef}>
-			{post.pinned &&
-                <Group pt={'sm'} gap={'xs'} wrap={'nowrap'} c={'dimmed'}>
-                    <FontAwesomeIcon icon={faThumbTack} size={'xs'}/>
-                    <Text size={'sm'}><T k={'home.blog.pinned'}/></Text>
-                </Group>
-			}
-			{editMode ?
-				<BlogPostInput content={post.content}
-							   onSave={mutate} isSaving={isPending}
-							   onCancel={() => setEditMode(false)}/>
-				:
+			{post.pinned && (
+				<Group pt={'sm'} gap={'xs'} wrap={'nowrap'} c={'dimmed'}>
+					<FontAwesomeIcon icon={faThumbTack} size={'xs'} />
+					<Text size={'sm'}>
+						<T k={'home.blog.pinned'} />
+					</Text>
+				</Group>
+			)}
+			{editMode ? (
+				<BlogPostInput
+					content={post.content}
+					onSave={mutate}
+					isSaving={isPending}
+					onCancel={() => setEditMode(false)}
+				/>
+			) : (
 				<>
-					{isAdmin &&
-						<HomeBlogMenuItem post={post} show={!hovered && !focused} setEditMode={setEditMode}/>
-					}
-					<Text dangerouslySetInnerHTML={{__html: post.content}} ref={contentRef}/>
-					<Text c={'dimmed'} size={'sm'} ta={'end'}>{convertUtcToLocal(post.timestamp).format('L LT')}</Text>
+					{isAdmin && <HomeBlogMenuItem post={post} show={!hovered && !focused} setEditMode={setEditMode} />}
+					<Text dangerouslySetInnerHTML={{__html: post.content}} ref={contentRef} />
+					<Text c={'dimmed'} size={'sm'} ta={'end'}>
+						{convertUtcToLocal(post.timestamp).format('L LT')}
+					</Text>
 				</>
-			}
+			)}
 		</Card>
 	);
 }

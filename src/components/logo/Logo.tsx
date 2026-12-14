@@ -26,12 +26,12 @@ export function Logo(props: Readonly<LogoProps>): JSX.Element {
 	return (
 		<UnstyledAnchorLink to={homePath}>
 			<Group gap={'xs'} wrap={'nowrap'}>
-				{!small &&
-                    <Image visibleFrom={'xs'} w={logoWithName ? 230 : 50} src={logo} alt={title} radius={'lg'}/>
-				}
-				{(!logoWithName || small || isXs) &&
-                    <Text size={'lg'} tt={'uppercase'} fw={700} lts={1}>{title}</Text>
-				}
+				{!small && <Image visibleFrom={'xs'} w={logoWithName ? 230 : 50} src={logo} alt={title} radius={'lg'} />}
+				{(!logoWithName || small || isXs) && (
+					<Text size={'lg'} tt={'uppercase'} fw={700} lts={1}>
+						{title}
+					</Text>
+				)}
 			</Group>
 		</UnstyledAnchorLink>
 	);
@@ -51,7 +51,7 @@ type LogoInfo = {
 	 * @default false
 	 **/
 	logoWithName?: boolean;
-}
+};
 
 function useGetInfo(): LogoInfo {
 	switch (useGetGuild()) {
@@ -61,6 +61,7 @@ function useGetInfo(): LogoInfo {
 				logo: ambLogo,
 			};
 		case Guild.DAA: {
+			// oxlint-disable-next-line react-hooks/rules-of-hooks Guild doesn't change without full reload
 			const colorScheme = useComputedColorScheme();
 			return {
 				title: 'Deutsche Arma Allianz',
@@ -69,13 +70,13 @@ function useGetInfo(): LogoInfo {
 			};
 		}
 		case Guild.TTT: {
+			// oxlint-disable-next-line react-hooks/rules-of-hooks Guild doesn't change without full reload
 			const colorScheme = useComputedColorScheme();
 			const isWinter = isWinterSeason();
 			return {
 				title: 'Tactical Training Team',
-				logo: colorScheme === 'dark'
-					? isWinter ? tttLogoWinterWhite : tttLogoWhite
-					: isWinter ? tttLogoWinter : tttLogo,
+				logo:
+					colorScheme === 'dark' ? (isWinter ? tttLogoWinterWhite : tttLogoWhite) : isWinter ? tttLogoWinter : tttLogo,
 				logoWithName: true,
 			};
 		}
@@ -103,5 +104,5 @@ function isWinterSeason(): boolean {
 	const day = today.getDate();
 
 	// Avoid creating two separate date objects and compare month and day directly
-	return (month === 10 && day >= 24) || (month === 11) || (month === 0 && day <= 6);
+	return (month === 10 && day >= 24) || month === 11 || (month === 0 && day <= 6);
 }

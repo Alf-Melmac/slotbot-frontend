@@ -24,17 +24,20 @@ export function useEventSave() {
 
 	const [page, setPage] = useState(
 		<>
-			<DebugCodeBlock formValues={eventPost}/>
+			<DebugCodeBlock formValues={eventPost} />
 			<Stack mt={'xl'}>
 				<Text ta={'center'}>
-					<T k={'event.save.loading.partOne'}/> <AnchorLink to={`/events/calendar${guildUrlPath}`}>
-					<T k={'clickHere'}/></AnchorLink> <T k={'event.save.loading.partThree'}/>
+					<T k={'event.save.loading.partOne'} />{' '}
+					<AnchorLink to={`/events/calendar${guildUrlPath}`}>
+						<T k={'clickHere'} />
+					</AnchorLink>{' '}
+					<T k={'event.save.loading.partThree'} />
 				</Text>
 				<Center>
-					<Loader size={'xl'} type={'bars'}/>
+					<Loader size={'xl'} type={'bars'} />
 				</Center>
 			</Stack>
-		</>,
+		</>
 	);
 
 	const postEvent = () => slotbotServerClient.post(`/events${guildUrlPath}`, eventPost).then((res) => res.data);
@@ -44,17 +47,20 @@ export function useEventSave() {
 		onSuccess: data => {
 			navigate(generatePath('/events/:eventId', {eventId: data.toString()}));
 		},
-		onError: error => {
+		onError: (error) => {
 			setPage(
 				<>
-					<DebugCodeBlock formValues={eventPost}/>
+					<DebugCodeBlock formValues={eventPost} />
 					<Center>
-						<Alert icon={<FontAwesomeIcon icon={faHandshakeSlash}/>} color={'red'}
-							   title={<T k={'error.notification'} args={[error.code ? ` (${error.code})` : '']}/>}>
+						<Alert
+							icon={<FontAwesomeIcon icon={faHandshakeSlash} />}
+							color={'red'}
+							title={<T k={'error.notification'} args={[error.code ? ` (${error.code})` : '']} />}
+						>
 							{error.message}
 						</Alert>
 					</Center>
-				</>,
+				</>
 			);
 		},
 	});
@@ -65,7 +71,7 @@ export function useEventSave() {
 	};
 }
 
-function DebugCodeBlock(props: Readonly<{ formValues: unknown }>): JSX.Element {
+function DebugCodeBlock(props: Readonly<{formValues: unknown}>): JSX.Element {
 	return (
 		<Code block style={{display: 'none'}}>
 			{JSON.stringify(props.formValues, null, 2)}

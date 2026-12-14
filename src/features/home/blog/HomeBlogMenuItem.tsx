@@ -49,29 +49,31 @@ export function HomeBlogMenuItem(props: Readonly<HomeBlogMenuItemProps>): JSX.El
 		},
 	});
 
-	return <Menu withinPortal={false}>
-		<Menu.Target>
-			<ActionIcon variant={'light'} className={cx(classes.actionGroup, show && styleUtils.visuallyHidden)}>
-				<FontAwesomeIcon icon={faEllipsis}/>
-			</ActionIcon>
-		</Menu.Target>
+	return (
+		<Menu withinPortal={false}>
+			<Menu.Target>
+				<ActionIcon variant={'light'} className={cx(classes.actionGroup, show && styleUtils.visuallyHidden)}>
+					<FontAwesomeIcon icon={faEllipsis} />
+				</ActionIcon>
+			</Menu.Target>
 
-		<Menu.Dropdown>
-			<Menu.Item leftSection={<FontAwesomeIcon icon={faEdit}/>} onClick={() => setEditMode(true)}>
-				<T k={'action.edit'}/>
-			</Menu.Item>
-			{post.pinned ?
-				<Menu.Item leftSection={<FontAwesomeIcon icon={faThumbTackSlash}/>} onClick={() => unpinBlogPost()}>
-					<T k={'home.blog.unpin'}/>
+			<Menu.Dropdown>
+				<Menu.Item leftSection={<FontAwesomeIcon icon={faEdit} />} onClick={() => setEditMode(true)}>
+					<T k={'action.edit'} />
 				</Menu.Item>
-				:
-				<Menu.Item leftSection={<FontAwesomeIcon icon={faThumbTack}/>} onClick={() => pinBlogPost()}>
-					<T k={'home.blog.pin'}/>
+				{post.pinned ? (
+					<Menu.Item leftSection={<FontAwesomeIcon icon={faThumbTackSlash} />} onClick={() => unpinBlogPost()}>
+						<T k={'home.blog.unpin'} />
+					</Menu.Item>
+				) : (
+					<Menu.Item leftSection={<FontAwesomeIcon icon={faThumbTack} />} onClick={() => pinBlogPost()}>
+						<T k={'home.blog.pin'} />
+					</Menu.Item>
+				)}
+				<Menu.Item leftSection={<FontAwesomeIcon icon={faTrashCan} />} onClick={() => deleteBlogPostMutation()}>
+					<T k={'action.delete'} />
 				</Menu.Item>
-			}
-			<Menu.Item leftSection={<FontAwesomeIcon icon={faTrashCan}/>} onClick={() => deleteBlogPostMutation()}>
-				<T k={'action.delete'}/>
-			</Menu.Item>
-		</Menu.Dropdown>
-	</Menu>;
+			</Menu.Dropdown>
+		</Menu>
+	);
 }

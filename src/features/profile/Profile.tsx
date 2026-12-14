@@ -20,11 +20,5 @@ export default function Profile(): JSX.Element {
 	});
 	const profileInfo = query.data;
 
-	return <>
-		{profileInfo ?
-			<ProfileInfo profileInfo={profileInfo}/>
-			:
-			<ProfileInfoLoading/>
-		}
-	</>;
+	return <>{profileInfo ? <ProfileInfo profileInfo={profileInfo} /> : <ProfileInfoLoading />}</>;
 }

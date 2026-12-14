@@ -53,15 +53,15 @@ interface SlottableDto {
 }
 
 export enum SlottableState {
-	YES = "YES",
-	YES_OWN = "YES_OWN",
-	YES_REQUIREMENTS_NOT_MET = "YES_REQUIREMENTS_NOT_MET",
-	NO = "NO",
-	NO_BLOCKED = "NO_BLOCKED",
-	NO_RESERVED = "NO_RESERVED",
-	NO_REQUIREMENTS_NOT_MET = "NO_REQUIREMENTS_NOT_MET",
-	NO_BANNED = "NO_BANNED",
-	NOT_AVAILABLE = "NOT_AVAILABLE"
+	YES = 'YES',
+	YES_OWN = 'YES_OWN',
+	YES_REQUIREMENTS_NOT_MET = 'YES_REQUIREMENTS_NOT_MET',
+	NO = 'NO',
+	NO_BLOCKED = 'NO_BLOCKED',
+	NO_RESERVED = 'NO_RESERVED',
+	NO_REQUIREMENTS_NOT_MET = 'NO_REQUIREMENTS_NOT_MET',
+	NO_BANNED = 'NO_BANNED',
+	NOT_AVAILABLE = 'NOT_AVAILABLE',
 }
 
 //endregion event details
@@ -117,8 +117,7 @@ export interface EventUpdateDto extends EventActionDto {
 	squadList: SquadIdDto[];
 }
 
-interface EventFieldIdDto extends Omit<EventFieldDto, 'id'>, IdEntity {
-}
+interface EventFieldIdDto extends Omit<EventFieldDto, 'id'>, IdEntity {}
 
 interface SquadIdDto extends AbstractIdEntityDto {
 	name: string;
@@ -127,8 +126,7 @@ interface SquadIdDto extends AbstractIdEntityDto {
 	requirements: number[];
 }
 
-export interface SlotIdDto extends Omit<SlotDto, 'id'>, IdEntity {
-}
+export interface SlotIdDto extends Omit<SlotDto, 'id'>, IdEntity {}
 
 export interface EventEditDto extends EventUpdateDto {
 	ownerGuild: string;

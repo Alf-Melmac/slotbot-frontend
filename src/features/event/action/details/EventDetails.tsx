@@ -34,38 +34,47 @@ export function EventDetails(): JSX.Element {
 		});
 	};
 
-	const details = filterFrontendIds<EventActionFormType['details'][number]>(form.values.details) as EventUpdateDto['details'];
-	const {mutate} = useEventUpdate({details},
-		result => {
-			// @ts-ignore Details matches here
-			form.setFieldValue('details', result.details);
-			// @ts-ignore
-			form.resetDirty(convertDtoToFormEvent(result));
-		});
-	return <>
-		<SortableList<typeof form.values.details[number]> formPath={'details'} itemProps={{mt: 'sm'}}
-														  renderItem={(item, index) =>
-															  <EventDetail item={item} index={index} key={item.id}/>}
-														  onReorder={reorderDetailsItem}/>
-		<Group gap={'xs'} mt={'xs'}>
-			<AddButton label={'event.details.add'}
-					   onClick={() => form.insertListItem('details', {
-						   title: '',
-						   text: '',
-						   id: randomId(),
-					   } as EventActionFormTypeWorkaround['details'][number])}
-					   disabled={detailsCount >= MAX_DETAILS}/>
-			<CounterBadge currentValue={detailsCount} maxValue={MAX_DETAILS} yellowPhase/>
-		</Group>
-
-		{useEventAction().editMode &&
-			<Group justify={'right'}>
-				<ScrollAffix show={form.isDirty('details')}>
-					<PulsatingButton onClick={() => mutate()} disabled={!form.isDirty('details') || detailsInvalid()}>
-						<T k={'event.details.save'}/>
-					</PulsatingButton>
-				</ScrollAffix>
+	const details = filterFrontendIds<EventActionFormType['details'][number]>(
+		form.values.details
+	) as EventUpdateDto['details'];
+	const {mutate} = useEventUpdate({details}, (result) => {
+		// @ts-expect-error Details matches here
+		form.setFieldValue('details', result.details);
+		// @ts-expect-error type is correct
+		form.resetDirty(convertDtoToFormEvent(result));
+	});
+	return (
+		<>
+			<SortableList<(typeof form.values.details)[number]>
+				formPath={'details'}
+				itemProps={{mt: 'sm'}}
+				renderItem={(item, index) => <EventDetail item={item} index={index} key={item.id} />}
+				onReorder={reorderDetailsItem}
+			/>
+			<Group gap={'xs'} mt={'xs'}>
+				<AddButton
+					label={'event.details.add'}
+					onClick={() =>
+						form.insertListItem('details', {
+							title: '',
+							text: '',
+							id: randomId(),
+						} as EventActionFormTypeWorkaround['details'][number])
+					}
+					disabled={detailsCount >= MAX_DETAILS}
+				/>
+				<CounterBadge currentValue={detailsCount} maxValue={MAX_DETAILS} yellowPhase />
 			</Group>
-		}
-	</>;
+
+			{useEventAction().editMode && (
+				<Group justify={'right'}>
+					<ScrollAffix show={form.isDirty('details')}>
+						<PulsatingButton onClick={() => mutate()} disabled={!form.isDirty('details') || detailsInvalid()}>
+							<T k={'event.details.save'} />
+						</PulsatingButton>
+					</ScrollAffix>
+				</Group>
+			)}
+		</>
+	);
 }

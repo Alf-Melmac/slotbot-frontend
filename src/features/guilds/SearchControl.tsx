@@ -9,22 +9,28 @@ import classes from './SearchControl.module.css';
 
 type SearchControlProps = {
 	big?: boolean;
-}
+};
 
 export function SearchControl(props: Readonly<SearchControlProps>): JSX.Element {
 	const {big = false} = props;
 
 	return (
-		<UnstyledButton w={big ? '70%' : '100%'} px={big ? 'md' : 'xs'} py={big ? undefined : 3}
-						h={big ? 50 : undefined} onClick={() => openSpotlight()}
-						className={classes.root} mod={{big}}>
+		<UnstyledButton
+			w={big ? '70%' : '100%'}
+			px={big ? 'md' : 'xs'}
+			py={big ? undefined : 3}
+			h={big ? 50 : undefined}
+			onClick={() => openSpotlight()}
+			className={classes.root}
+			mod={{big}}
+		>
 			<Group wrap={'nowrap'}>
-				<FontAwesomeIcon icon={faMagnifyingGlass}/>
+				<FontAwesomeIcon icon={faMagnifyingGlass} />
 				<Group justify={'space-between'} className={classes.text}>
 					<Text size={big ? 'lg' : 'sm'} c={'dimmed'}>
-						<T k={big ? 'guilds.search' : 'search'}/>
+						<T k={big ? 'guilds.search' : 'search'} />
 					</Text>
-					<SearchKeys visibleFrom={'md'}/>
+					<SearchKeys visibleFrom={'md'} />
 				</Group>
 			</Group>
 		</UnstyledButton>

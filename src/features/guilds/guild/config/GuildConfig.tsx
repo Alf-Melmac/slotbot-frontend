@@ -30,8 +30,8 @@ export default function GuildConfig(): JSX.Element {
 
 	const {data: guildConfig, isLoading: isConfigLoading, isError: isConfigError} = useGetGuildConfig(guildId);
 
-	if (isGuildError || isConfigError) return <NotFoundPage/>;
-	if (isConfigLoading || !guildConfig || !guild) return <GuildConfigLoading/>;
+	if (isGuildError || isConfigError) return <NotFoundPage />;
+	if (isConfigLoading || !guildConfig || !guild) return <GuildConfigLoading />;
 
 	const breadcrumbItems = [
 		{
@@ -48,49 +48,55 @@ export default function GuildConfig(): JSX.Element {
 		},
 	];
 
-	return <>
-		<Breadcrumb items={breadcrumbItems}/>
+	return (
+		<>
+			<Breadcrumb items={breadcrumbItems} />
 
-		<Stack gap={'lg'}>
-			<Box>
-				<Title order={1}><T k={'configuration'}/></Title>
-				<T k={'configuration.description'}/>
-			</Box>
+			<Stack gap={'lg'}>
+				<Box>
+					<Title order={1}>
+						<T k={'configuration'} />
+					</Title>
+					<T k={'configuration.description'} />
+				</Box>
 
-			<GuildPageProvider guildId={guildId} isAdmin={true}>
-				<ConfigItem title={'guild.requirementList'} description={'guild.requirementList.description'}>
-					<GuildRequirementList/>
-				</ConfigItem>
+				<GuildPageProvider guildId={guildId} isAdmin={true}>
+					<ConfigItem title={'guild.requirementList'} description={'guild.requirementList.description'}>
+						<GuildRequirementList />
+					</ConfigItem>
 
-				<ConfigItem title={'event.eventTypes'}>
-					<GuildEventTypes/>
-				</ConfigItem>
+					<ConfigItem title={'event.eventTypes'}>
+						<GuildEventTypes />
+					</ConfigItem>
 
-				<ConfigItem title={'guild.bans'}>
-					<GuildBans/>
-				</ConfigItem>
+					<ConfigItem title={'guild.bans'}>
+						<GuildBans />
+					</ConfigItem>
 
-				<ConfigItem title={'integration.discord'}>
-					<GuildDiscordIntegrationConfig {...guildConfig}/>
-				</ConfigItem>
-			</GuildPageProvider>
-		</Stack>
-	</>;
+					<ConfigItem title={'integration.discord'}>
+						<GuildDiscordIntegrationConfig {...guildConfig} />
+					</ConfigItem>
+				</GuildPageProvider>
+			</Stack>
+		</>
+	);
 }
 
 type ConfigItemProps = {
 	title: TextKey;
 	description?: TextKey;
-}
+};
 
 function ConfigItem(props: Readonly<PropsWithChildren<ConfigItemProps>>): JSX.Element {
-	return <Stack gap={'xs'}>
-		<Title order={2}><T k={props.title}/></Title>
-		{props.description &&
-			<T k={props.description}/>
-		}
-		<Paper p={'md'} withBorder className={classes.card}>
-			{props.children}
-		</Paper>
-	</Stack>;
+	return (
+		<Stack gap={'xs'}>
+			<Title order={2}>
+				<T k={props.title} />
+			</Title>
+			{props.description && <T k={props.description} />}
+			<Paper p={'md'} withBorder className={classes.card}>
+				{props.children}
+			</Paper>
+		</Stack>
+	);
 }

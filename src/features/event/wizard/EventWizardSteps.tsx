@@ -31,34 +31,60 @@ export function EventWizardSteps(props: Readonly<EventWizardStepsProps>): JSX.El
 
 	const {mutate, eventWizardFinish} = useEventSave();
 
-	return <>
-		<Stepper active={active} mt={'sm'} orientation={useIsMobile() ? 'vertical' : undefined}>
-			<Stepper.Step label={<T k={'event.wizard.step.general'}/>} description={<T k={'event.wizard.step.general.description'}/>}>
-				<EventGeneralInformation/>
-			</Stepper.Step>
-			<Stepper.Step label={<T k={'event.wizard.step.description'}/>} description={<T k={'event.wizard.step.description.title'}/>}>
-				<EventDescriptionsForWizard/>
-			</Stepper.Step>
-			<Stepper.Step label={<T k={'event.wizard.step.details'}/>} description={<T k={'event.wizard.step.details.description'}/>}>
-				<EventDetailsPage/>
-			</Stepper.Step>
-			<Stepper.Step label={<T k={'event.wizard.step.slots'}/>} description={<T k={'event.wizard.step.slots.description'}/>}>
-				<EventSlotlist/>
-			</Stepper.Step>
+	return (
+		<>
+			<Stepper active={active} mt={'sm'} orientation={useIsMobile() ? 'vertical' : undefined}>
+				<Stepper.Step
+					label={<T k={'event.wizard.step.general'} />}
+					description={<T k={'event.wizard.step.general.description'} />}
+				>
+					<EventGeneralInformation />
+				</Stepper.Step>
+				<Stepper.Step
+					label={<T k={'event.wizard.step.description'} />}
+					description={<T k={'event.wizard.step.description.title'} />}
+				>
+					<EventDescriptionsForWizard />
+				</Stepper.Step>
+				<Stepper.Step
+					label={<T k={'event.wizard.step.details'} />}
+					description={<T k={'event.wizard.step.details.description'} />}
+				>
+					<EventDetailsPage />
+				</Stepper.Step>
+				<Stepper.Step
+					label={<T k={'event.wizard.step.slots'} />}
+					description={<T k={'event.wizard.step.slots.description'} />}
+				>
+					<EventSlotlist />
+				</Stepper.Step>
 
-			<Stepper.Completed>
-				{eventWizardFinish}
-			</Stepper.Completed>
-		</Stepper>
+				<Stepper.Completed>{eventWizardFinish}</Stepper.Completed>
+			</Stepper>
 
-		<Group justify={'right'} mt={'lg'}>
-			{active !== 0 && active !== WIZARD_STEPS_COUNT &&
-				<Button variant={'default'} onClick={prevStep}><T k={'action.previous'}/></Button>}
-			{active < WIZARD_STEPS_COUNT - 1 && <Button onClick={nextStep}><T k={'action.next'}/></Button>}
-			{active === WIZARD_STEPS_COUNT - 1 && <Button color={'green'} onClick={() => {
-				nextStep();
-				mutate();
-			}}><T k={'action.save'}/></Button>}
-		</Group>
-	</>;
+			<Group justify={'right'} mt={'lg'}>
+				{active !== 0 && active !== WIZARD_STEPS_COUNT && (
+					<Button variant={'default'} onClick={prevStep}>
+						<T k={'action.previous'} />
+					</Button>
+				)}
+				{active < WIZARD_STEPS_COUNT - 1 && (
+					<Button onClick={nextStep}>
+						<T k={'action.next'} />
+					</Button>
+				)}
+				{active === WIZARD_STEPS_COUNT - 1 && (
+					<Button
+						color={'green'}
+						onClick={() => {
+							nextStep();
+							mutate();
+						}}
+					>
+						<T k={'action.save'} />
+					</Button>
+				)}
+			</Group>
+		</>
+	);
 }

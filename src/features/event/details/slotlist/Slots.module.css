@@ -1,10 +1,11 @@
 .grid {
 	display: grid;
 	grid-template-columns: minmax(5%, min-content) 4fr 5fr;
-	& [data-slot_item] { /*Replacement for gap to style background*/
+	/*Replacement for gap to style background*/
+	& [data-slot_item] {
 		padding-top: rem(3);
 		padding-bottom: rem(2);
-		&:nth-child(-n+2) {
+		&:nth-child(-n + 2) {
 			padding-right: rem(8);
 		}
 	}
@@ -26,7 +27,7 @@
 	position: relative;
 
 	&:before {
-		content: "";
+		content: '';
 		position: absolute;
 		display: block;
 		top: 0;

@@ -2,7 +2,7 @@ import {Alert, Center} from '@mantine/core';
 import {JSX} from 'react';
 
 type GeneralErrorProps = {
-	error: Error | null
+	error: Error | null;
 };
 
 export function GeneralError(props: Readonly<GeneralErrorProps>): JSX.Element {
@@ -10,7 +10,9 @@ export function GeneralError(props: Readonly<GeneralErrorProps>): JSX.Element {
 
 	return (
 		<Center>
-			<Alert title={'Oh no!'} color={'red'}>{error ? error.message : ''}</Alert>
+			<Alert title={'Oh no!'} color={'red'}>
+				{error ? error.message : ''}
+			</Alert>
 		</Center>
 	);
 }

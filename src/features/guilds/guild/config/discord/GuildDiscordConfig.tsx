@@ -12,17 +12,21 @@ export function GuildDiscordConfig(props: Readonly<PropsWithChildren>): JSX.Elem
 	const {guildId} = useGuildPage();
 	const integrationQuery = useGetDiscordIntegration(guildId);
 
-	return <>
-		{integrationQuery.data?.connected === false ?
-			<Button color={'blue'} mt={3}
-					leftSection={<FontAwesomeIcon icon={faDiscord}/>}
-					component={AnchorBlank} href={'https://slotbot.de/invite'}>
-				<T k={'integration.discord.invite'}/>
-			</Button>
-			:
-			<GuildDiscordConfigProvider {...integrationQuery}>
-				{props.children}
-			</GuildDiscordConfigProvider>
-		}
-	</>;
+	return (
+		<>
+			{integrationQuery.data?.connected === false ? (
+				<Button
+					color={'blue'}
+					mt={3}
+					leftSection={<FontAwesomeIcon icon={faDiscord} />}
+					component={AnchorBlank}
+					href={'https://slotbot.de/invite'}
+				>
+					<T k={'integration.discord.invite'} />
+				</Button>
+			) : (
+				<GuildDiscordConfigProvider {...integrationQuery}>{props.children}</GuildDiscordConfigProvider>
+			)}
+		</>
+	);
 }

@@ -47,34 +47,47 @@ export function EventDetailRequirementLists(props: Readonly<EventDetailRequireme
 		},
 	});
 
-	return <Table highlightOnHover stickyHeader>
-		<Table.Thead>
-			<Table.Tr>
-				<Table.Th><T k={'guild.requirementList.name'}/></Table.Th>
-				<Table.Th><T k={'guild.requirementList'}/></Table.Th>
-				<Table.Th><T k={'guild.requirementList.available'}/></Table.Th>
-			</Table.Tr>
-		</Table.Thead>
-		<Table.Tbody>
-			{isLoading ?
-				<LoadingRows columns={5}/>
-				:
-				data?.map((list) => (
-					<Table.Tr key={list.id}>
-						<Table.Td>
-							{list.name}
-						</Table.Td>
-						<Table.Td>
-							<Requirements requirements={list.requirements}/>
-						</Table.Td>
-						<Table.Td>
-							<Switch checked={list.active} disabled={isPending} onChange={(event) => mutate({
-								listId: list.id,
-								active: event.currentTarget.checked,
-							})}/>
-						</Table.Td>
-					</Table.Tr>
-				))}
-		</Table.Tbody>
-	</Table>;
+	return (
+		<Table highlightOnHover stickyHeader>
+			<Table.Thead>
+				<Table.Tr>
+					<Table.Th>
+						<T k={'guild.requirementList.name'} />
+					</Table.Th>
+					<Table.Th>
+						<T k={'guild.requirementList'} />
+					</Table.Th>
+					<Table.Th>
+						<T k={'guild.requirementList.available'} />
+					</Table.Th>
+				</Table.Tr>
+			</Table.Thead>
+			<Table.Tbody>
+				{isLoading ? (
+					<LoadingRows columns={5} />
+				) : (
+					data?.map((list) => (
+						<Table.Tr key={list.id}>
+							<Table.Td>{list.name}</Table.Td>
+							<Table.Td>
+								<Requirements requirements={list.requirements} />
+							</Table.Td>
+							<Table.Td>
+								<Switch
+									checked={list.active}
+									disabled={isPending}
+									onChange={(event) =>
+										mutate({
+											listId: list.id,
+											active: event.currentTarget.checked,
+										})
+									}
+								/>
+							</Table.Td>
+						</Table.Tr>
+					))
+				)}
+			</Table.Tbody>
+		</Table>
+	);
 }

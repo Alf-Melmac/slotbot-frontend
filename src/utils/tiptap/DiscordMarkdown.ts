@@ -59,7 +59,7 @@ function fragmentToMarkdown(parent: Node): string {
 			} else if (parent.type.name === OrderedList.name) {
 				fragment += '1. ';
 			}
-			node.content.forEach(item => {
+			node.content.forEach((item) => {
 				fragment += fragmentToMarkdown(item) + '\n';
 			});
 		}
@@ -68,14 +68,15 @@ function fragmentToMarkdown(parent: Node): string {
 }
 
 function escape(text: string): string {
-	return text.replaceAll(/([*_`~\\])/g, String.raw`\$1`)
+	return text
+		.replaceAll(/([*_`~\\])/g, String.raw`\$1`)
 		.replaceAll(/^((?:#+|-|-#)\s)/g, String.raw`\$1`)
 		.replaceAll(/^(\d)(\.\s)/g, String.raw`$1\$2`);
 }
 
 type DiscordMarkdownStorage = {
 	markdown: () => string;
-}
+};
 
 declare module '@tiptap/core' {
 	// noinspection JSUnusedGlobalSymbols

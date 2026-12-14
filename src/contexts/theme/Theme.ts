@@ -24,7 +24,8 @@ function useGetGlobalTheme(): ReturnType<typeof createTheme> {
 			],
 		},
 
-		fontFamily: 'Roboto,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji',
+		fontFamily:
+			'Roboto,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji',
 
 		fontSizes: {
 			xs: rem(12),

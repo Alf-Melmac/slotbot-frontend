@@ -40,7 +40,10 @@ export function useEventTypeDefaults(eventTypeId: EventTypeDto['id'] | undefined
 	return {query, defaultFields};
 }
 
-function buildDefaultFields(queryData: EventDetailDefaultDto[] | undefined, transformBooleanValues: boolean): EventDetailDefaultDto[] | undefined {
+function buildDefaultFields(
+	queryData: EventDetailDefaultDto[] | undefined,
+	transformBooleanValues: boolean
+): EventDetailDefaultDto[] | undefined {
 	const defaultFields = queryData;
 	if (defaultFields) {
 		for (const field of defaultFields) {

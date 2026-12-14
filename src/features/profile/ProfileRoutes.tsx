@@ -7,29 +7,35 @@ import {JSX, lazy, Suspense} from 'react';
 function MyProfile(): JSX.Element {
 	const {user} = useAuth();
 
-	return <RequireAuth><Navigate to={`/profile/${user?.id}`}/></RequireAuth>;
+	return (
+		<RequireAuth>
+			<Navigate to={`/profile/${user?.id}`} />
+		</RequireAuth>
+	);
 }
 
 export const profileRoutes: RouteObject[] = [
 	{
 		path: 'me',
-		element: <MyProfile/>,
+		element: <MyProfile />,
 	},
 	{
 		path: ':userId',
-		element: <ProfilePage/>,
+		element: <ProfilePage />,
 	},
 	notFoundRoute,
 ];
 
 export type ProfilePageParams = {
-	userId: string
+	userId: string;
 };
 
-function ProfilePage(): JSX.Element {
-	const Profile = lazy(() => import('./Profile'));
+const Profile = lazy(() => import('./Profile'));
 
-	return <Suspense fallback={<></>}>
-		<Profile/>
-	</Suspense>;
+function ProfilePage(): JSX.Element {
+	return (
+		<Suspense fallback={<></>}>
+			<Profile />
+		</Suspense>
+	);
 }

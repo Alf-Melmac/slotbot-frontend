@@ -48,8 +48,13 @@ export function EventDetailDefaultFormTextField({form, index}: Readonly<EventDet
 		onUpdate: ({editor}) => {
 			form.setFieldValue(formPath, editor.getHTML(), {forceUpdate: false});
 
-			form.setFieldError(formPath, validate(editor.storage.characterCount.characters() > EMBEDDABLE_VALUE,
-				<T k={'validation.maxLength'} args={[EMBEDDABLE_VALUE]}/>));
+			form.setFieldError(
+				formPath,
+				validate(
+					editor.storage.characterCount.characters() > EMBEDDABLE_VALUE,
+					<T k={'validation.maxLength'} args={[EMBEDDABLE_VALUE]} />
+				)
+			);
 		},
 	});
 

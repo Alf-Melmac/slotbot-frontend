@@ -7,18 +7,22 @@ type EventFieldsProps = {
 };
 
 export function EventFields(props: Readonly<EventFieldsProps>): JSX.Element {
-	return <Grid rowGap={'xs'}>
-		{props.fields.map((field, index) => (
-			<Fragment key={field.id}>
-				<Grid.Col span={4}>
-					<Text component={'label'} fw={'bold'} htmlFor={`field${index}`}>{field.title}</Text>
-				</Grid.Col>
-				<Grid.Col span={8}>
-					<Typography>
-						<Text dangerouslySetInnerHTML={{__html: field.textAsHtml}}/>
-					</Typography>
-				</Grid.Col>
-			</Fragment>
-		))}
-	</Grid>;
+	return (
+		<Grid rowGap={'xs'}>
+			{props.fields.map((field, index) => (
+				<Fragment key={field.id}>
+					<Grid.Col span={4}>
+						<Text component={'label'} fw={'bold'} htmlFor={`field${index}`}>
+							{field.title}
+						</Text>
+					</Grid.Col>
+					<Grid.Col span={8}>
+						<Typography>
+							<Text dangerouslySetInnerHTML={{__html: field.textAsHtml}} />
+						</Typography>
+					</Grid.Col>
+				</Fragment>
+			))}
+		</Grid>
+	);
 }

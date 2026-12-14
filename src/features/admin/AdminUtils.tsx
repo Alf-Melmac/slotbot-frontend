@@ -10,7 +10,10 @@ export default function AdminUtils(): JSX.Element {
 	useTranslatedDocumentTitle('documentTitle.admin.utils');
 	const [action, setAction] = useState('');
 	const [body, setBody] = useState('');
-	const postAction = () => slotbotServerClient.post(`/admin/utils/${action}`, body, {headers: {'Content-Type': 'text/plain'}}).then(voidFunction);
+	const postAction = () =>
+		slotbotServerClient
+			.post(`/admin/utils/${action}`, body, {headers: {'Content-Type': 'text/plain'}})
+			.then(voidFunction);
 	const {mutate} = useMutation<void, AxiosError>({
 		mutationFn: postAction,
 		onSuccess: () => {
@@ -20,7 +23,7 @@ export default function AdminUtils(): JSX.Element {
 		onSettled: () => {
 			setAction('');
 			setBody('');
-		}
+		},
 	});
 	useEffect(() => {
 		if (!action) return;
@@ -39,8 +42,12 @@ export default function AdminUtils(): JSX.Element {
 				Rebuild global ICS calendars
 			</Button>
 			<Group align={'flex-end'} grow>
-				<TextInput label={'Guild ID'} placeholder={'123456789012345678'} value={body}
-						   onChange={(e) => setBody(e.currentTarget.value)}/>
+				<TextInput
+					label={'Guild ID'}
+					placeholder={'123456789012345678'}
+					value={body}
+					onChange={(e) => setBody(e.currentTarget.value)}
+				/>
 				<Button size={'lg'} color={'red'} onClick={() => setAction('leaveGuild')}>
 					Leave Guild
 				</Button>

@@ -23,41 +23,49 @@ export function GuildBans(): JSX.Element {
 		queryFn: getGuildBans,
 	});
 
-	return <ScrollArea h={250}>
-		<Table highlightOnHover stickyHeader>
-			<Table.Thead>
-				<Table.Tr>
-					<Table.Th><T k={'user.name'}/></Table.Th>
-					<Table.Th><T k={'guild.ban.reason'}/></Table.Th>
-					<Table.Th><T k={'guild.ban.timestamp'}/></Table.Th>
-					<Table.Th></Table.Th>
-				</Table.Tr>
-			</Table.Thead>
-			<Table.Tbody>
-				{isLoading ?
-					<LoadingRows columns={4}/>
-					:
-					data?.map((ban) => (
-						<Table.Tr key={ban.user.id}>
-							<Table.Td>
-								<GuildUser {...ban.user}/>
-							</Table.Td>
-							<Table.Td>
-								{ban.reason}
-							</Table.Td>
-							<Table.Td>
-								{convertUtcToLocal(ban.bannedAt).format('L LT')}
-							</Table.Td>
-							<Table.Td>
-								<UnbanUser ban={ban} guildId={guildId}/>
-							</Table.Td>
-						</Table.Tr>
-					))
-				}
-			</Table.Tbody>
-		</Table>
-		{data?.length === 0 && <Center mt={'sm'}><T k={'guild.bans.none'}/></Center>}
-	</ScrollArea>;
+	return (
+		<ScrollArea h={250}>
+			<Table highlightOnHover stickyHeader>
+				<Table.Thead>
+					<Table.Tr>
+						<Table.Th>
+							<T k={'user.name'} />
+						</Table.Th>
+						<Table.Th>
+							<T k={'guild.ban.reason'} />
+						</Table.Th>
+						<Table.Th>
+							<T k={'guild.ban.timestamp'} />
+						</Table.Th>
+						<Table.Th></Table.Th>
+					</Table.Tr>
+				</Table.Thead>
+				<Table.Tbody>
+					{isLoading ? (
+						<LoadingRows columns={4} />
+					) : (
+						data?.map((ban) => (
+							<Table.Tr key={ban.user.id}>
+								<Table.Td>
+									<GuildUser {...ban.user} />
+								</Table.Td>
+								<Table.Td>{ban.reason}</Table.Td>
+								<Table.Td>{convertUtcToLocal(ban.bannedAt).format('L LT')}</Table.Td>
+								<Table.Td>
+									<UnbanUser ban={ban} guildId={guildId} />
+								</Table.Td>
+							</Table.Tr>
+						))
+					)}
+				</Table.Tbody>
+			</Table>
+			{data?.length === 0 && (
+				<Center mt={'sm'}>
+					<T k={'guild.bans.none'} />
+				</Center>
+			)}
+		</ScrollArea>
+	);
 }
 
 type UnbanUserProps = {
@@ -65,16 +73,21 @@ type UnbanUserProps = {
 } & Pick<ReturnType<typeof useGuildPage>, 'guildId'>;
 
 function UnbanUser(props: Readonly<UnbanUserProps>): JSX.Element {
-	const {ban: {user}, guildId} = props;
+	const {
+		ban: {user},
+		guildId,
+	} = props;
 
 	const queryClient = useQueryClient();
 	const deleteGuildBan = () => slotbotServerClient.delete(`/guilds/${guildId}/users/${user.id}/ban`).then(voidFunction);
 	const {mutate} = useMutation<void, AxiosError>({
 		mutationFn: deleteGuildBan,
 		onSuccess: () => {
-			queryClient.setQueryData(['guildBans', guildId], (data: GuildBanDto[]) => data.filter((ban) => ban.user.id !== user.id));
+			queryClient.setQueryData(['guildBans', guildId], (data: GuildBanDto[]) =>
+				data.filter((ban) => ban.user.id !== user.id)
+			);
 			showNotification({
-				title: <T k={'guild.ban.unbanned'}/>,
+				title: <T k={'guild.ban.unbanned'} />,
 				message: <></>,
 				color: 'green',
 			});
@@ -82,9 +95,11 @@ function UnbanUser(props: Readonly<UnbanUserProps>): JSX.Element {
 		onError: errorNotification,
 	});
 
-	return <Tooltip label={<T k={'guild.ban.unban'}/>}>
-		<ActionIcon variant={'default'} onClick={() => mutate()}>
-			<FontAwesomeIcon icon={faUserCheck}/>
-		</ActionIcon>
-	</Tooltip>;
+	return (
+		<Tooltip label={<T k={'guild.ban.unban'} />}>
+			<ActionIcon variant={'default'} onClick={() => mutate()}>
+				<FontAwesomeIcon icon={faUserCheck} />
+			</ActionIcon>
+		</Tooltip>
+	);
 }

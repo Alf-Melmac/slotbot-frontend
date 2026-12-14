@@ -17,7 +17,8 @@ type RequirementsNotMetProps = {
 
 export function RequirementsNotMet({requirementsNotMet}: Readonly<RequirementsNotMetProps>): JSX.Element {
 	const queryClient = useQueryClient();
-	const fulfillRequirement = (requirementId: number) => slotbotServerClient.put(`/requirements/${requirementId}`).then(voidFunction);
+	const fulfillRequirement = (requirementId: number) =>
+		slotbotServerClient.put(`/requirements/${requirementId}`).then(voidFunction);
 	const {mutate, isPending} = useMutation<void, AxiosError, number>({
 		mutationFn: fulfillRequirement,
 		onSuccess: () => {
@@ -32,32 +33,45 @@ export function RequirementsNotMet({requirementsNotMet}: Readonly<RequirementsNo
 		return <></>;
 	}
 
-	return <Popover withArrow offset={4}>
-		<Popover.Target>
-			<ActionIcon color={'yellow'} variant={'light'}>
-				<FontAwesomeIcon icon={faTriangleExclamation}/>
-			</ActionIcon>
-		</Popover.Target>
-		<Popover.Dropdown>
-			<Stack gap={'xs'}>
-				<T k={'event.details.action.slot.requirementsNotMet.all'}/>
-				{requirementsNotMet.map(list => <Stack key={list.id} gap={2}>
-					<Flex align={'center'} wrap={'nowrap'} className={classes.listLabel}>
-						{list.name}
-						{list.enforced && <span className={classes.required} aria-hidden>&nbsp;*</span>}
-					</Flex>
-					{list.requirements.map(requirement =>
-						<Group key={requirement.id} justify={'space-between'} wrap={'nowrap'}>
-							<Requirement requirement={requirement}/>
-							<ButtonWithDisabledTooltip
-								size={'compact-sm'} variant={'outline'} disabled={!list.memberAssignable}
-								tooltip={'event.details.action.slot.requirementsNotMet.mark.disabled'}
-								onClick={() => mutate(requirement.id)} loading={isPending}>
-								<T k={'event.details.action.slot.requirementsNotMet.mark'}/>
-							</ButtonWithDisabledTooltip>
-						</Group>)}
-				</Stack>)}
-			</Stack>
-		</Popover.Dropdown>
-	</Popover>;
+	return (
+		<Popover withArrow offset={4}>
+			<Popover.Target>
+				<ActionIcon color={'yellow'} variant={'light'}>
+					<FontAwesomeIcon icon={faTriangleExclamation} />
+				</ActionIcon>
+			</Popover.Target>
+			<Popover.Dropdown>
+				<Stack gap={'xs'}>
+					<T k={'event.details.action.slot.requirementsNotMet.all'} />
+					{requirementsNotMet.map((list) => (
+						<Stack key={list.id} gap={2}>
+							<Flex align={'center'} wrap={'nowrap'} className={classes.listLabel}>
+								{list.name}
+								{list.enforced && (
+									<span className={classes.required} aria-hidden>
+										&nbsp;*
+									</span>
+								)}
+							</Flex>
+							{list.requirements.map((requirement) => (
+								<Group key={requirement.id} justify={'space-between'} wrap={'nowrap'}>
+									<Requirement requirement={requirement} />
+									<ButtonWithDisabledTooltip
+										size={'compact-sm'}
+										variant={'outline'}
+										disabled={!list.memberAssignable}
+										tooltip={'event.details.action.slot.requirementsNotMet.mark.disabled'}
+										onClick={() => mutate(requirement.id)}
+										loading={isPending}
+									>
+										<T k={'event.details.action.slot.requirementsNotMet.mark'} />
+									</ButtonWithDisabledTooltip>
+								</Group>
+							))}
+						</Stack>
+					))}
+				</Stack>
+			</Popover.Dropdown>
+		</Popover>
+	);
 }

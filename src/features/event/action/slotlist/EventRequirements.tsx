@@ -18,46 +18,56 @@ export function EventRequirements(): JSX.Element {
 			form.setFieldValue('requirements', []);
 		} else {
 			//Only keep requirements that are still available
-			form.setFieldValue('requirements', form.values.requirements.filter((requirement) => data
-				.some(requirementList => requirementList.requirements
-					.some(r => r.id === Number.parseInt(requirement)))));
+			form.setFieldValue(
+				'requirements',
+				form.values.requirements.filter((requirement) =>
+					data.some((requirementList) =>
+						requirementList.requirements.some((r) => r.id === Number.parseInt(requirement))
+					)
+				)
+			);
 		}
 	}, [data]);
 
 	if (isLoading) {
-		return <Skeleton maw={500} height={60} mb={'xs'}/>;
+		return <Skeleton maw={500} height={60} mb={'xs'} />;
 	}
 
 	if (data?.length === 0) {
 		return <></>;
 	}
-	return <>
-		{data ?
-			<Box maw={500} mb={'xs'}>
-				<MultiSelect label={<T k={'event.requirements'}/>}
-							 description={<T k={'event.requirements.description'}/>}
-							 placeholder={t('event.requirements.placeholder')}
-							 data={data.map(requirementList => ({
-									 group: requirementList.name,
-									 items: requirementList.requirements.map(requirement => {
-										 return {
-											 value: `${requirement.id}`,
-											 label: requirement.name,
-										 };
-									 }),
-								 }),
-							 )}
-							 clearable searchable
-							 {...form.getInputProps('requirements')}/>
-			</Box>
-			:
-			<>
-				<Alert icon={<FontAwesomeIcon icon={faCircleExclamation}/>} color={'red'}>
-					<T k={'event.requirements.error'}/>
-				</Alert>
+	return (
+		<>
+			{data ? (
 				<Box maw={500} mb={'xs'}>
-					<Select label={<T k={'event.requirements'}/>} data={[]} disabled/>
+					<MultiSelect
+						label={<T k={'event.requirements'} />}
+						description={<T k={'event.requirements.description'} />}
+						placeholder={t('event.requirements.placeholder')}
+						data={data.map((requirementList) => ({
+							group: requirementList.name,
+							items: requirementList.requirements.map((requirement) => {
+								return {
+									value: `${requirement.id}`,
+									label: requirement.name,
+								};
+							}),
+						}))}
+						clearable
+						searchable
+						{...form.getInputProps('requirements')}
+					/>
 				</Box>
-			</>}
-	</>;
+			) : (
+				<>
+					<Alert icon={<FontAwesomeIcon icon={faCircleExclamation} />} color={'red'}>
+						<T k={'event.requirements.error'} />
+					</Alert>
+					<Box maw={500} mb={'xs'}>
+						<Select label={<T k={'event.requirements'} />} data={[]} disabled />
+					</Box>
+				</>
+			)}
+		</>
+	);
 }

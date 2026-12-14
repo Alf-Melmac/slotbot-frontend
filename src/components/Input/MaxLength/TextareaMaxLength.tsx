@@ -8,5 +8,5 @@ export function TextareaMaxLength(props: Readonly<TextareaProps>): JSX.Element {
 	if (typeof value !== 'string') {
 		throw new TypeError('Wrong component used.');
 	}
-	return <Textarea {...MaxLengthHelper(maxLength, value, props)}/>;
+	return <Textarea {...MaxLengthHelper(maxLength, value, props)} />;
 }

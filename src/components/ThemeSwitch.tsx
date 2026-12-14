@@ -10,16 +10,16 @@ export function ThemeSwitchAsMenuItem(): JSX.Element {
 	const dark = colorScheme === 'dark';
 
 	return (
-		<Menu.Item leftSection={dark ? <LightThemeIcon/> : <DarkThemeIcon/>} onClick={() => toggleColorScheme()}>
-			<T k={dark ? 'theme.toggle.light' : 'theme.toggle.dark'}/>
+		<Menu.Item leftSection={dark ? <LightThemeIcon /> : <DarkThemeIcon />} onClick={() => toggleColorScheme()}>
+			<T k={dark ? 'theme.toggle.light' : 'theme.toggle.dark'} />
 		</Menu.Item>
 	);
 }
 
 function LightThemeIcon(props: Readonly<Omit<FontAwesomeIconProps, 'icon' | 'color'>>): JSX.Element {
-	return <FontAwesomeIcon icon={faSun} className={classes.light} {...props}/>;
+	return <FontAwesomeIcon icon={faSun} className={classes.light} {...props} />;
 }
 
 function DarkThemeIcon(props: Readonly<Omit<FontAwesomeIconProps, 'icon' | 'color'>>): JSX.Element {
-	return <FontAwesomeIcon icon={faMoon} className={classes.dark} {...props}/>;
+	return <FontAwesomeIcon icon={faMoon} className={classes.dark} {...props} />;
 }

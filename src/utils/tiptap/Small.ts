@@ -12,11 +12,11 @@ declare module '@tiptap/core' {
 			/**
 			 * Set a small node
 			 */
-			setSmall: () => ReturnType,
+			setSmall: () => ReturnType;
 			/**
 			 * Toggle a small node
 			 */
-			toggleSmall: () => ReturnType,
+			toggleSmall: () => ReturnType;
 		};
 	}
 }
@@ -58,12 +58,16 @@ export const Small = Node.create<SmallOptions>({
 
 	addCommands() {
 		return {
-			setSmall: () => ({commands}) => {
-				return commands.setNode(this.name);
-			},
-			toggleSmall: () => ({commands}) => {
-				return commands.toggleNode(this.name, Paragraph.name);
-			},
+			setSmall:
+				() =>
+				({commands}) => {
+					return commands.setNode(this.name);
+				},
+			toggleSmall:
+				() =>
+				({commands}) => {
+					return commands.toggleNode(this.name, Paragraph.name);
+				},
 		};
 	},
 

@@ -51,18 +51,17 @@ export function CharacterCountCacheProvider({children}: Readonly<PropsWithChildr
 		cacheRef.current.details.splice(removedIndex, 1);
 	}, []);
 
-	const value = useMemo(() => ({
-		cacheRef,
-		setCharacterCount,
-		reorderDetailsItem,
-		removeDetailsItem,
-	}), [cacheRef, setCharacterCount, reorderDetailsItem, removeDetailsItem]);
-
-	return (
-		<CharacterCountCacheContext.Provider value={value}>
-			{children}
-		</CharacterCountCacheContext.Provider>
+	const value = useMemo(
+		() => ({
+			cacheRef,
+			setCharacterCount,
+			reorderDetailsItem,
+			removeDetailsItem,
+		}),
+		[cacheRef, setCharacterCount, reorderDetailsItem, removeDetailsItem]
 	);
+
+	return <CharacterCountCacheContext.Provider value={value}>{children}</CharacterCountCacheContext.Provider>;
 }
 
 const CharacterCountCacheContext = createContext<CharacterCountCacheContextType | undefined>(undefined);

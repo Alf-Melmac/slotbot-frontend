@@ -14,13 +14,21 @@ import cx from 'clsx';
 import {SlottableState} from '../../eventTypes';
 import {RequirementsNotMet} from './requirements/RequirementsNotMet';
 
-export type SlotTextProps = { slot: SlotlistProps['slots'][number] } & Pick<GroupProps, 'className' | 'mod'>;
+export type SlotTextProps = {slot: SlotlistProps['slots'][number]} & Pick<GroupProps, 'className' | 'mod'>;
 
 /**
  * Displays the content of a slot. This includes empty, blocked and reserved slots.
  */
 export function SlotText(props: Readonly<SlotTextProps>): JSX.Element {
-	const {slot: {id, text, slottable: {state: slottableState, requirementsNotMet}}, className, mod} = props;
+	const {
+		slot: {
+			id,
+			text,
+			slottable: {state: slottableState, requirementsNotMet},
+		},
+		className,
+		mod,
+	} = props;
 
 	const {mutateSlotting, mutateUnslotting} = useSlotting(id);
 	const {pendingSlotting} = useEventDetailsSlotlist();
@@ -28,39 +36,62 @@ export function SlotText(props: Readonly<SlotTextProps>): JSX.Element {
 	if (slottableState === SlottableState.NO_BLOCKED) {
 		return <Italic mod={mod}>{text}</Italic>;
 	}
-	if (slottableState === SlottableState.YES_OWN || slottableState === SlottableState.NO || slottableState === SlottableState.NOT_AVAILABLE) {
+	if (
+		slottableState === SlottableState.YES_OWN ||
+		slottableState === SlottableState.NO ||
+		slottableState === SlottableState.NOT_AVAILABLE
+	) {
 		if (text === null) {
-			return <Bold mod={mod}><T k={'event.details.emptySlot'}/></Bold>;
+			return (
+				<Bold mod={mod}>
+					<T k={'event.details.emptySlot'} />
+				</Bold>
+			);
 		}
-		return <Group className={cx(classes.slottable, className)} mod={mod}>
-			<Text>{text}</Text>
-			{slottableState === SlottableState.YES_OWN &&
-                <Button variant={'outline'} size={'compact-sm'} color={'red'}
-                        onClick={() => mutateUnslotting()} loading={pendingSlotting}>
-                    <Group gap={'xs'} wrap={'nowrap'}>
-                        <FontAwesomeIcon icon={faTicket}/>
-                        <T k={'event.details.action.unslot'}/>
-                    </Group>
-                </Button>
-			}
-		</Group>;
+		return (
+			<Group className={cx(classes.slottable, className)} mod={mod}>
+				<Text>{text}</Text>
+				{slottableState === SlottableState.YES_OWN && (
+					<Button
+						variant={'outline'}
+						size={'compact-sm'}
+						color={'red'}
+						onClick={() => mutateUnslotting()}
+						loading={pendingSlotting}
+					>
+						<Group gap={'xs'} wrap={'nowrap'}>
+							<FontAwesomeIcon icon={faTicket} />
+							<T k={'event.details.action.unslot'} />
+						</Group>
+					</Button>
+				)}
+			</Group>
+		);
 	}
 
 	const slottable = slottableState === SlottableState.YES || slottableState === SlottableState.YES_REQUIREMENTS_NOT_MET;
-	return <Group gap={'xs'} wrap={'nowrap'} mod={mod}>
-		{(slottableState === SlottableState.YES_REQUIREMENTS_NOT_MET || slottableState === SlottableState.NO_REQUIREMENTS_NOT_MET) &&
-            <RequirementsNotMet requirementsNotMet={requirementsNotMet}/>
-		}
-		<ButtonWithDisabledTooltip variant={'outline'} size={'compact-sm'}
-								   onClick={() => mutateSlotting()} loading={slottable && pendingSlotting}
-								   disabled={!slottable} tooltip={getTooltipText(slottableState)}
-								   display={'inline-block'}>
-			<Group gap={'xs'} wrap={'nowrap'}>
-				<FontAwesomeIcon icon={faTicket}/>
-				<T k={'event.details.action.slot'}/>
-			</Group>
-		</ButtonWithDisabledTooltip>
-	</Group>;
+	return (
+		<Group gap={'xs'} wrap={'nowrap'} mod={mod}>
+			{(slottableState === SlottableState.YES_REQUIREMENTS_NOT_MET ||
+				slottableState === SlottableState.NO_REQUIREMENTS_NOT_MET) && (
+				<RequirementsNotMet requirementsNotMet={requirementsNotMet} />
+			)}
+			<ButtonWithDisabledTooltip
+				variant={'outline'}
+				size={'compact-sm'}
+				onClick={() => mutateSlotting()}
+				loading={slottable && pendingSlotting}
+				disabled={!slottable}
+				tooltip={getTooltipText(slottableState)}
+				display={'inline-block'}
+			>
+				<Group gap={'xs'} wrap={'nowrap'}>
+					<FontAwesomeIcon icon={faTicket} />
+					<T k={'event.details.action.slot'} />
+				</Group>
+			</ButtonWithDisabledTooltip>
+		</Group>
+	);
 }
 
 function getTooltipText(slottableState: SlottableState): string {

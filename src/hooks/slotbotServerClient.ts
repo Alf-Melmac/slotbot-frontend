@@ -9,7 +9,10 @@ const slotbotServerClient = axios.create({
 
 slotbotServerClient.interceptors.response.use(
 	(response) => {
-		if (response.data === 'This session has been expired (possibly due to multiple concurrent logins being attempted as the same user).') {
+		if (
+			response.data ===
+			'This session has been expired (possibly due to multiple concurrent logins being attempted as the same user).'
+		) {
 			globalThis.location.replace('/session-expired');
 		}
 		return response;
@@ -39,7 +42,7 @@ slotbotServerClient.interceptors.response.use(
 			console.error(error.message);
 		}
 		return Promise.reject(error);
-	},
+	}
 );
 export default slotbotServerClient;
 

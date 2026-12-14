@@ -21,31 +21,42 @@ type OwnerGuildProps = {
 };
 
 export function OwnerGuild({guild, link = true, size}: Readonly<OwnerGuildProps>): JSX.Element {
-	return link ?
-		<ActionIcon className={styleUtils.colorUnset} variant={'subtle'} component={Link} to={`/guilds/${guild.id}`}
-					w={'auto'}
-					size={size}>
-			<OwnerGuildContent guild={guild} size={size}/>
+	return link ? (
+		<ActionIcon
+			className={styleUtils.colorUnset}
+			variant={'subtle'}
+			component={Link}
+			to={`/guilds/${guild.id}`}
+			w={'auto'}
+			size={size}
+		>
+			<OwnerGuildContent guild={guild} size={size} />
 		</ActionIcon>
-		:
+	) : (
 		<Text size={size}>
-			<OwnerGuildContent guild={guild} size={size}/>
-		</Text>;
+			<OwnerGuildContent guild={guild} size={size} />
+		</Text>
+	);
 }
 
-type OwnerGuildContentProps = Pick<OwnerGuildProps, 'guild' | 'size'>
+type OwnerGuildContentProps = Pick<OwnerGuildProps, 'guild' | 'size'>;
 
-function OwnerGuildContent({guild: {groupIdentifier, emojiUrl}, size = 'lg'}: Readonly<OwnerGuildContentProps>): JSX.Element {
+function OwnerGuildContent({
+	guild: {groupIdentifier, emojiUrl},
+	size = 'lg',
+}: Readonly<OwnerGuildContentProps>): JSX.Element {
 	const theme = useMantineTheme();
 
-	return <>
-		{emojiUrl ?
-			<Group gap={4}>
-				<Image src={emojiUrl} w={theme.fontSizes[size]}/>
-				{groupIdentifier}
-			</Group>
-			:
-			<Text mx={4}>{groupIdentifier}</Text>
-		}
-	</>;
+	return (
+		<>
+			{emojiUrl ? (
+				<Group gap={4}>
+					<Image src={emojiUrl} w={theme.fontSizes[size]} />
+					{groupIdentifier}
+				</Group>
+			) : (
+				<Text mx={4}>{groupIdentifier}</Text>
+			)}
+		</>
+	);
 }

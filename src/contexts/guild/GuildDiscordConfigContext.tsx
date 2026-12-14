@@ -1,7 +1,7 @@
 import {createContext, JSX, PropsWithChildren, useContext} from 'react';
 import {useGetDiscordIntegration} from '../../features/guilds/guild/useGetGuild';
 
-type GuildDiscordConfig = ReturnType<typeof useGetDiscordIntegration>
+type GuildDiscordConfig = ReturnType<typeof useGetDiscordIntegration>;
 
 const GuildDiscordConfigContext = createContext<GuildDiscordConfig | undefined>(undefined);
 

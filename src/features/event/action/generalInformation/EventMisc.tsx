@@ -13,27 +13,46 @@ export function EventMisc(): JSX.Element {
 	const {t} = useLanguage();
 
 	useChangeWatcher('missionType');
-	return <>
-		<Grid.Col span={{base: 6, xs: 4}}>
-			<Select label={<T k={'event.missionType'}/>} placeholder={t('input.select.placeholder')}
-					data={['COOP', 'COOP+', 'Zeus', 'TvT', 'Training', t('event.missionType.special'), t('event.missionType.other')]}
-					{...form.getInputProps('missionType')}/>
-		</Grid.Col>
-		<Grid.Col span={{base: 6, xs: 4}}>
-			<EventActionAutocomplete inputProps={{
-				label: 'event.missionLength',
-				placeholder: 'input.unrestricted',
-				maxLength: TEXT,
-				clearable: true,
-				data: [t('length.twoHours'), t('length.threeHours'), t('length.fourHours'), t('length.overFourHours')],
-			}} formPath={'missionLength'}/>
-		</Grid.Col>
-		<Grid.Col span={{base: 12, xs: 4}}>
-			<EventActionUpload inputProps={{
-				label: 'event.pictureUrl',
-				placeholder: 'https://',
-				maxLength: URL,
-			}} formPath={'pictureUrl'}/>
-		</Grid.Col>
-	</>;
+	return (
+		<>
+			<Grid.Col span={{base: 6, xs: 4}}>
+				<Select
+					label={<T k={'event.missionType'} />}
+					placeholder={t('input.select.placeholder')}
+					data={[
+						'COOP',
+						'COOP+',
+						'Zeus',
+						'TvT',
+						'Training',
+						t('event.missionType.special'),
+						t('event.missionType.other'),
+					]}
+					{...form.getInputProps('missionType')}
+				/>
+			</Grid.Col>
+			<Grid.Col span={{base: 6, xs: 4}}>
+				<EventActionAutocomplete
+					inputProps={{
+						label: 'event.missionLength',
+						placeholder: 'input.unrestricted',
+						maxLength: TEXT,
+						clearable: true,
+						data: [t('length.twoHours'), t('length.threeHours'), t('length.fourHours'), t('length.overFourHours')],
+					}}
+					formPath={'missionLength'}
+				/>
+			</Grid.Col>
+			<Grid.Col span={{base: 12, xs: 4}}>
+				<EventActionUpload
+					inputProps={{
+						label: 'event.pictureUrl',
+						placeholder: 'https://',
+						maxLength: URL,
+					}}
+					formPath={'pictureUrl'}
+				/>
+			</Grid.Col>
+		</>
+	);
 }

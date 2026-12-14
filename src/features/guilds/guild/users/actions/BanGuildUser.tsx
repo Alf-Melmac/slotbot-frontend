@@ -34,7 +34,7 @@ export function BanGuildUser(props: Readonly<GuildUserActionProps>): JSX.Element
 			// noinspection JSIgnoredPromiseFromCall
 			queryClient.invalidateQueries({queryKey: ['guildUsers', guildId]});
 			showNotification({
-				title: <T k={'guild.user.banned'}/>,
+				title: <T k={'guild.user.banned'} />,
 				message: <></>,
 				color: 'green',
 			});
@@ -42,26 +42,34 @@ export function BanGuildUser(props: Readonly<GuildUserActionProps>): JSX.Element
 		onError: errorNotification,
 	});
 
-	return <>
-		<Modal opened={opened} onClose={close} title={<T k={'guild.user.ban.title'} args={[user.name]}/>}>
-			<Stack>
-				<T k={'guild.user.ban.description'} html/>
-				<TextareaMaxLength label={<T k={'guild.user.ban.reason'}/>} maxLength={REASON} autosize
-								   minRows={2}
-								   key={field.key} {...field.getInputProps()}/>
-				<Group justify={'flex-end'}>
-					<Button variant={'default'} onClick={close}><T k={'action.cancel'}/></Button>
-					<Button color={'red'} onClick={() => mutate(field.getValue())}>
-						<T k={'guild.user.ban.action'}/>
-					</Button>
-				</Group>
-			</Stack>
-		</Modal>
-		<Tooltip label={<T k={'guild.user.ban'}/>}>
-			<ActionIcon color={'red'} className={classes.dangerAction} variant={'subtle'}
-						onClick={open}>
-				<FontAwesomeIcon icon={faGavel}/>
-			</ActionIcon>
-		</Tooltip>
-	</>;
+	return (
+		<>
+			<Modal opened={opened} onClose={close} title={<T k={'guild.user.ban.title'} args={[user.name]} />}>
+				<Stack>
+					<T k={'guild.user.ban.description'} html />
+					<TextareaMaxLength
+						label={<T k={'guild.user.ban.reason'} />}
+						maxLength={REASON}
+						autosize
+						minRows={2}
+						key={field.key}
+						{...field.getInputProps()}
+					/>
+					<Group justify={'flex-end'}>
+						<Button variant={'default'} onClick={close}>
+							<T k={'action.cancel'} />
+						</Button>
+						<Button color={'red'} onClick={() => mutate(field.getValue())}>
+							<T k={'guild.user.ban.action'} />
+						</Button>
+					</Group>
+				</Stack>
+			</Modal>
+			<Tooltip label={<T k={'guild.user.ban'} />}>
+				<ActionIcon color={'red'} className={classes.dangerAction} variant={'subtle'} onClick={open}>
+					<FontAwesomeIcon icon={faGavel} />
+				</ActionIcon>
+			</Tooltip>
+		</>
+	);
 }

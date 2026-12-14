@@ -7,7 +7,8 @@
 		border: rem(1px) solid var(--input-bd);
 		background-color: var(--input-bg);
 		min-height: var(--input-size);
-		&:has(> p:only-child) { /*Replacement for line height, center text if there is only one line*/
+		/*Replacement for line height, center text if there is only one line*/
+		&:has(> p:only-child) {
 			display: flex;
 			align-items: center;
 		}
@@ -18,7 +19,8 @@
 		padding-top: var(--input-padding-y, 0rem) !important;
 		padding-bottom: var(--input-padding-y, 0rem) !important;
 
-		& > p:global(.is-editor-empty):first-of-type::before { /*Beating tiptap specificity*/
+		/*Beating tiptap specificity*/
+		& > p:global(.is-editor-empty):first-of-type::before {
 			color: var(--input-placeholder-color);
 		}
 	}

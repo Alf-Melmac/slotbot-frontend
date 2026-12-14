@@ -9,27 +9,32 @@ import {JSX, lazy, Suspense} from 'react';
 const existingGuildRoutes: RouteObject[] = [
 	{
 		path: '',
-		element: <Guild/>,
+		element: <Guild />,
 	},
 	{
 		path: 'edit',
-		element: <GuildEdit/>,
+		element: <GuildEdit />,
 	},
 	notFoundRoute,
 ];
 
+const GuildConfig = lazy(() => import('./guild/config/GuildConfig'));
+
 function GuildEdit(): JSX.Element {
 	const {guildId} = useParams<GuildPageParams>();
 
-	const GuildEdit = lazy(() => import('./guild/config/GuildConfig'));
-	return <Suspense fallback={<></>}>
-		<RequireAuth authority={ApplicationRoles.ROLE_ADMIN} guildId={guildId}><GuildEdit/></RequireAuth>
-	</Suspense>;
+	return (
+		<Suspense fallback={<></>}>
+			<RequireAuth authority={ApplicationRoles.ROLE_ADMIN} guildId={guildId}>
+				<GuildConfig />
+			</RequireAuth>
+		</Suspense>
+	);
 }
 
 export const guildRoutes: RouteObject[] = [
 	{
-		element: <Guilds/>,
+		element: <Guilds />,
 		index: true,
 	},
 	{

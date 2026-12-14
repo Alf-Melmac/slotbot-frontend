@@ -15,12 +15,11 @@ export function EventStartTime(): JSX.Element {
 	const form = useFormContext();
 
 	const [debounced] = useDebouncedValue(form.values.startTime, 1000);
-	const {mutate} = useEventUpdate({dateTime: formatLocalDateTimeToUtcDate(form.values.date, debounced)},
-		result => {
-			const dateTime = dayjs(result.dateTime);
-			form.setFieldValue('date', getDate(dateTime));
-			form.setFieldValue('startTime', getTimeShort(dateTime));
-		});
+	const {mutate} = useEventUpdate({dateTime: formatLocalDateTimeToUtcDate(form.values.date, debounced)}, (result) => {
+		const dateTime = dayjs(result.dateTime);
+		form.setFieldValue('date', getDate(dateTime));
+		form.setFieldValue('startTime', getTimeShort(dateTime));
+	});
 	const previous = usePrevious(debounced);
 
 	const {editMode} = useEventAction();
@@ -30,7 +29,13 @@ export function EventStartTime(): JSX.Element {
 	}, [debounced]);
 
 	const {t} = useLanguage();
-	return <TimeInput label={<T k={'event.startTime'}/>} placeholder={t('event.startTime.placeholder')}
-					  leftSection={<FontAwesomeIcon icon={faClock}/>} required
-					  {...form.getInputProps('startTime')}/>;
+	return (
+		<TimeInput
+			label={<T k={'event.startTime'} />}
+			placeholder={t('event.startTime.placeholder')}
+			leftSection={<FontAwesomeIcon icon={faClock} />}
+			required
+			{...form.getInputProps('startTime')}
+		/>
+	);
 }

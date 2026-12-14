@@ -15,28 +15,37 @@ export function EventDate(): JSX.Element {
 	const datePickerProps: DateInputProps = {
 		label: t('event.date'),
 		placeholder: t('event.date.placeholder'),
-		leftSection: <FontAwesomeIcon icon={faCalendarDay}/>,
+		leftSection: <FontAwesomeIcon icon={faCalendarDay} />,
 		required: true,
 	};
 
 	const form = useFormContext();
 
-	const {mutate} = useEventUpdate({dateTime: formatLocalDateTimeToUtcDate(form.values.date, form.values.startTime)},
-		result => {
+	const {mutate} = useEventUpdate(
+		{dateTime: formatLocalDateTimeToUtcDate(form.values.date, form.values.startTime)},
+		(result) => {
 			const dateTime = dayjs(result.dateTime);
 			form.setFieldValue('date', getDate(dateTime));
 			form.setFieldValue('startTime', getTimeShort(dateTime));
-		});
+		}
+	);
 	const previous = usePrevious(form.values.date);
 	const dateInputProps = form.getInputProps('date');
-	return <>
-		{useEventAction().editMode ?
-			<DateInput {...datePickerProps} {...dateInputProps} onDateChange={() => {
-				if (!form.isValid('date') || previous === undefined || isDateEqual(form.values.date, previous)) return;
-				mutate();
-			}}/>
-			:
-			<DateInput {...datePickerProps} {...dateInputProps} minDate={new Date()}/>
-		}
-	</>;
+	return (
+		<>
+			{useEventAction().editMode ? (
+				<DateInput
+					{...datePickerProps}
+					{...dateInputProps}
+					onDateChange={() => {
+						if (!form.isValid('date') || previous === undefined || isDateEqual(form.values.date, previous)) return;
+						mutate();
+					}}
+				/>
+			) : (
+				// oxlint-disable-next-line react/purity should always be the current date
+				<DateInput {...datePickerProps} {...dateInputProps} minDate={new Date()} />
+			)}
+		</>
+	);
 }

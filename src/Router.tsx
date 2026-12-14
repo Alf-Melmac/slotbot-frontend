@@ -11,77 +11,89 @@ import {useHomeNavigation} from './features/home/useHomeNavigation';
 export const routes: RouteObject[] = [
 	{
 		path: 'events/*',
-		element: <StandardPage/>,
+		element: <StandardPage />,
 		children: eventRoutes,
 	},
 	{
 		path: 'profile/*',
-		element: <StandardPage/>,
+		element: <StandardPage />,
 		children: profileRoutes,
 	},
 	{
 		path: 'guilds/*',
-		element: <GuildsPageLoader/>,
+		element: <GuildsPageLoader />,
 		children: guildRoutes,
 	},
 	{
 		path: 'admin/*',
-		element: <StandardPage/>,
+		element: <StandardPage />,
 		children: adminRoutes,
 	},
 	{
 		path: '403/*',
-		element: <StandardPage/>,
-		children: [{
-			path: '*',
-			element: <NotAllowedPage/>,
-		}],
+		element: <StandardPage />,
+		children: [
+			{
+				path: '*',
+				element: <NotAllowedPage />,
+			},
+		],
 	},
 	{
 		path: 'session-expired/*',
-		element: <StandardPage/>,
-		children: [{
-			path: '*',
-			element: <SessionExpiredPage/>,
-		}],
+		element: <StandardPage />,
+		children: [
+			{
+				path: '*',
+				element: <SessionExpiredPage />,
+			},
+		],
 	},
 	{
 		path: '/',
-		element: <StandardPage/>,
-		children: [{
-			path: '/',
-			element: <HomePage/>,
-		}],
+		element: <StandardPage />,
+		children: [
+			{
+				path: '/',
+				element: <HomePage />,
+			},
+		],
 	},
 	{
 		path: '*',
-		element: <StandardPage/>,
+		element: <StandardPage />,
 		children: [notFoundRoute],
 	},
 ];
 
-function GuildsPageLoader(): JSX.Element {
-	const GuildsPage = lazy(() => import('./features/guilds/GuildsPage'));
+const GuildsPage = lazy(() => import('./features/guilds/GuildsPage'));
 
-	return <Suspense fallback={<></>}>
-		<GuildsPage/>
-	</Suspense>;
+function GuildsPageLoader(): JSX.Element {
+	return (
+		<Suspense fallback={<></>}>
+			<GuildsPage />
+		</Suspense>
+	);
 }
+
+const NotAllowed = lazy(() => import('./features/error/NotAllowed'));
 
 export function NotAllowedPage(): JSX.Element {
-	const NotAllowed = lazy(() => import('./features/error/NotAllowed'));
-
-	return <Suspense fallback={<></>}>
-		<NotAllowed/>
-	</Suspense>;
+	return (
+		<Suspense fallback={<></>}>
+			<NotAllowed />
+		</Suspense>
+	);
 }
 
-function SessionExpiredPage(): JSX.Element {
-	const SessionExpired = lazy(() => import('./features/error/SessionExpired'));
+const SessionExpired = lazy(() => import('./features/error/SessionExpired'));
 
-	return <Suspense fallback={<></>}>
-		<SessionExpired/>
-	</Suspense>;
+function SessionExpiredPage(): JSX.Element {
+	return (
+		<Suspense fallback={<></>}>
+			<SessionExpired />
+		</Suspense>
+	);
 }
 
 function HomePage(): JSX.Element {
@@ -90,15 +102,17 @@ function HomePage(): JSX.Element {
 		return <></>;
 	}
 	if (homeNavigation) {
-		return <HomePageContent/>;
+		return <HomePageContent />;
 	}
-	return <Navigate to={'/events'} replace/>;
+	return <Navigate to={'/events'} replace />;
 }
 
-function HomePageContent(): JSX.Element {
-	const Home = lazy(() => import('./features/home/Home'));
+const Home = lazy(() => import('./features/home/Home'));
 
-	return <Suspense fallback={<></>}>
-		<Home/>
-	</Suspense>;
+function HomePageContent(): JSX.Element {
+	return (
+		<Suspense fallback={<></>}>
+			<Home />
+		</Suspense>
+	);
 }

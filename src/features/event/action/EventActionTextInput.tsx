@@ -29,12 +29,19 @@ export function EventActionTextInput(props: Readonly<FormTextInputProps>): JSX.E
 	const {mutate} = useEventTextChange(formPath, formInputProps.value, setOldValue);
 
 	const translatedInputProps = useTranslationIfPresent(inputProps, ['label', 'placeholder']);
-	return <>
-		{useEventAction().editMode ?
-			<InlineEditableText {...translatedInputProps} position={'group'} {...formInputProps}
-								onSubmit={() => mutate()} onCancel={() => form.setFieldValue(formPath, oldValue)}/>
-			:
-			<TextInputMaxLength {...translatedInputProps} {...formInputProps}/>
-		}
-	</>;
+	return (
+		<>
+			{useEventAction().editMode ? (
+				<InlineEditableText
+					{...translatedInputProps}
+					position={'group'}
+					{...formInputProps}
+					onSubmit={() => mutate()}
+					onCancel={() => form.setFieldValue(formPath, oldValue)}
+				/>
+			) : (
+				<TextInputMaxLength {...translatedInputProps} {...formInputProps} />
+			)}
+		</>
+	);
 }

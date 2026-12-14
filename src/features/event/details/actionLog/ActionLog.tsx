@@ -43,40 +43,64 @@ export function ActionLog({eventId}: Readonly<ActionLogProps>): JSX.Element {
 				eventShown = beforeEvent;
 			}
 
-			return <Fragment key={log.id}>
-				{showEvent &&
-                    <Flex align={'center'}>
-                        <hr className={cx(utilsClasses.timelineRuler, utilsClasses.timelineRulerLeft)}/>
-                        <Text mx={'sm'} size={'sm'}><T k={'event'}/></Text>
-                        <hr className={cx(utilsClasses.timelineRuler, utilsClasses.timelineRulerRight)}/>
-                    </Flex>
-				}
-				<Group>
-					<LogActionBadge action={log.action}/>
-					<GuildUser {...log.user}/>
-					<TimeGap duration={duration} beforeEvent={beforeEvent}/>
-				</Group>
-			</Fragment>;
-		})}
-	</>;
+				return (
+					<Fragment key={log.id}>
+						{showEvent && (
+							<Flex align={'center'}>
+								<hr className={cx(utilsClasses.timelineRuler, utilsClasses.timelineRulerLeft)} />
+								<Text mx={'sm'} size={'sm'}>
+									<T k={'event'} />
+								</Text>
+								<hr className={cx(utilsClasses.timelineRuler, utilsClasses.timelineRulerRight)} />
+							</Flex>
+						)}
+						<Group>
+							<LogActionBadge action={log.action} />
+							<GuildUser {...log.user} />
+							<TimeGap duration={duration} beforeEvent={beforeEvent} />
+						</Group>
+					</Fragment>
+				);
+			})}
+		</>
+	);
 }
 
 function LogActionBadge({action}: Readonly<Pick<ActionLogDto, 'action'>>): JSX.Element {
 	switch (action) {
 		case LogAction.SLOT:
-			return <Tooltip label={'Slot'}><Badge color={'green'}><FontAwesomeIcon icon={faPlus}/></Badge></Tooltip>;
+			return (
+				<Tooltip label={'Slot'}>
+					<Badge color={'green'}>
+						<FontAwesomeIcon icon={faPlus} />
+					</Badge>
+				</Tooltip>
+			);
 		case LogAction.UNSLOT:
-			return <Tooltip label={'Unslot'}><Badge color={'red'}><FontAwesomeIcon icon={faMinus}/></Badge></Tooltip>;
+			return (
+				<Tooltip label={'Unslot'}>
+					<Badge color={'red'}>
+						<FontAwesomeIcon icon={faMinus} />
+					</Badge>
+				</Tooltip>
+			);
 		case LogAction.SWAP:
-			return <Tooltip label={'Swap'}><Badge color={'blue'}><FontAwesomeIcon
-				icon={faPlusMinus}/></Badge></Tooltip>;
+			return (
+				<Tooltip label={'Swap'}>
+					<Badge color={'blue'}>
+						<FontAwesomeIcon icon={faPlusMinus} />
+					</Badge>
+				</Tooltip>
+			);
 		default:
 			return <>{action}</>;
 	}
 }
 
-function TimeGap({duration, beforeEvent}: Readonly<{ duration: Duration, beforeEvent: boolean }>): JSX.Element {
-	return <>
-		{duration.humanize()} <T k={beforeEvent ? 'actionLog.entry.beforeEvent' : 'actionLog.entry.afterEvent'}/>
-	</>;
+function TimeGap({duration, beforeEvent}: Readonly<{duration: Duration; beforeEvent: boolean}>): JSX.Element {
+	return (
+		<>
+			{duration.humanize()} <T k={beforeEvent ? 'actionLog.entry.beforeEvent' : 'actionLog.entry.afterEvent'} />
+		</>
+	);
 }

@@ -35,7 +35,7 @@ export type EventDescriptionProps = {
 	 * Function to show the description if the user triggered an action related to this description
 	 */
 	showDescription?: () => void;
-}
+};
 
 export function EventDescription({showDescription}: Readonly<EventDescriptionProps>): JSX.Element {
 	const form = useFormContext();
@@ -75,67 +75,72 @@ export function EventDescription({showDescription}: Readonly<EventDescriptionPro
 
 	const {mutate} = useEventTextChange('description', form.values.description, () => form.resetDirty());
 
-	return <>
-		<Input.Wrapper error={form.errors.description}>
-			<RichTextEditor editor={editor} withCodeHighlightStyles={false}>
-				<RichTextEditor.Toolbar sticky stickyOffset={NAV_HEIGHT}>
-					<RichTextEditor.ControlsGroup>
-						<RichTextEditor.Bold/>
-						<RichTextEditor.Italic/>
-						<RichTextEditor.Underline/>
-						<RichTextEditor.Strikethrough/>
-					</RichTextEditor.ControlsGroup>
-					<RichTextEditor.ControlsGroup>
-						<RichTextEditor.H1/>
-						<RichTextEditor.H2/>
-						<RichTextEditor.H3/>
-						<RTEControlSmall/>
-					</RichTextEditor.ControlsGroup>
-					<RichTextEditor.ControlsGroup>
-						<RichTextEditor.BulletList/>
-						<RichTextEditor.OrderedList/>
-					</RichTextEditor.ControlsGroup>
-					<RichTextEditor.ControlsGroup ml={'auto'}>
-						<RichTextEditor.Undo/>
-						<RichTextEditor.Redo/>
-					</RichTextEditor.ControlsGroup>
-				</RichTextEditor.Toolbar>
-				{editor && <>
-					<BubbleMenu editor={editor}>
+	return (
+		<>
+			<Input.Wrapper error={form.errors.description}>
+				<RichTextEditor editor={editor} withCodeHighlightStyles={false}>
+					<RichTextEditor.Toolbar sticky stickyOffset={NAV_HEIGHT}>
 						<RichTextEditor.ControlsGroup>
-							<RichTextEditor.Bold/>
-							<RichTextEditor.Italic/>
-							<RichTextEditor.Underline/>
-							<RichTextEditor.Strikethrough/>
+							<RichTextEditor.Bold />
+							<RichTextEditor.Italic />
+							<RichTextEditor.Underline />
+							<RichTextEditor.Strikethrough />
 						</RichTextEditor.ControlsGroup>
-					</BubbleMenu>
-					<FloatingMenu editor={editor}>
 						<RichTextEditor.ControlsGroup>
-							<RichTextEditor.H1/>
-							<RichTextEditor.H2/>
-							<RichTextEditor.H3/>
+							<RichTextEditor.H1 />
+							<RichTextEditor.H2 />
+							<RichTextEditor.H3 />
+							<RTEControlSmall />
 						</RichTextEditor.ControlsGroup>
-					</FloatingMenu>
-				</>}
-				<RichTextEditor.Content/>
-			</RichTextEditor>
-		</Input.Wrapper>
+						<RichTextEditor.ControlsGroup>
+							<RichTextEditor.BulletList />
+							<RichTextEditor.OrderedList />
+						</RichTextEditor.ControlsGroup>
+						<RichTextEditor.ControlsGroup ml={'auto'}>
+							<RichTextEditor.Undo />
+							<RichTextEditor.Redo />
+						</RichTextEditor.ControlsGroup>
+					</RichTextEditor.Toolbar>
+					{editor && (
+						<>
+							<BubbleMenu editor={editor}>
+								<RichTextEditor.ControlsGroup>
+									<RichTextEditor.Bold />
+									<RichTextEditor.Italic />
+									<RichTextEditor.Underline />
+									<RichTextEditor.Strikethrough />
+								</RichTextEditor.ControlsGroup>
+							</BubbleMenu>
+							<FloatingMenu editor={editor}>
+								<RichTextEditor.ControlsGroup>
+									<RichTextEditor.H1 />
+									<RichTextEditor.H2 />
+									<RichTextEditor.H3 />
+								</RichTextEditor.ControlsGroup>
+							</FloatingMenu>
+						</>
+					)}
+					<RichTextEditor.Content />
+				</RichTextEditor>
+			</Input.Wrapper>
 
-		<Group justify={'space-between'} align={'flex-start'} mt={'xs'}>
-			{editor?.isFocused &&
-				<CounterBadge currentValue={editor.storage.characterCount.characters()}
-							  maxValue={EMBEDDABLE_DESCRIPTION}/>
-			}
-			{useEventAction().editMode &&
-				<Box ml={'auto'}>
-					<ScrollAffix show={form.isDirty('description')} onScroll={showDescription}>
-						<PulsatingButton onClick={() => mutate()}
-										 disabled={!form.isDirty('description') || !!form.errors.description}>
-							<T k={'action.save'}/>
-						</PulsatingButton>
-					</ScrollAffix>
-				</Box>
-			}
-		</Group>
-	</>;
+			<Group justify={'space-between'} align={'flex-start'} mt={'xs'}>
+				{editor?.isFocused && (
+					<CounterBadge currentValue={editor.storage.characterCount.characters()} maxValue={EMBEDDABLE_DESCRIPTION} />
+				)}
+				{useEventAction().editMode && (
+					<Box ml={'auto'}>
+						<ScrollAffix show={form.isDirty('description')} onScroll={showDescription}>
+							<PulsatingButton
+								onClick={() => mutate()}
+								disabled={!form.isDirty('description') || !!form.errors.description}
+							>
+								<T k={'action.save'} />
+							</PulsatingButton>
+						</ScrollAffix>
+					</Box>
+				)}
+			</Group>
+		</>
+	);
 }

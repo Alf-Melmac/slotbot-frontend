@@ -18,7 +18,7 @@ export type RoleItem = {
 	label: string;
 	description?: TextKey;
 	color: DefaultMantineColor;
-}
+};
 
 export function GuildUserRole(props: Readonly<TableCellProps>): JSX.Element {
 	const {role, user} = props.row.original;
@@ -59,7 +59,7 @@ export function GuildUserRole(props: Readonly<TableCellProps>): JSX.Element {
 					...oldData,
 					pages: oldData.pages.map((page) => ({
 						...page,
-						content: page.content.map((item) => item.user.id === user.id ? {...item, role: newRole} : item),
+						content: page.content.map((item) => (item.user.id === user.id ? {...item, role: newRole} : item)),
 					})),
 				};
 			});
@@ -81,13 +81,11 @@ export function GuildUserRole(props: Readonly<TableCellProps>): JSX.Element {
 		}
 	}
 
-	const matchingRole = roles.find(roleItem => roleItem.value === displayedRole);
+	const matchingRole = roles.find((roleItem) => roleItem.value === displayedRole);
 	if (!matchingRole) throw new Error(`Role '${displayedRole}' not found`);
 	if (!isAdmin) {
-		return <GuildUserRoleSelected role={matchingRole}/>;
+		return <GuildUserRoleSelected role={matchingRole} />;
 	}
 
-	return (
-		<GuildUserRoleSelect roles={roles} matchingRole={matchingRole} onChange={changeRole}/>
-	);
+	return <GuildUserRoleSelect roles={roles} matchingRole={matchingRole} onChange={changeRole} />;
 }

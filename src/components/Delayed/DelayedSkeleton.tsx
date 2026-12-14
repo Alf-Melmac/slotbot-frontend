@@ -8,5 +8,5 @@ import {JSX} from 'react';
  * @see {@link Delayed}
  */
 export function DelayedSkeleton(props: Readonly<SkeletonProps>): JSX.Element {
-	return <Delayed component={Skeleton} {...props}/>;
+	return <Delayed component={Skeleton} {...props} />;
 }

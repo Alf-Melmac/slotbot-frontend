@@ -22,13 +22,17 @@ export default function EventEditPage(): JSX.Element {
 			setTitle(event.name);
 		}
 	}, [event?.name]);
-	if (isLoading) return <EventEditLoading/>;
-	if (error || !event) return <GeneralError error={error}/>;
+	if (isLoading) return <EventEditLoading />;
+	if (error || !event) return <GeneralError error={error} />;
 
-	return <EventEdit eventId={eventId}
-					  event={convertDtoToFormEvent(event)}
-					  permissions={{
-						  canUploadSlotlist: event.canUploadSlotlist,
-						  canRevokeShareable: event.canRevokeShareable,
-					  }}/>;
+	return (
+		<EventEdit
+			eventId={eventId}
+			event={convertDtoToFormEvent(event)}
+			permissions={{
+				canUploadSlotlist: event.canUploadSlotlist,
+				canRevokeShareable: event.canRevokeShareable,
+			}}
+		/>
+	);
 }

@@ -68,70 +68,77 @@ export function BlogPostInput(props: Readonly<BlogPostInputProps>): JSX.Element 
 		content: content,
 	});
 
-	return <Stack gap={4}
-				  py={onCancel ? 'sm' : undefined}> {/*If there is a cancel button, we're probably embedded in a card*/}
-		<RichTextEditor editor={editor} withCodeHighlightStyles={false} className={classes.editor}>
-			<RichTextEditor.Toolbar sticky stickyOffset={NAV_HEIGHT}>
-				<RichTextEditor.ControlsGroup>
-					<RichTextEditor.Bold/>
-					<RichTextEditor.Italic/>
-					<RichTextEditor.Underline/>
-					<RichTextEditor.Strikethrough/>
-					<RichTextEditor.Highlight/>
-				</RichTextEditor.ControlsGroup>
-				<RichTextEditor.ControlsGroup>
-					<ControlDropdown title={'editor.control.headings'} icon={faHeading}
-									 items={[
-										 RichTextEditor.H1,
-										 RichTextEditor.H2,
-										 RichTextEditor.H3,
-									 ]}/>
-					<ControlDropdown title={'editor.control.align'} icon={faAlignLeft}
-									 items={[
-										 RichTextEditor.AlignLeft,
-										 RichTextEditor.AlignCenter,
-										 RichTextEditor.AlignJustify,
-										 RichTextEditor.AlignRight,
-									 ]}/>
-				</RichTextEditor.ControlsGroup>
-				<RichTextEditor.ControlsGroup>
-					<RichTextEditor.BulletList/>
-					<RichTextEditor.OrderedList/>
-					<RichTextEditor.Blockquote/>
-					<RichTextEditor.Hr/>
-				</RichTextEditor.ControlsGroup>
-				<RichTextEditor.ControlsGroup>
-					<RichTextEditor.Link/>
-					<ImageUpload/>
-				</RichTextEditor.ControlsGroup>
-				<RichTextEditor.ControlsGroup ml={'auto'}>
-					<RichTextEditor.Undo/>
-					<RichTextEditor.Redo/>
-				</RichTextEditor.ControlsGroup>
-			</RichTextEditor.Toolbar>
-			{editor && <BubbleMenu editor={editor} shouldShow={(props) => !props.editor.isActive('image')}>
-				<RichTextEditor.ControlsGroup>
-					<RichTextEditor.Bold/>
-					<RichTextEditor.Italic/>
-					<RichTextEditor.Underline/>
-					<RichTextEditor.Strikethrough/>
-					<RichTextEditor.Highlight/>
-					<RichTextEditor.Link/>
-					<RichTextEditor.Unlink/>
-				</RichTextEditor.ControlsGroup>
-			</BubbleMenu>}
-			<RichTextEditor.Content/>
-		</RichTextEditor>
-
-		<Group className={classes.saveButton} gap={'xs'}>
-			{onCancel &&
-				<Button variant={'default'} onClick={onCancel}><T k={'action.cancel'}/></Button>
-			}
-			{editor &&
-				<Button loading={isSaving} onClick={() => onSave(editor.getHTML())}>
-					<T k={'action.save'}/>
-				</Button>
-			}
-		</Group>
-	</Stack>;
+	return (
+		<Stack gap={4} py={onCancel ? 'sm' : undefined}>
+			{/*If there is a cancel button, we're probably embedded in a card*/}
+			<RichTextEditor editor={editor} withCodeHighlightStyles={false} className={classes.editor}>
+				<RichTextEditor.Toolbar sticky stickyOffset={NAV_HEIGHT}>
+					<RichTextEditor.ControlsGroup>
+						<RichTextEditor.Bold />
+						<RichTextEditor.Italic />
+						<RichTextEditor.Underline />
+						<RichTextEditor.Strikethrough />
+						<RichTextEditor.Highlight />
+					</RichTextEditor.ControlsGroup>
+					<RichTextEditor.ControlsGroup>
+						<ControlDropdown
+							title={'editor.control.headings'}
+							icon={faHeading}
+							items={[RichTextEditor.H1, RichTextEditor.H2, RichTextEditor.H3]}
+						/>
+						<ControlDropdown
+							title={'editor.control.align'}
+							icon={faAlignLeft}
+							items={[
+								RichTextEditor.AlignLeft,
+								RichTextEditor.AlignCenter,
+								RichTextEditor.AlignJustify,
+								RichTextEditor.AlignRight,
+							]}
+						/>
+					</RichTextEditor.ControlsGroup>
+					<RichTextEditor.ControlsGroup>
+						<RichTextEditor.BulletList />
+						<RichTextEditor.OrderedList />
+						<RichTextEditor.Blockquote />
+						<RichTextEditor.Hr />
+					</RichTextEditor.ControlsGroup>
+					<RichTextEditor.ControlsGroup>
+						<RichTextEditor.Link />
+						<ImageUpload />
+					</RichTextEditor.ControlsGroup>
+					<RichTextEditor.ControlsGroup ml={'auto'}>
+						<RichTextEditor.Undo />
+						<RichTextEditor.Redo />
+					</RichTextEditor.ControlsGroup>
+				</RichTextEditor.Toolbar>
+				{editor && (
+					<BubbleMenu editor={editor} shouldShow={(props) => !props.editor.isActive('image')}>
+						<RichTextEditor.ControlsGroup>
+							<RichTextEditor.Bold />
+							<RichTextEditor.Italic />
+							<RichTextEditor.Underline />
+							<RichTextEditor.Strikethrough />
+							<RichTextEditor.Highlight />
+							<RichTextEditor.Link />
+							<RichTextEditor.Unlink />
+						</RichTextEditor.ControlsGroup>
+					</BubbleMenu>
+				)}
+				<RichTextEditor.Content />
+			</RichTextEditor>
+			<Group className={classes.saveButton} gap={'xs'}>
+				{onCancel && (
+					<Button variant={'default'} onClick={onCancel}>
+						<T k={'action.cancel'} />
+					</Button>
+				)}
+				{editor && (
+					<Button loading={isSaving} onClick={() => onSave(editor.getHTML())}>
+						<T k={'action.save'} />
+					</Button>
+				)}
+			</Group>
+		</Stack>
+	);
 }

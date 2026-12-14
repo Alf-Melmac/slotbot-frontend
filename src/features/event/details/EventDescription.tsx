@@ -5,8 +5,8 @@ import classes from './EventDescription.module.css';
 
 type EventDescriptionProps = TextProps &
 	Pick<PolymorphicComponentProps<'p', TextProps>, 'ref'> & {
-	description: EventDetailsDto['descriptionAsHtml'];
-};
+		description: EventDetailsDto['descriptionAsHtml'];
+	};
 
 /**
  * Renders the event description.
@@ -16,7 +16,9 @@ type EventDescriptionProps = TextProps &
 export function EventDescription(props: EventDescriptionProps): JSX.Element {
 	const {description, ...textProps} = props;
 
-	return <Typography>
-		<Text {...textProps} dangerouslySetInnerHTML={{__html: description}} className={classes.description}/>
-	</Typography>;
+	return (
+		<Typography>
+			<Text {...textProps} dangerouslySetInnerHTML={{__html: description}} className={classes.description} />
+		</Typography>
+	);
 }

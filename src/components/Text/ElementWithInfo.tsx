@@ -17,7 +17,7 @@ type TextWithInfoProps = {
 
 export enum YPosition {
 	RIGHT,
-	LEFT
+	LEFT,
 }
 
 export function ElementWithInfo(props: Readonly<TextWithInfoProps>): JSX.Element {
@@ -25,16 +25,16 @@ export function ElementWithInfo(props: Readonly<TextWithInfoProps>): JSX.Element
 
 	return (
 		<Group gap={'xs'}>
-			{iconPosition === YPosition.RIGHT &&
-                <>
-					{text} <InfoTooltipIcon {...props}/>
-                </>
-			}
-			{iconPosition === YPosition.LEFT &&
-                <>
-                    <InfoTooltipIcon {...props}/> {text}
-                </>
-			}
+			{iconPosition === YPosition.RIGHT && (
+				<>
+					{text} <InfoTooltipIcon {...props} />
+				</>
+			)}
+			{iconPosition === YPosition.LEFT && (
+				<>
+					<InfoTooltipIcon {...props} /> {text}
+				</>
+			)}
 		</Group>
 	);
 }
@@ -42,10 +42,11 @@ export function ElementWithInfo(props: Readonly<TextWithInfoProps>): JSX.Element
 function InfoTooltipIcon(props: Readonly<TextWithInfoProps>): JSX.Element {
 	const {tooltip, multiline, tooltipWidth, tooltipPosition} = props;
 
-	return <Tooltip label={tooltip} multiline={multiline} w={tooltipWidth}
-					position={tooltipPosition}>
-		<Box>
-			<FontAwesomeIcon icon={faCircleInfo} widthAuto/>
-		</Box>
-	</Tooltip>;
+	return (
+		<Tooltip label={tooltip} multiline={multiline} w={tooltipWidth} position={tooltipPosition}>
+			<Box>
+				<FontAwesomeIcon icon={faCircleInfo} widthAuto />
+			</Box>
+		</Tooltip>
+	);
 }

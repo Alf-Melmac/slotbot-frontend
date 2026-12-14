@@ -33,16 +33,14 @@ export type DetailDefaultFormType = {
 export function EventDetailDefaultForm({id, onSuccess}: Readonly<EventDetailDefaultFormProps>): JSX.Element {
 	const {guildId} = useGuildPage();
 	const {query, defaultFields} = useEventTypeDefaultsForGuild(id, guildId);
-	if (query.isLoading) return <Skeleton height={90}/>;
+	if (query.isLoading) return <Skeleton height={90} />;
 
-	return <Form defaultFields={defaultFields as unknown as EventDetailDefaultPostDto[]}
-				 id={id}
-				 onSuccess={onSuccess}/>;
+	return <Form defaultFields={defaultFields as unknown as EventDetailDefaultPostDto[]} id={id} onSuccess={onSuccess} />;
 }
 
 type FormProps = EventDetailDefaultFormProps & {
 	defaultFields: EventDetailDefaultPostDto[] | undefined;
-}
+};
 
 function Form(props: Readonly<FormProps>): JSX.Element {
 	const {defaultFields, id, onSuccess} = props;
@@ -88,29 +86,35 @@ function Form(props: Readonly<FormProps>): JSX.Element {
 		},
 	});
 
-	return <form onSubmit={form.onSubmit((values) => mutate(values.fields))}>
-		<Stack>
-			{form.getValues().fields.map((field, index) => (
-				<Fragment key={field.id}>
-					<EventDetailDefaultFormItem form={form} index={index}/>
-				</Fragment>
-			))}
+	return (
+		<form onSubmit={form.onSubmit((values) => mutate(values.fields))}>
+			<Stack>
+				{form.getValues().fields.map((field, index) => (
+					<Fragment key={field.id}>
+						<EventDetailDefaultFormItem form={form} index={index} />
+					</Fragment>
+				))}
 
-			<Group gap={'xs'} mt={'xs'}>
-				<AddButton label={'event.details.add'}
-						   onClick={() => form.insertListItem('fields', {
-							   id: randomId(),
-							   title: '',
-							   type: 'TEXT',
-							   text: '',
-						   } as EventDetailDefaultPostDto)}
-						   disabled={detailsCount >= MAX_DETAILS}/>
-				<CounterBadge currentValue={detailsCount} maxValue={MAX_DETAILS} yellowPhase/>
-			</Group>
+				<Group gap={'xs'} mt={'xs'}>
+					<AddButton
+						label={'event.details.add'}
+						onClick={() =>
+							form.insertListItem('fields', {
+								id: randomId(),
+								title: '',
+								type: 'TEXT',
+								text: '',
+							} as EventDetailDefaultPostDto)
+						}
+						disabled={detailsCount >= MAX_DETAILS}
+					/>
+					<CounterBadge currentValue={detailsCount} maxValue={MAX_DETAILS} yellowPhase />
+				</Group>
 
-			<Button type={'submit'} disabled={!form.isDirty() || !form.isValid()} loading={isPending}>
-				<T k={'action.save'}/>
-			</Button>
-		</Stack>
-	</form>;
+				<Button type={'submit'} disabled={!form.isDirty() || !form.isValid()} loading={isPending}>
+					<T k={'action.save'} />
+				</Button>
+			</Stack>
+		</form>
+	);
 }

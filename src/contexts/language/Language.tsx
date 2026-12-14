@@ -26,7 +26,7 @@ export type LanguageTag = 'de' | 'en';
  */
 function browserLanguage(): LanguageTag {
 	const languageTag = navigator.language.substring(0, 2);
-	return availableLanguages.find(v => v === languageTag) ?? EN;
+	return availableLanguages.find((v) => v === languageTag) ?? EN;
 }
 
 /**
@@ -81,18 +81,17 @@ export function LanguageProvider(props: Readonly<PropsWithChildren>): JSX.Elemen
 		}
 
 		if (args || countAsArgs) {
-			// @ts-ignore If args are undefined, we know count existent because otherwise countAsArgs wouldn't be truthy
+			// @ts-expect-error If args are undefined, we know count existent because otherwise countAsArgs wouldn't be truthy
 			return resolvePlaceholders(translation, args ?? [count]);
 		}
 		return translation;
 	};
 
-	const languageContext = useMemo(() => (
-		{t: translationFunction, language: language, setLanguage: setLanguage}
-	), [translationMap, language, setLanguage]);
-	return (
-		<LanguageContext.Provider value={languageContext}>{props.children}</LanguageContext.Provider>
+	const languageContext = useMemo(
+		() => ({t: translationFunction, language: language, setLanguage: setLanguage}),
+		[translationMap, language, setLanguage]
 	);
+	return <LanguageContext.Provider value={languageContext}>{props.children}</LanguageContext.Provider>;
 }
 
 /**

@@ -19,7 +19,7 @@ import {
 
 export type EventWizardLocation = {
 	copy: EventDetailsDto['id'];
-}
+};
 
 export default function EventWizard(): JSX.Element {
 	useTranslatedDocumentTitle('documentTitle.event.new');
@@ -34,12 +34,14 @@ export default function EventWizard(): JSX.Element {
 		},
 	];
 
-	return <>
-		<Breadcrumb items={breadcrumbItems}/>
-		<CharacterCountCacheProvider>
-			<EventWizardContent/>
-		</CharacterCountCacheProvider>
-	</>;
+	return (
+		<>
+			<Breadcrumb items={breadcrumbItems} />
+			<CharacterCountCacheProvider>
+				<EventWizardContent />
+			</CharacterCountCacheProvider>
+		</>
+	);
 }
 
 function EventWizardContent(): JSX.Element {
@@ -56,7 +58,7 @@ function EventWizardContent(): JSX.Element {
 			date: getDate(date),
 			startTime: getTimeShort(date),
 			creator: user?.name ?? '',
-			// @ts-ignore No existing id
+			// @ts-expect-error No existing id
 			eventType: {
 				name: '',
 				color: randomColor(),
@@ -81,8 +83,8 @@ function EventWizardContent(): JSX.Element {
 
 	return (
 		<EventWizardProvider form={form}>
-			<LoadingOverlay visible={isLoading}/>
-			<EventWizardSteps active={active} setActive={setActive}/>
+			<LoadingOverlay visible={isLoading} />
+			<EventWizardSteps active={active} setActive={setActive} />
 		</EventWizardProvider>
 	);
 }

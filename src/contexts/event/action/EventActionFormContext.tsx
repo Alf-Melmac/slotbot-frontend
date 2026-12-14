@@ -6,16 +6,31 @@ import {EventPageParams} from '../../../features/event/EventRoutes';
 import {JSX, PropsWithChildren} from 'react';
 
 //We just need the requirements to be strings...
-type EventEditFormSlotType = Omit<EventEditDto['squadList'][number]['slotList'][number], 'requirements'> & { requirements: string[] };
-type EventEditFormSquadType = Omit<EventEditDto['squadList'][number], 'slotList' | 'requirements'> & { slotList: EventEditFormSlotType[], requirements: string[] };
-export type EventEditFormType =
-	Omit<EventEditDto, 'dateTime' | 'ownerGuild' | 'canRevokeShareable' | 'canUploadSlotlist' | 'requirements' | 'squadList'>
-	& { date: string, startTime: string, requirements: string[], squadList: EventEditFormSquadType[] };
+type EventEditFormSlotType = Omit<EventEditDto['squadList'][number]['slotList'][number], 'requirements'> & {
+	requirements: string[];
+};
+type EventEditFormSquadType = Omit<EventEditDto['squadList'][number], 'slotList' | 'requirements'> & {
+	slotList: EventEditFormSlotType[];
+	requirements: string[];
+};
+export type EventEditFormType = Omit<
+	EventEditDto,
+	'dateTime' | 'ownerGuild' | 'canRevokeShareable' | 'canUploadSlotlist' | 'requirements' | 'squadList'
+> & {date: string; startTime: string; requirements: string[]; squadList: EventEditFormSquadType[]};
 
-type EventWizardSlotType = Omit<EventPostDto['squadList'][number]['slotList'][number], 'requirements'> & { requirements: string[] };
-type EventWizardSquadType = Omit<EventPostDto['squadList'][number], 'slotList' | 'requirements'> & { slotList: EventWizardSlotType[], requirements: string[] };
-export type EventWizardFormType = Omit<EventPostDto, 'dateTime' | 'requirements' | 'squadList'>
-	& { date: string, startTime: string, requirements: string[], squadList: EventWizardSquadType[] };
+type EventWizardSlotType = Omit<EventPostDto['squadList'][number]['slotList'][number], 'requirements'> & {
+	requirements: string[];
+};
+type EventWizardSquadType = Omit<EventPostDto['squadList'][number], 'slotList' | 'requirements'> & {
+	slotList: EventWizardSlotType[];
+	requirements: string[];
+};
+export type EventWizardFormType = Omit<EventPostDto, 'dateTime' | 'requirements' | 'squadList'> & {
+	date: string;
+	startTime: string;
+	requirements: string[];
+	squadList: EventWizardSquadType[];
+};
 
 export type EventActionFormType = EventEditFormType | EventWizardFormType;
 /**
@@ -25,16 +40,16 @@ export type EventActionFormType = EventEditFormType | EventWizardFormType;
 export type EventActionFormTypeWorkaround = EventEditFormType & EventWizardFormType;
 
 const [EventEditFormProvider, useEventEditFormContext, useEventEditForm] = createFormContext<EventEditFormType>();
-const [EventWizardFormProvider, useEventWizardFormContext, useEventWizardForm] = createFormContext<EventWizardFormType>();
+const [EventWizardFormProvider, useEventWizardFormContext, useEventWizardForm] =
+	createFormContext<EventWizardFormType>();
 export {useEventEditForm, useEventWizardForm};
 
 export type EventActionFormReturn = UseFormReturnType<EventActionFormTypeWorkaround>;
 
 type EventEditProviderProps = {
-		form: UseFormReturnType<EventEditFormType>;
-	}
-	& Pick<EventPageParams, 'eventId'>
-	& Pick<EventAction, 'ownerGuild'>;
+	form: UseFormReturnType<EventEditFormType>;
+} & Pick<EventPageParams, 'eventId'> &
+	Pick<EventAction, 'ownerGuild'>;
 
 export function EventEditProvider(props: Readonly<PropsWithChildren<EventEditProviderProps>>): JSX.Element {
 	const {eventId, ownerGuild, children, ...formProps} = props;

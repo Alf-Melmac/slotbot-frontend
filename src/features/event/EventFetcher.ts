@@ -13,10 +13,10 @@ export type EventDetail = {
 	 * Event date and time in the local timezone
 	 */
 	eventDate: Dayjs;
-}
+};
 
 type EventDetailResult = (
-		{
+	| {
 			/**
 			 * Not yet loaded
 			 */
@@ -25,10 +25,10 @@ type EventDetailResult = (
 			 * Not yet loaded event
 			 */
 			eventDate?: never;
-		}
-		| EventDetail
-		)
-	& Pick<UseQueryResult<EventDetailsDto, Error>, 'isLoading' | 'error'>;
+	  }
+	| EventDetail
+) &
+	Pick<UseQueryResult<EventDetailsDto, Error>, 'isLoading' | 'error'>;
 
 export function useFetchEventDetails(eventId: string): EventDetailResult {
 	const getEventDetails = () => slotbotServerClient.get(`/events/${eventId}/details`).then((res) => res.data);

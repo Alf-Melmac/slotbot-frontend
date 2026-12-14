@@ -59,31 +59,33 @@ export function Nav(props: Readonly<PropsWithChildren<NavProps>>): JSX.Element {
 		>
 			<AppShell.Header withBorder={false}>
 				<Container style={{'--nav-height': rem(NAV_HEIGHT)}} className={classes.headerInner}>
-					<Logo/>
+					<Logo />
 					<Group wrap={'nowrap'} gap={'xs'}>
-						<NavIconLink link={'/guilds'} text={'nav.guilds'} icon={faUsers}
-									 width={135} visibleFrom={'xs'}/>
-						<NavIconLink link={`/events/calendar${guildUrlPath}`} text={'nav.calendar'} icon={faCalendarDay}
-									 width={110} visibleFrom={'xs'}/>
-						{user ?
-							<UserMenu user={user}/>
-							:
-							<NavIconAction onClick={login} text={'nav.login'} icon={faArrowRightToBracket} width={90}/>
-						}
+						<NavIconLink link={'/guilds'} text={'nav.guilds'} icon={faUsers} width={135} visibleFrom={'xs'} />
+						<NavIconLink
+							link={`/events/calendar${guildUrlPath}`}
+							text={'nav.calendar'}
+							icon={faCalendarDay}
+							width={110}
+							visibleFrom={'xs'}
+						/>
+						{user ? (
+							<UserMenu user={user} />
+						) : (
+							<NavIconAction onClick={login} text={'nav.login'} icon={faArrowRightToBracket} width={90} />
+						)}
 
-						<NavMenu/>
+						<NavMenu />
 					</Group>
 				</Container>
 			</AppShell.Header>
 
 			{props.navbar}
 
-			<AppShell.Main style={{'--footer-height': `${footerHeight}px`}}>
-				{props.children}
-			</AppShell.Main>
+			<AppShell.Main style={{'--footer-height': `${footerHeight}px`}}>{props.children}</AppShell.Main>
 
 			<AppShell.Footer withBorder={false} ref={ref}>
-				<PageFooter/>
+				<PageFooter />
 			</AppShell.Footer>
 		</AppShell>
 	);

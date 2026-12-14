@@ -11,18 +11,28 @@ function AdminRoute(props: Readonly<PropsWithChildren>): JSX.Element {
 export const adminRoutes: RouteObject[] = [
 	{
 		path: 'utils',
-		element: <AdminRoute><AdminUtilsPage/></AdminRoute>,
+		element: (
+			<AdminRoute>
+				<AdminUtilsPage />
+			</AdminRoute>
+		),
 	},
 	{
 		path: '*',
-		element: <AdminRoute><NotFoundPage/></AdminRoute>,
+		element: (
+			<AdminRoute>
+				<NotFoundPage />
+			</AdminRoute>
+		),
 	},
 ];
 
-function AdminUtilsPage(): JSX.Element {
-	const AdminUtils = lazy(() => import('./AdminUtils'));
+const AdminUtils = lazy(() => import('./AdminUtils'));
 
-	return <Suspense fallback={<></>}>
-		<AdminUtils/>
-	</Suspense>;
+function AdminUtilsPage(): JSX.Element {
+	return (
+		<Suspense fallback={<></>}>
+			<AdminUtils />
+		</Suspense>
+	);
 }

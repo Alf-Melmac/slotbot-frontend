@@ -8,17 +8,22 @@ import {BanGuildUser} from './BanGuildUser';
 
 type GuildUserActionsProps = TableCellProps;
 
-export type GuildUserActionProps =
-	Pick<GuildUserActionsProps['row']['original'], 'user'>
-	& Pick<ReturnType<typeof useGuildPage>, 'guildId'>;
+export type GuildUserActionProps = Pick<GuildUserActionsProps['row']['original'], 'user'> &
+	Pick<ReturnType<typeof useGuildPage>, 'guildId'>;
 
-export default function GuildUserActions({row: {original: {user}}}: Readonly<GuildUserActionsProps>): JSX.Element {
+export default function GuildUserActions({
+	row: {
+		original: {user},
+	},
+}: Readonly<GuildUserActionsProps>): JSX.Element {
 	const {guildId} = useGuildPage();
 
 	const actionProps = {user, guildId};
-	return <Group justify={'right'} gap={'xs'}>
-		<RequirementsGuildUser {...actionProps}/>
-		<RemoveGuildUser {...actionProps}/>
-		<BanGuildUser {...actionProps}/>
-	</Group>;
+	return (
+		<Group justify={'right'} gap={'xs'}>
+			<RequirementsGuildUser {...actionProps} />
+			<RemoveGuildUser {...actionProps} />
+			<BanGuildUser {...actionProps} />
+		</Group>
+	);
 }

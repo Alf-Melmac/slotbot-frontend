@@ -10,7 +10,11 @@ import {useState} from 'react';
  * @param args placeholder arguments
  * @param translated `true` if translation should be completely skipped
  */
-export function useTranslatedDocumentTitle(key: TextKey, args?: TranslationOptions['args'], translated: boolean = false) {
+export function useTranslatedDocumentTitle(
+	key: TextKey,
+	args?: TranslationOptions['args'],
+	translated: boolean = false
+) {
 	const {t} = useLanguage();
 	useDocumentTitle(translated ? key : t(key, {args, skipKey: true}));
 }

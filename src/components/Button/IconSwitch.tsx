@@ -16,26 +16,32 @@ type IconSwitchProps = Omit<SwitchProps, 'title'> & {
 export function IconSwitch(props: Readonly<IconSwitchProps>): JSX.Element {
 	const {disabled, title} = props;
 
-	return <>
-		{title ?
-			<Tooltip mod={{disabled}} className={classes.root} label={title}>
-				<Box>
-					<IconSwitchElement {...props}/>
+	return (
+		<>
+			{title ? (
+				<Tooltip mod={{disabled}} className={classes.root} label={title}>
+					<Box>
+						<IconSwitchElement {...props} />
+					</Box>
+				</Tooltip>
+			) : (
+				<Box mod={{disabled}} className={classes.root}>
+					<IconSwitchElement {...props} />
 				</Box>
-			</Tooltip>
-			:
-			<Box mod={{disabled}} className={classes.root}>
-				<IconSwitchElement {...props}/>
-			</Box>
-		}
-	</>;
+			)}
+		</>
+	);
 }
 
 function IconSwitchElement(props: Readonly<IconSwitchProps>): JSX.Element {
 	const {onIcon, offIcon, title: _, ...rest} = props;
 
-	return <Switch size={'md'}
-				   onLabel={<FontAwesomeIcon icon={onIcon} size={'2x'}/>}
-				   offLabel={<FontAwesomeIcon icon={offIcon} size={'2x'}/>}
-				   {...rest}/>;
+	return (
+		<Switch
+			size={'md'}
+			onLabel={<FontAwesomeIcon icon={onIcon} size={'2x'} />}
+			offLabel={<FontAwesomeIcon icon={offIcon} size={'2x'} />}
+			{...rest}
+		/>
+	);
 }

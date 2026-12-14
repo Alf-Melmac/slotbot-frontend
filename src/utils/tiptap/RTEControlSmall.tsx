@@ -11,9 +11,13 @@ export function RTEControlSmall(): JSX.Element {
 	const {editor} = useRichTextEditorContext();
 	const {t} = useLanguage();
 
-	return <RichTextEditor.Control onClick={() => editor?.chain().focus().toggleSmall().run()}
-								   active={editor?.isActive('small')}
-								   title={t('editor.control.small')}>
-		<FontAwesomeIcon icon={faComment} size={'xs'}/>
-	</RichTextEditor.Control>;
+	return (
+		<RichTextEditor.Control
+			onClick={() => editor?.chain().focus().toggleSmall().run()}
+			active={editor?.isActive('small')}
+			title={t('editor.control.small')}
+		>
+			<FontAwesomeIcon icon={faComment} size={'xs'} />
+		</RichTextEditor.Control>
+	);
 }

@@ -29,58 +29,66 @@ export function EventSlotlist(props: Readonly<EventSlotlistProps>): JSX.Element 
 	}
 
 	function squadListInvalid(): boolean {
-		return form.values.squadList.some((squad, i) =>
-			!form.isValid(`squadList.${i}.name`)
-			|| squad.slotList.some((_, j) =>
-				!form.isValid(`squadList.${i}.slotList.${j}.name`) || !form.isValid(`squadList.${i}.slotList.${j}.number`)),
+		return form.values.squadList.some(
+			(squad, i) =>
+				!form.isValid(`squadList.${i}.name`) ||
+				squad.slotList.some(
+					(_, j) =>
+						!form.isValid(`squadList.${i}.slotList.${j}.name`) || !form.isValid(`squadList.${i}.slotList.${j}.number`)
+				)
 		);
 	}
 
-	// @ts-ignore Only during edit mode
 	const squadList = prepareForMutation(form.values.squadList);
-	const {mutate} = useEventUpdate({squadList, requirements: form.values.requirements.map(r => Number.parseInt(r))},
-		result => {
+	const {mutate} = useEventUpdate(
+		{squadList, requirements: form.values.requirements.map((r) => Number.parseInt(r))},
+		(result) => {
 			const convertedResult = convertDtoToFormEvent(result);
-			// @ts-ignore SquadList matches here
+			// @ts-expect-error SquadList matches here
 			form.setFieldValue('squadList', convertedResult.squadList);
 			form.setFieldValue('requirements', convertedResult.requirements);
-			// @ts-ignore
+			// @ts-expect-error type is correct
 			form.resetDirty(convertedResult);
-		});
+		}
+	);
 	useChangeWatcher('reserveParticipating');
 	const reserveParticipatingInputProps = form.getInputProps('reserveParticipating', {type: 'checkbox'});
-	return <>
-		<Group justify={'space-between'}>
-			<EventActionPageTitle title={'event.wizard.step.slots'}/>
-			<Group gap={'xs'}>
-				{canUploadSlotlist ?
-					<UploadSlotlist/>
-					:
-					<ButtonWithDisabledTooltip variant={'default'} disabled tooltip={'slotlist.upload.disabled'}>
-						<T k={'slotlist.upload'}/>
-					</ButtonWithDisabledTooltip>
-				}
+	return (
+		<>
+			<Group justify={'space-between'}>
+				<EventActionPageTitle title={'event.wizard.step.slots'} />
+				<Group gap={'xs'}>
+					{canUploadSlotlist ? (
+						<UploadSlotlist />
+					) : (
+						<ButtonWithDisabledTooltip variant={'default'} disabled tooltip={'slotlist.upload.disabled'}>
+							<T k={'slotlist.upload'} />
+						</ButtonWithDisabledTooltip>
+					)}
 
-				<RenumberSlots/>
+					<RenumberSlots />
+				</Group>
 			</Group>
-		</Group>
 
-		<EventRequirements/>
+			<EventRequirements />
 
-		<SquadList/>
-		{editMode &&
-			<Group justify={'right'}>
-				<ScrollAffix show={slotListDirty()}>
-					<PulsatingButton onClick={() => mutate()}
-									 disabled={!slotListDirty() || squadListInvalid()}>
-						<T k={'slotlist.save'}/>
-					</PulsatingButton>
-				</ScrollAffix>
-			</Group>
-		}
+			<SquadList />
+			{editMode && (
+				<Group justify={'right'}>
+					<ScrollAffix show={slotListDirty()}>
+						<PulsatingButton onClick={() => mutate()} disabled={!slotListDirty() || squadListInvalid()}>
+							<T k={'slotlist.save'} />
+						</PulsatingButton>
+					</ScrollAffix>
+				</Group>
+			)}
 
-		<Checkbox label={<T k={'event.reserveParticipating'}/>} mt={'md'}
-				  indeterminate={form.values.reserveParticipating === undefined}
-				  {...reserveParticipatingInputProps}/>
-	</>;
+			<Checkbox
+				label={<T k={'event.reserveParticipating'} />}
+				mt={'md'}
+				indeterminate={form.values.reserveParticipating === undefined}
+				{...reserveParticipatingInputProps}
+			/>
+		</>
+	);
 }

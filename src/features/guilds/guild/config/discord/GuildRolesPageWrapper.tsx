@@ -12,14 +12,14 @@ type GuildRolesPageWrapperProps = {
 export function GuildRolesPageWrapper(props: Readonly<PropsWithChildren<GuildRolesPageWrapperProps>>): JSX.Element {
 	const {warning, children} = props;
 
-	return <Box>
-		{warning &&
-            <Alert icon={<FontAwesomeIcon icon={faCircleExclamation}/>} color={'red'}>
-                <T k={warning}/>
-            </Alert>
-		}
-		<Stack gap={4}>
-			{children}
-		</Stack>
-	</Box>;
+	return (
+		<Box>
+			{warning && (
+				<Alert icon={<FontAwesomeIcon icon={faCircleExclamation} />} color={'red'}>
+					<T k={warning} />
+				</Alert>
+			)}
+			<Stack gap={4}>{children}</Stack>
+		</Box>
+	);
 }

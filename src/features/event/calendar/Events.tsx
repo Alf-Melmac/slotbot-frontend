@@ -25,32 +25,37 @@ export function Events(): JSX.Element {
 	const [isLoading, setIsLoading] = useState(true);
 	const [animated, setAnimated] = useState(true);
 	const isMobile = useIsMobile();
-	return <>
-		<Center>
-			<Title><T k={'calendar.events'} args={[guild]}/></Title>
-		</Center>
+	return (
+		<>
+			<Center>
+				<Title>
+					<T k={'calendar.events'} args={[guild]} />
+				</Title>
+			</Center>
 
-		{!guild &&
-			<AnchorBlank
-				href={isGerman ? 'https://docs.slotbot.de/jetzt-starten' : 'https://docs.slotbot.de/en/getting-started'}
-				size={'lg'} maw={'max-content'}>
-				<Group gap={6} wrap={'nowrap'}>
-					<FontAwesomeIcon icon={faArrowUpRightFromSquare}/>
-					<Text><T k={'calendar.gettingStarted'}/></Text>
-				</Group>
-			</AnchorBlank>
-		}
-		{useCheckAccess(ApplicationRoles.ROLE_EVENT_MANAGE) &&
-			<AddButton label={'event.add'} to={`/events${guildUrlPath}/new`} mb={'sm'}/>
-		}
+			{!guild && (
+				<AnchorBlank
+					href={isGerman ? 'https://docs.slotbot.de/jetzt-starten' : 'https://docs.slotbot.de/en/getting-started'}
+					size={'lg'}
+					maw={'max-content'}
+				>
+					<Group gap={6} wrap={'nowrap'}>
+						<FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+						<Text>
+							<T k={'calendar.gettingStarted'} />
+						</Text>
+					</Group>
+				</AnchorBlank>
+			)}
+			{useCheckAccess(ApplicationRoles.ROLE_EVENT_MANAGE) && (
+				<AddButton label={'event.add'} to={`/events${guildUrlPath}/new`} mb={'sm'} />
+			)}
 
-		{isLoading &&
-			(isMobile
-				? <LoadingMobileCalendar animated={animated}/>
-				: <LoadingCalendar animated={animated}/>)
-		}
-		<Box className={cx({[classes.hidden]: isLoading})}>
-			<EventCalendar toggleVisible={setIsLoading} onFailure={() => setAnimated(false)}/>
-		</Box>
-	</>;
+			{isLoading &&
+				(isMobile ? <LoadingMobileCalendar animated={animated} /> : <LoadingCalendar animated={animated} />)}
+			<Box className={cx({[classes.hidden]: isLoading})}>
+				<EventCalendar toggleVisible={setIsLoading} onFailure={() => setAnimated(false)} />
+			</Box>
+		</>
+	);
 }

@@ -13,7 +13,8 @@
 .button {
 	animation: pulsate 2s infinite;
 
-	&:focus, &:hover {
+	&:focus,
+	&:hover {
 		animation: unset;
 	}
 }

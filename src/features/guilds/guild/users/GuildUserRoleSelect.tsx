@@ -26,10 +26,14 @@ export function GuildUserRoleSelect(props: Readonly<GuildUserRoleSelectProps>): 
 	});
 
 	const options = roles.map((item) => (
-		<Combobox.Option value={item.value} key={item.value} active={item === matchingRole}
-						 mod={{selected: item === matchingRole}}
-						 className={classes.option}>
-			<GuildUserRoleSelection {...item}/>
+		<Combobox.Option
+			value={item.value}
+			key={item.value}
+			active={item === matchingRole}
+			mod={{selected: item === matchingRole}}
+			className={classes.option}
+		>
+			<GuildUserRoleSelection {...item} />
 		</Combobox.Option>
 	));
 
@@ -43,12 +47,12 @@ export function GuildUserRoleSelect(props: Readonly<GuildUserRoleSelectProps>): 
 		>
 			<Combobox.Target>
 				<InputBase
-					component="button"
-					type="button"
+					component={'button'}
+					type={'button'}
 					pointer
-					rightSection={<Combobox.Chevron/>}
+					rightSection={<Combobox.Chevron />}
 					onClick={() => combobox.toggleDropdown()}
-					rightSectionPointerEvents="none"
+					rightSectionPointerEvents={'none'}
 					multiline
 					variant={'unstyled'}
 					maw={200}
@@ -70,9 +74,11 @@ function GuildUserRoleSelection({label, description, color}: Readonly<RoleItem>)
 			<Badge color={color} variant={'filled'}>
 				{label}
 			</Badge>
-			{description &&
-                <Text size={'xs'} opacity={0.65}><T k={description}/></Text>
-			}
+			{description && (
+				<Text size={'xs'} opacity={0.65}>
+					<T k={description} />
+				</Text>
+			)}
 		</Stack>
 	);
 }

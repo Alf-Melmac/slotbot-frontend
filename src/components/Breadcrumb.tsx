@@ -26,7 +26,7 @@ type BreadcrumbItem = {
 	 * Truncate text with ellipsis
 	 */
 	ellipsis?: boolean;
-}
+};
 
 type BreadcrumbProps = {
 	items: BreadcrumbItem[];

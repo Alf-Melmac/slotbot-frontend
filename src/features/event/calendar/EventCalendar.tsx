@@ -51,13 +51,19 @@ export function EventCalendar(props: Readonly<EventCalendarProps>): JSX.Element 
 
 		return (
 			<AnchorLink to={`/events/${id}`} className={classes.eventLink}>
-				<Tooltip label={<EventTooltip title={title} {...extendedProps}/>}>
+				<Tooltip label={<EventTooltip title={title} {...extendedProps} />}>
 					<Flex className={classes.eventWrapper}>
-						<ColorSwatch visibleFrom={'xs'} color={extendedProps.eventType.color} size={8}
-									 className={classes.eventType}
-									 mx={2}/>
+						<ColorSwatch
+							visibleFrom={'xs'}
+							color={extendedProps.eventType.color}
+							size={8}
+							className={classes.eventType}
+							mx={2}
+						/>
 						<Text className={cx(classes.eventTitle, utilsClasses.ellipsis)}>{event.title}</Text>
-						<Text c={'dimmed'} className={classes.eventTime}>{timeText}</Text>
+						<Text c={'dimmed'} className={classes.eventTime}>
+							{timeText}
+						</Text>
 					</Flex>
 				</Tooltip>
 			</AnchorLink>

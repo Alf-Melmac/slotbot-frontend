@@ -8,5 +8,5 @@ export function TextInputMaxLength(props: Readonly<TextInputProps>): JSX.Element
 	if (typeof value !== 'string') {
 		throw new TypeError('Wrong component used.');
 	}
-	return <TextInput {...MaxLengthHelper(maxLength, value, props)}/>;
+	return <TextInput {...MaxLengthHelper(maxLength, value, props)} />;
 }

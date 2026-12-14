@@ -10,17 +10,21 @@ import {useLanguage} from '../../contexts/language/Language';
 import {Alert} from '@mantine/core';
 
 function EventManageRoute(props: Readonly<PropsWithChildren<{eventId?: number}>>): JSX.Element {
-	return <RequireAuth authority={ApplicationRoles.ROLE_EVENT_MANAGE} eventId={props.eventId}>{props.children}</RequireAuth>;
+	return (
+		<RequireAuth authority={ApplicationRoles.ROLE_EVENT_MANAGE} eventId={props.eventId}>
+			{props.children}
+		</RequireAuth>
+	);
 }
 
 const existingEventRoutes: RouteObject[] = [
 	{
 		path: '',
-		element: <EventDetails/>,
+		element: <EventDetails />,
 	},
 	{
 		path: 'edit',
-		element: <EventEdit/>,
+		element: <EventEdit />,
 	},
 	notFoundRoute,
 ];
@@ -28,15 +32,19 @@ const existingEventRoutes: RouteObject[] = [
 export const eventRoutes: RouteObject[] = [
 	{
 		path: '',
-		element: <Events/>,
+		element: <Events />,
 	},
 	{
 		path: 'calendar',
-		element: <Navigate to={'/events'} replace/>,
+		element: <Navigate to={'/events'} replace />,
 	},
 	{
 		path: `calendar/${GUILD_CONTEXT_PATH_PARAM}`,
-		element: <GuildContextPage><Events/></GuildContextPage>,
+		element: (
+			<GuildContextPage>
+				<Events />
+			</GuildContextPage>
+		),
 	},
 	{
 		path: ':eventId/*',
@@ -44,7 +52,13 @@ export const eventRoutes: RouteObject[] = [
 	},
 	{
 		path: `${GUILD_CONTEXT_PATH_PARAM}/new`,
-		element: <GuildContextPage><EventManageRoute><EventManagePage wizard/></EventManageRoute></GuildContextPage>,
+		element: (
+			<GuildContextPage>
+				<EventManageRoute>
+					<EventManagePage wizard />
+				</EventManageRoute>
+			</GuildContextPage>
+		),
 	},
 	notFoundRoute,
 ];
@@ -52,19 +66,21 @@ export const eventRoutes: RouteObject[] = [
 function EventEdit(): JSX.Element {
 	const {t} = useLanguage();
 	const {eventId} = useParams<EventPageParams>();
-	if (!eventId) return <Alert title={t('eventPage.error.missingEventId')} color={'red'}/>;
-	return <EventManageRoute eventId={Number.parseInt(eventId)}><EventManagePage/></EventManageRoute>;
+	if (!eventId) return <Alert title={t('eventPage.error.missingEventId')} color={'red'} />;
+	return (
+		<EventManageRoute eventId={Number.parseInt(eventId)}>
+			<EventManagePage />
+		</EventManageRoute>
+	);
 }
 
-function EventManagePage({wizard = false}: Readonly<{ wizard?: boolean }>): JSX.Element {
-	const EventWizard = lazy(() => import('./wizard/EventWizard'));
-	const EventEditPage = lazy(() => import('./edit/EventEditPage'));
+const EventWizard = lazy(() => import('./wizard/EventWizard'));
+const EventEditPage = lazy(() => import('./edit/EventEditPage'));
 
-	return <Suspense fallback={<></>}>
-		{wizard ? <EventWizard/> : <EventEditPage/>}
-	</Suspense>;
+function EventManagePage({wizard = false}: Readonly<{wizard?: boolean}>): JSX.Element {
+	return <Suspense fallback={<></>}>{wizard ? <EventWizard /> : <EventEditPage />}</Suspense>;
 }
 
 export type EventPageParams = {
-	eventId: string,
-}
+	eventId: string;
+};

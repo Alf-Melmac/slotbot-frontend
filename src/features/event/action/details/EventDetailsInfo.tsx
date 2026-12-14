@@ -26,7 +26,7 @@ type EventDetailsInfoInputProps = {
 	placeholder: TextKey;
 	maxLength: number;
 	flex: number;
-}
+};
 
 type EventDetailsInfoProps = {
 	inputProps: EventDetailsInfoInputProps;

@@ -4,7 +4,7 @@ type GuildContextType = {
 	guild: string;
 	setGuild: Dispatch<SetStateAction<string>>;
 	guildUrlPath: string;
-}
+};
 
 const GuildContext = createContext<GuildContextType | undefined>(undefined);
 
@@ -17,10 +17,10 @@ export enum Guild {
 }
 
 type AdvancedGuild = {
-	guild: Guild,
-	urlPattern: RegExp,
-	identifier: string,
-}
+	guild: Guild;
+	urlPattern: RegExp;
+	identifier: string;
+};
 
 const advancedGuilds: AdvancedGuild[] = [
 	{

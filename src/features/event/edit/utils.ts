@@ -21,13 +21,13 @@ export function convertDtoToFormEvent(dto: EventEditDto): EventEditFormType {
 		...eventDto,
 		date: getDate(date),
 		startTime: getTimeShort(date),
-		requirements: requirements.map(r => `${r}`),
-		squadList: squadList.map(squad => ({
+		requirements: requirements.map((r) => `${r}`),
+		squadList: squadList.map((squad) => ({
 			...squad,
-			requirements: squad.requirements.map(r => `${r}`),
-			slotList: squad.slotList.map(slot => ({
+			requirements: squad.requirements.map((r) => `${r}`),
+			slotList: squad.slotList.map((slot) => ({
 				...slot,
-				requirements: slot.requirements.map(r => `${r}`),
+				requirements: slot.requirements.map((r) => `${r}`),
 			})),
 		})),
 	};
@@ -37,18 +37,18 @@ export function convertDtoToFormEvent(dto: EventEditDto): EventEditFormType {
  * Converts a {@link EventPostDto} to the format {@link EventWizardFormType expected by the form}.
  */
 export function convertDtoToWizardFormEvent(dto: EventPostDto): EventWizardFormType {
-	const {dateTime, requirements, squadList, ...eventDto} = dto;
+	const {dateTime: _, requirements, squadList, ...eventDto} = dto;
 	handleNullForForm(eventDto);
-	// @ts-ignore There is no date or startTime
+	// @ts-expect-error There is no date or startTime
 	return {
 		...eventDto,
-		requirements: requirements.map(r => `${r}`),
-		squadList: squadList.map(squad => ({
+		requirements: requirements.map((r) => `${r}`),
+		squadList: squadList.map((squad) => ({
 			...squad,
-			requirements: squad.requirements.map(r => `${r}`),
-			slotList: squad.slotList.map(slot => ({
+			requirements: squad.requirements.map((r) => `${r}`),
+			slotList: squad.slotList.map((slot) => ({
 				...slot,
-				requirements: slot.requirements.map(r => `${r}`),
+				requirements: slot.requirements.map((r) => `${r}`),
 			})),
 		})),
 	};

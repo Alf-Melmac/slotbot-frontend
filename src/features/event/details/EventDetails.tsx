@@ -47,8 +47,8 @@ export function EventDetails(): JSX.Element {
 			setTitle(`${event.name} - ${event.eventType.name}`);
 		}
 	}, [event?.name, event?.eventType.name]);
-	if (isLoading) return <EventDetailsLoading/>;
-	if (error || !event) return <GeneralError error={error}/>;
+	if (isLoading) return <EventDetailsLoading />;
+	if (error || !event) return <GeneralError error={error} />;
 
 	const breadcrumbItems = [
 		{
@@ -56,65 +56,73 @@ export function EventDetails(): JSX.Element {
 			href: `/events/calendar${guildUrlPath}`,
 		},
 		{
-			title: <Group wrap={'nowrap'} gap={6}>
-				<ColorSwatch color={event.eventType?.color || theme.primaryColor} radius={'sm'}
-							 size={theme.fontSizes.md}/>
-				{event.missionType} {event.eventType.name}
-			</Group>,
-		}];
+			title: (
+				<Group wrap={'nowrap'} gap={6}>
+					<ColorSwatch color={event.eventType?.color || theme.primaryColor} radius={'sm'} size={theme.fontSizes.md} />
+					{event.missionType} {event.eventType.name}
+				</Group>
+			),
+		},
+	];
 
-	return <>
-		<Breadcrumb items={breadcrumbItems}/>
+	return (
+		<>
+			<Breadcrumb items={breadcrumbItems} />
 
-		{event.hidden &&
-			<Alert mb={'xs'} color={'orange'} variant={'filled'} icon={<FontAwesomeIcon icon={faEyeLowVision}/>}>
-				<T k={'event.details.hiddenEventWarning'}/>
-			</Alert>}
+			{event.hidden && (
+				<Alert mb={'xs'} color={'orange'} variant={'filled'} icon={<FontAwesomeIcon icon={faEyeLowVision} />}>
+					<T k={'event.details.hiddenEventWarning'} />
+				</Alert>
+			)}
 
-		<EventDetailsHeader event={event} eventDate={eventDate} descriptionRef={descriptionRef}
-							scrollToDescription={scrollToDescription}/>
+			<EventDetailsHeader
+				event={event}
+				eventDate={eventDate}
+				descriptionRef={descriptionRef}
+				scrollToDescription={scrollToDescription}
+			/>
 
-		<Tabs mt={'xs'} defaultValue={'slotlist'}>
-			<Tabs.List>
-				<Tabs.Tab value={'slotlist'} leftSection={<FontAwesomeIcon icon={faUserGroup}/>}>
-					<T k={'slotlist'}/>
-				</Tabs.Tab>
-				{event.descriptionAsHtml &&
-					<Tabs.Tab value={'description'} leftSection={<FontAwesomeIcon icon={faFileLines}/>}
-							  ref={descriptionRef}>
-						<T k={'description'}/>
+			<Tabs mt={'xs'} defaultValue={'slotlist'}>
+				<Tabs.List>
+					<Tabs.Tab value={'slotlist'} leftSection={<FontAwesomeIcon icon={faUserGroup} />}>
+						<T k={'slotlist'} />
 					</Tabs.Tab>
-				}
-				{event.details.length !== 0 &&
-					<Tabs.Tab value={'details'} leftSection={<FontAwesomeIcon icon={faMagnifyingGlass}/>}>
-						<T k={'moreDetails'}/>
-					</Tabs.Tab>
-				}
-				{eventManage &&
-					<Tabs.Tab value={'log'} leftSection={<FontAwesomeIcon icon={faTimeline}/>}>
-						<T k={'actionLog'}/>
-					</Tabs.Tab>
-				}
-			</Tabs.List>
+					{event.descriptionAsHtml && (
+						<Tabs.Tab value={'description'} leftSection={<FontAwesomeIcon icon={faFileLines} />} ref={descriptionRef}>
+							<T k={'description'} />
+						</Tabs.Tab>
+					)}
+					{event.details.length !== 0 && (
+						<Tabs.Tab value={'details'} leftSection={<FontAwesomeIcon icon={faMagnifyingGlass} />}>
+							<T k={'moreDetails'} />
+						</Tabs.Tab>
+					)}
+					{eventManage && (
+						<Tabs.Tab value={'log'} leftSection={<FontAwesomeIcon icon={faTimeline} />}>
+							<T k={'actionLog'} />
+						</Tabs.Tab>
+					)}
+				</Tabs.List>
 
-			<Tabs.Panel value={'slotlist'} pt={'xs'}>
-				<EventSlotlist id={event.id} squadList={event.squadList} requirements={event.requirements}/>
-			</Tabs.Panel>
-			{event.descriptionAsHtml &&
-				<Tabs.Panel value={'description'} pt={'xs'}>
-					<EventDescription description={event.extendedDescriptionAsHtml ?? event.descriptionAsHtml}/>
+				<Tabs.Panel value={'slotlist'} pt={'xs'}>
+					<EventSlotlist id={event.id} squadList={event.squadList} requirements={event.requirements} />
 				</Tabs.Panel>
-			}
-			{event.details.length !== 0 &&
-				<Tabs.Panel value={'details'} pt={'xs'}>
-					<EventFields fields={event.details}/>
-				</Tabs.Panel>
-			}
-			{eventManage &&
-				<Tabs.Panel value={'log'} pt={'xs'}>
-					<ActionLog eventId={event.id}/>
-				</Tabs.Panel>
-			}
-		</Tabs>
-	</>;
+				{event.descriptionAsHtml && (
+					<Tabs.Panel value={'description'} pt={'xs'}>
+						<EventDescription description={event.extendedDescriptionAsHtml ?? event.descriptionAsHtml} />
+					</Tabs.Panel>
+				)}
+				{event.details.length !== 0 && (
+					<Tabs.Panel value={'details'} pt={'xs'}>
+						<EventFields fields={event.details} />
+					</Tabs.Panel>
+				)}
+				{eventManage && (
+					<Tabs.Panel value={'log'} pt={'xs'}>
+						<ActionLog eventId={event.id} />
+					</Tabs.Panel>
+				)}
+			</Tabs>
+		</>
+	);
 }

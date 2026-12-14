@@ -10,14 +10,13 @@ import {useHomeNavigationPath} from '../home/useHomeNavigation';
 export default function SessionExpired(): JSX.Element {
 	const homePath = useHomeNavigationPath();
 	if (useAuth().user) {
-		return <Navigate to={homePath} replace/>;
+		return <Navigate to={homePath} replace />;
 	}
 
 	return (
 		<Center>
-			<Alert color={'red'} title={<T k={'session.expired'}/>}
-				   icon={<FontAwesomeIcon icon={faCircleExclamation}/>}>
-				<T k={'session.expired.description'}/>
+			<Alert color={'red'} title={<T k={'session.expired'} />} icon={<FontAwesomeIcon icon={faCircleExclamation} />}>
+				<T k={'session.expired.description'} />
 			</Alert>
 		</Center>
 	);

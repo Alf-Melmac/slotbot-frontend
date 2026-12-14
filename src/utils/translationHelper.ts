@@ -6,7 +6,7 @@ export function useTranslationIfPresent<T>(obj: T, keys: Array<keyof T>): T {
 
 	for (const key of keys) {
 		if (newObj[key] !== undefined) {
-			// @ts-ignore Caller should know what he is doing
+			// @ts-expect-error Caller should know what he is doing
 			newObj[key] = t(newObj[key]);
 		}
 	}

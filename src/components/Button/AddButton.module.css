@@ -1,6 +1,7 @@
-.actionIcon { /*Related to mantine ActionIcon*/
+.actionIcon {
+	/*Related to mantine ActionIcon*/
 	@mixin hover {
-		background-color: var(--mantine-primary-color-filled-hover)
+		background-color: var(--mantine-primary-color-filled-hover);
 	}
 
 	&[data-disabled] {

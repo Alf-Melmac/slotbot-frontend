@@ -26,9 +26,11 @@ interface NavIconActionProps extends NavIconProps {
 function NavIcon(props: Readonly<NavIconProps>): JSX.Element {
 	return (
 		<>
-			<Text size={'sm'}><T k={props.text}/></Text>
+			<Text size={'sm'}>
+				<T k={props.text} />
+			</Text>
 			<Center className={classes.icon}>
-				<FontAwesomeIcon icon={props.icon}/>
+				<FontAwesomeIcon icon={props.icon} />
 			</Center>
 		</>
 	);
@@ -36,19 +38,26 @@ function NavIcon(props: Readonly<NavIconProps>): JSX.Element {
 
 export function NavIconLink(props: Readonly<NavIconLinkProps>): JSX.Element {
 	return (
-		<AnchorLink to={props.link}
-					className={cx(classes.wrapper_shared, classes.wrapper)} w={props.width}
-					visibleFrom={props.visibleFrom}>
-			<NavIcon {...props}/>
+		<AnchorLink
+			to={props.link}
+			className={cx(classes.wrapper_shared, classes.wrapper)}
+			w={props.width}
+			visibleFrom={props.visibleFrom}
+		>
+			<NavIcon {...props} />
 		</AnchorLink>
 	);
 }
 
 export function NavIconAction(props: Readonly<NavIconActionProps>): JSX.Element {
 	return (
-		<Box component={'a'} onClick={props.onClick}
-			 className={cx(classes.wrapper_shared, classes.wrapper)} w={props.width}>
-			<NavIcon {...props}/>
+		<Box
+			component={'a'}
+			onClick={props.onClick}
+			className={cx(classes.wrapper_shared, classes.wrapper)}
+			w={props.width}
+		>
+			<NavIcon {...props} />
 		</Box>
 	);
 }

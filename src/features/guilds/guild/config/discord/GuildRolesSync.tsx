@@ -29,27 +29,33 @@ export function GuildRolesSync({hasAdminRole}: Readonly<GuildRolesSyncProps>): J
 		onError: errorNotification,
 	});
 
-	return <Group gap={'sm'}>
-		{!hasAdminRole &&
-			<Popover width={500}>
-				<Popover.Target>
-					<ActionIcon color={'yellow'} variant={'light'}>
-						<FontAwesomeIcon icon={faTriangleExclamation}/>
-					</ActionIcon>
-				</Popover.Target>
-				<Popover.Dropdown>
-					<T k={'guild.config.roles.sync.noAdminRole'} html/>
-				</Popover.Dropdown>
-			</Popover>
-		}
-		<ElementWithInfo
-			text={<Button
-				leftSection={<FontAwesomeIcon icon={faRotate}/>}
-				variant={'light'}
-				onClick={() => mutate()}
-				loading={isPending}>
-				<T k={'guild.config.roles.sync'}/>
-			</Button>}
-			tooltip={<T k={'guild.config.roles.sync.description'}/>}/>
-	</Group>;
+	return (
+		<Group gap={'sm'}>
+			{!hasAdminRole && (
+				<Popover width={500}>
+					<Popover.Target>
+						<ActionIcon color={'yellow'} variant={'light'}>
+							<FontAwesomeIcon icon={faTriangleExclamation} />
+						</ActionIcon>
+					</Popover.Target>
+					<Popover.Dropdown>
+						<T k={'guild.config.roles.sync.noAdminRole'} html />
+					</Popover.Dropdown>
+				</Popover>
+			)}
+			<ElementWithInfo
+				text={
+					<Button
+						leftSection={<FontAwesomeIcon icon={faRotate} />}
+						variant={'light'}
+						onClick={() => mutate()}
+						loading={isPending}
+					>
+						<T k={'guild.config.roles.sync'} />
+					</Button>
+				}
+				tooltip={<T k={'guild.config.roles.sync.description'} />}
+			/>
+		</Group>
+	);
 }

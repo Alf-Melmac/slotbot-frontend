@@ -32,8 +32,8 @@ export function Guild(): JSX.Element {
 	const guildCalendarPath = useResolvedPath(`/events/calendar/${guild?.groupIdentifier}`).pathname;
 
 	const isAdmin = useCheckAccess(guild ? ApplicationRoles.ROLE_ADMIN : undefined, guildId);
-	if (isError) return <NotFoundPage/>;
-	if (isLoading || guild?.id !== guildId) return <GuildLoading/>;
+	if (isError) return <NotFoundPage />;
+	if (isLoading || guild?.id !== guildId) return <GuildLoading />;
 
 	const breadcrumbItems = [
 		{
@@ -50,37 +50,46 @@ export function Guild(): JSX.Element {
 
 	return (
 		<>
-			<Breadcrumb items={breadcrumbItems}/>
+			<Breadcrumb items={breadcrumbItems} />
 
 			<Group justify={'space-between'} align={'center'} mb={'md'}>
 				<Stack gap={'xs'}>
 					<Group align={'flex-start'}>
-						{guild.emojiUrl &&
-                            <Image src={guild.emojiUrl} fit={'contain'} className={classes.image}/>
-						}
-						<Title order={1} fw={100}>{guild.groupIdentifier}</Title>
+						{guild.emojiUrl && <Image src={guild.emojiUrl} fit={'contain'} className={classes.image} />}
+						<Title order={1} fw={100}>
+							{guild.groupIdentifier}
+						</Title>
 					</Group>
 					<AnchorLink to={guildUrl} size={'sm'}>
 						{guildUrl.replace('https://', '')}
 					</AnchorLink>
 				</Stack>
 				<Group>
-					{isAdmin &&
-                        <Button variant={'default'} leftSection={<FontAwesomeIcon icon={faGear}/>}
-                                component={Link} to={`/guilds/${guildId}/edit`}>
-                            <T k={'guild.manage'}/>
-                        </Button>
-					}
-					<Button leftSection={<FontAwesomeIcon icon={faArrowUpRightFromSquare}/>}
-							component={Link} to={guildCalendarPath}>
-						<T k={'nav.calendar'}/>
+					{isAdmin && (
+						<Button
+							variant={'default'}
+							leftSection={<FontAwesomeIcon icon={faGear} />}
+							component={Link}
+							to={`/guilds/${guildId}/edit`}
+						>
+							<T k={'guild.manage'} />
+						</Button>
+					)}
+					<Button
+						leftSection={<FontAwesomeIcon icon={faArrowUpRightFromSquare} />}
+						component={Link}
+						to={guildCalendarPath}
+					>
+						<T k={'nav.calendar'} />
 					</Button>
 				</Group>
 			</Group>
 
-			<Title order={2} mt={'lg'}><T k={'members'}/></Title>
+			<Title order={2} mt={'lg'}>
+				<T k={'members'} />
+			</Title>
 			<GuildPageProvider guildId={guildId} isAdmin={isAdmin}>
-				<GuildUsers/>
+				<GuildUsers />
 			</GuildPageProvider>
 		</>
 	);

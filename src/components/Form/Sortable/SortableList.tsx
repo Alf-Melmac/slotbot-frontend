@@ -20,7 +20,7 @@ import classes from './SortableList.module.css';
  */
 export type BaseItem = {
 	id: UniqueIdentifier;
-}
+};
 
 /**
  * Props for {@link SortableList}.
@@ -40,7 +40,7 @@ export function SortableList<T extends BaseItem>(props: Readonly<SortableListPro
 		useSensor(PointerSensor),
 		useSensor(KeyboardSensor, {
 			coordinateGetter: sortableKeyboardCoordinates,
-		}),
+		})
 	);
 
 	function handleDragEnd(event: DragEndEvent): void {
@@ -57,23 +57,26 @@ export function SortableList<T extends BaseItem>(props: Readonly<SortableListPro
 
 	const [sorting, setSorting] = useState(false);
 	const theme = useMantineTheme();
-	return <>
-		{sorting && <Overlay color={theme.colors.dark[8]} fixed/>}
-		<Box mod={{sorting}} className={classes.element}>
-			<DndContext
-				sensors={sensors}
-				onDragEnd={handleDragEnd}
-				collisionDetection={closestCenter}
-			>
-				<SortableContext items={formValues} strategy={verticalListSortingStrategy}>
-					{formValues.map((item, index) => (
-						<SortableItem key={item.id} id={item.id} sortable={formValues.length > 1}
-									  setSorting={setSorting} {...sortableItemProps}>
-							{renderItem(item, index)}
-						</SortableItem>
-					))}
-				</SortableContext>
-			</DndContext>
-		</Box>
-	</>;
+	return (
+		<>
+			{sorting && <Overlay color={theme.colors.dark[8]} fixed />}
+			<Box mod={{sorting}} className={classes.element}>
+				<DndContext sensors={sensors} onDragEnd={handleDragEnd} collisionDetection={closestCenter}>
+					<SortableContext items={formValues} strategy={verticalListSortingStrategy}>
+						{formValues.map((item, index) => (
+							<SortableItem
+								key={item.id}
+								id={item.id}
+								sortable={formValues.length > 1}
+								setSorting={setSorting}
+								{...sortableItemProps}
+							>
+								{renderItem(item, index)}
+							</SortableItem>
+						))}
+					</SortableContext>
+				</DndContext>
+			</Box>
+		</>
+	);
 }

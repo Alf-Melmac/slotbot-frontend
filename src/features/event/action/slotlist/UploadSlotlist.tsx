@@ -18,21 +18,27 @@ export function UploadSlotlist(): JSX.Element {
 	const [opened, setOpened] = useState(false);
 
 	const closeModal = () => setOpened(false);
-	return <>
-		<Modal opened={opened} onClose={closeModal} size={'lg'} title={<T k={'slotlist.upload'}/>}>
-			<T k={'slotlist.upload.description.partOne'}/> <Code>mission.sqm</Code> <T
-			k={'slotlist.upload.description.partTwo'}/><br/><T k={'slotlist.upload.description.partThree'}/> <
-			Code>%USERPROFILE%\Documents\Arma 3\</Code> <Code>missions</Code> <T k={'or'}/> <Code>mpMissions</Code>.
-			<SqmDropzone closeModal={closeModal}/>
-		</Modal>
+	return (
+		<>
+			<Modal opened={opened} onClose={closeModal} size={'lg'} title={<T k={'slotlist.upload'} />}>
+				<T k={'slotlist.upload.description.partOne'} /> <Code>mission.sqm</Code>{' '}
+				<T k={'slotlist.upload.description.partTwo'} />
+				<br />
+				<T k={'slotlist.upload.description.partThree'} /> <Code>%USERPROFILE%\Documents\Arma 3\</Code>{' '}
+				<Code>missions</Code> <T k={'or'} /> <Code>mpMissions</Code>.
+				<SqmDropzone closeModal={closeModal} />
+			</Modal>
 
-		<Button variant={'default'} onClick={() => setOpened(true)}><T k={'slotlist.upload'}/></Button>
-	</>;
+			<Button variant={'default'} onClick={() => setOpened(true)}>
+				<T k={'slotlist.upload'} />
+			</Button>
+		</>
+	);
 }
 
 type SqmDropzoneProps = {
 	closeModal: ModalProps['onClose'];
-}
+};
 
 function SqmDropzone(props: Readonly<SqmDropzoneProps>): JSX.Element {
 	const [formData, setFormData] = useState<FormData>();
@@ -48,7 +54,7 @@ function SqmDropzone(props: Readonly<SqmDropzoneProps>): JSX.Element {
 		onMutate: () => {
 			setLoading(true);
 		},
-		onSuccess: squadList => {
+		onSuccess: (squadList) => {
 			//Align with manual creation
 			for (const squad of squadList) {
 				squad.id = randomId();
@@ -69,7 +75,7 @@ function SqmDropzone(props: Readonly<SqmDropzoneProps>): JSX.Element {
 			form.setFieldValue('squadList', squadList);
 			props.closeModal();
 		},
-		onError: axiosError => {
+		onError: (axiosError) => {
 			setError(axiosError.message);
 			setLoading(false);
 		},
@@ -91,11 +97,12 @@ function SqmDropzone(props: Readonly<SqmDropzoneProps>): JSX.Element {
 	}
 
 	function onReject(fileRejections: FileRejection[]): void {
-		if (generalFileValidation(fileRejections.map(rejection => rejection.file))) {
+		if (generalFileValidation(fileRejections.map((rejection) => rejection.file))) {
 			return;
 		}
-		const fileRejectionMessages = fileRejections.flatMap(rejection =>
-			rejection.errors.map(rejectionError => rejectionError.message));
+		const fileRejectionMessages = fileRejections.flatMap((rejection) =>
+			rejection.errors.map((rejectionError) => rejectionError.message)
+		);
 		setError(fileRejectionMessages.join(', '));
 	}
 
@@ -103,13 +110,13 @@ function SqmDropzone(props: Readonly<SqmDropzoneProps>): JSX.Element {
 		setError(undefined);
 		if (!files) return true;
 		if (files.length > 1) {
-			setError(<T k={'slotlist.upload.error.multipleFiles'}/>);
+			setError(<T k={'slotlist.upload.error.multipleFiles'} />);
 			return true;
 		}
 		const file = files.at(0);
 		if (!file) return true;
 		if (!file.name.endsWith('.sqm')) {
-			setError(<T k={'slotlist.upload.error.invalidFileType'}/>);
+			setError(<T k={'slotlist.upload.error.invalidFileType'} />);
 			return true;
 		}
 		return false;
@@ -117,25 +124,33 @@ function SqmDropzone(props: Readonly<SqmDropzoneProps>): JSX.Element {
 
 	return (
 		<Input.Wrapper error={error}>
-			<Dropzone onDrop={onDrop} onReject={onReject} accept={{'application/octet-stream': ['.sqm']}} maxFiles={1}
-					  maxSize={2097000} loading={loading} mt={'xl'} className={classes.dropzone}>
+			<Dropzone
+				onDrop={onDrop}
+				onReject={onReject}
+				accept={{'application/octet-stream': ['.sqm']}}
+				maxFiles={1}
+				maxSize={2097000}
+				loading={loading}
+				mt={'xl'}
+				className={classes.dropzone}
+			>
 				<Group justify={'center'} gap={'xl'} style={{minHeight: 100, pointerEvents: 'none'}} wrap={'nowrap'}>
 					<Dropzone.Accept>
-						<FontAwesomeIcon icon={faFileImport} size={'2x'}/>
+						<FontAwesomeIcon icon={faFileImport} size={'2x'} />
 					</Dropzone.Accept>
 					<Dropzone.Reject>
-						<FontAwesomeIcon icon={faFileCircleQuestion} size={'2x'}/>
+						<FontAwesomeIcon icon={faFileCircleQuestion} size={'2x'} />
 					</Dropzone.Reject>
 					<Dropzone.Idle>
-						<FontAwesomeIcon icon={faFileArrowUp} size={'2x'}/>
+						<FontAwesomeIcon icon={faFileArrowUp} size={'2x'} />
 					</Dropzone.Idle>
 
 					<Stack gap={7}>
 						<Text size={'lg'} inline>
-							<T k={'dropzone.placeholder.upload'}/>
+							<T k={'dropzone.placeholder.upload'} />
 						</Text>
 						<Anchor inline>
-							<T k={'dropzone.placeholder.select'}/>
+							<T k={'dropzone.placeholder.select'} />
 						</Anchor>
 					</Stack>
 				</Group>

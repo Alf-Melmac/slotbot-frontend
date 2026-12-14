@@ -14,11 +14,13 @@ type EventDetailsButtonProps = PolymorphicComponentProps<'button', ActionIconPro
 export function EventDetailsButton(props: Readonly<EventDetailsButtonProps>) {
 	const {tooltip, icon, ...actionIconProps} = props;
 
-	return <Tooltip label={<T k={tooltip}/>}>
-		<ActionIcon color={'gray'} variant={'subtle'} size={'xl'} {...actionIconProps}>
-			<FontAwesomeIcon icon={icon} size={'2x'}/>
-		</ActionIcon>
-	</Tooltip>;
+	return (
+		<Tooltip label={<T k={tooltip} />}>
+			<ActionIcon color={'gray'} variant={'subtle'} size={'xl'} {...actionIconProps}>
+				<FontAwesomeIcon icon={icon} size={'2x'} />
+			</ActionIcon>
+		</Tooltip>
+	);
 }
 
 type EventDetailsLinkButtonProps = LinkProps & Pick<EventDetailsButtonProps, 'icon' | 'tooltip'>;
@@ -26,9 +28,11 @@ type EventDetailsLinkButtonProps = LinkProps & Pick<EventDetailsButtonProps, 'ic
 export function EventDetailsLinkButton(props: Readonly<EventDetailsLinkButtonProps>): JSX.Element {
 	const {tooltip, icon, ...linkProps} = props;
 
-	return <Tooltip label={<T k={tooltip}/>}>
-		<ActionIcon color={'gray'} variant={'subtle'} size={'xl'} component={Link} {...linkProps}>
-			<FontAwesomeIcon icon={icon} size={'2x'}/>
-		</ActionIcon>
-	</Tooltip>;
+	return (
+		<Tooltip label={<T k={tooltip} />}>
+			<ActionIcon color={'gray'} variant={'subtle'} size={'xl'} component={Link} {...linkProps}>
+				<FontAwesomeIcon icon={icon} size={'2x'} />
+			</ActionIcon>
+		</Tooltip>
+	);
 }

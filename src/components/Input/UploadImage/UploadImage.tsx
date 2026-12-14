@@ -12,7 +12,7 @@ import {useLanguage} from '../../../contexts/language/Language';
 
 export type UploadImageProps = {
 	onSuccess?: (fileUrl: string) => void;
-}
+};
 
 export function UploadImage(props: Readonly<UploadImageProps>): JSX.Element {
 	const [formData, setFormData] = useState<FormData>();
@@ -29,10 +29,10 @@ export function UploadImage(props: Readonly<UploadImageProps>): JSX.Element {
 		onMutate: () => {
 			setLoading(true);
 		},
-		onSuccess: fileUrl => {
+		onSuccess: (fileUrl) => {
 			props.onSuccess?.(fileUrl);
 		},
-		onError: error => {
+		onError: (error) => {
 			setError(error.message);
 		},
 		onSettled: () => {
@@ -56,8 +56,8 @@ export function UploadImage(props: Readonly<UploadImageProps>): JSX.Element {
 	}
 
 	function onReject(fileRejections: FileRejection[]): void {
-		const fileRejectionMessages = fileRejections.flatMap(rejection =>
-			rejection.errors.map(rejectionError => {
+		const fileRejectionMessages = fileRejections.flatMap((rejection) =>
+			rejection.errors.map((rejectionError) => {
 				switch (rejectionError.code) {
 					case 'file-invalid-type':
 						return t('dropzone.error.fileInvalidType.image');
@@ -68,33 +68,42 @@ export function UploadImage(props: Readonly<UploadImageProps>): JSX.Element {
 					default:
 						return rejectionError.message;
 				}
-			}));
-		setError(fileRejectionMessages
-			.filter((message, index) => fileRejectionMessages.indexOf(message) === index)
-			.reduce((prev, curr) => `${prev} ${curr}`, ''));
+			})
+		);
+		setError(
+			fileRejectionMessages
+				.filter((message, index) => fileRejectionMessages.indexOf(message) === index)
+				.reduce((prev, curr) => `${prev} ${curr}`, '')
+		);
 	}
 
 	return (
 		<Input.Wrapper error={error}>
-			<Dropzone onDrop={onDrop} onReject={onReject} accept={[MIME_TYPES.png, MIME_TYPES.jpeg, 'image/jpg']}
-					  maxFiles={1} maxSize={2097000} loading={loading}>
+			<Dropzone
+				onDrop={onDrop}
+				onReject={onReject}
+				accept={[MIME_TYPES.png, MIME_TYPES.jpeg, 'image/jpg']}
+				maxFiles={1}
+				maxSize={2097000}
+				loading={loading}
+			>
 				<Group justify={'center'} gap={'xl'} style={{minHeight: 100, pointerEvents: 'none'}} wrap={'nowrap'}>
 					<Dropzone.Accept>
-						<FontAwesomeIcon icon={faFileImport} size={'2x'}/>
+						<FontAwesomeIcon icon={faFileImport} size={'2x'} />
 					</Dropzone.Accept>
 					<Dropzone.Reject>
-						<FontAwesomeIcon icon={faFileCircleXmark} size={'2x'}/>
+						<FontAwesomeIcon icon={faFileCircleXmark} size={'2x'} />
 					</Dropzone.Reject>
 					<Dropzone.Idle>
-						<FontAwesomeIcon icon={faImage} size={'2x'}/>
+						<FontAwesomeIcon icon={faImage} size={'2x'} />
 					</Dropzone.Idle>
 
 					<Stack gap={7}>
 						<Text size={'lg'} inline>
-							<T k={'dropzone.placeholder.upload.image'}/>
+							<T k={'dropzone.placeholder.upload.image'} />
 						</Text>
 						<Anchor inline>
-							<T k={'dropzone.placeholder.select.image'}/>
+							<T k={'dropzone.placeholder.select.image'} />
 						</Anchor>
 					</Stack>
 				</Group>
