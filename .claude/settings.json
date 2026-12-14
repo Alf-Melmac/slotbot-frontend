@@ -1,0 +1,15 @@
+{
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": false,
+    "typescript-native-lsp@typescript-native-lsp": true
+  },
+  "extraKnownMarketplaces": {
+    "typescript-native-lsp": {
+      "source": {
+        "source": "github",
+        "repo": "rubberduck-studio/typescript-native-lsp",
+        "ref": "08e7a93447a7fb3ae6951ca17bd86ff71dd007b9"
+      }
+    }
+  }
+}

@@ -1,25 +1,26 @@
 {
-  "compilerOptions": {
-    "target": "ESNext",
-    "lib": [
-      "DOM",
-      "ESNext"
-    ],
-    "skipLibCheck": true,
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "noEmit": true,
-    "jsx": "react-jsx",
-    "rootDir": "./src",
-    "types": [
-      "lodash-es",
-      "node",
-      "react",
-      "react-dom"
-    ]
-  },
-  "include": [
-    "./src"
-  ]
+	"compilerOptions": {
+		"target": "ESNext",
+		"lib": ["DOM", "ESNext"],
+		"types": ["vite/client"],
+		"jsx": "react-jsx",
+
+		/* Type Checking */
+		"noUnusedParameters": true,
+		"noFallthroughCasesInSwitch": true,
+		"noImplicitReturns": true,
+		"useDefineForClassFields": true,
+
+		/* Modules */
+		"moduleResolution": "bundler",
+		"resolveJsonModule": true,
+		"isolatedModules": true,
+
+		/* Emit */
+		"noEmit": true,
+		"skipLibCheck": true,
+
+		"rootDir": "./src"
+	},
+	"include": ["./src"]
 }
