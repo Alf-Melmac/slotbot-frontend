@@ -34,7 +34,7 @@ export function Nav(props: Readonly<PropsWithChildren<NavProps>>): JSX.Element {
 	} else if (guild === Guild.GTO) {
 		favicon = gtoFavicon;
 	}
-	favicon && useFavicon(favicon);
+	useFavicon(favicon ?? '');
 
 	const {user, login} = useAuth();
 	const {guildUrlPath} = useGuildContext();

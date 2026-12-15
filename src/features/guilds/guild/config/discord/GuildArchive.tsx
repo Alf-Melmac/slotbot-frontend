@@ -17,7 +17,8 @@ export function GuildArchive(props: Readonly<GuildConfigDto>): JSX.Element {
 	const {t} = useLanguage();
 
 	const [archive, setArchive] = useState<string | null>(archiveChannel);
-	const putGuildConfig = () => slotbotServerClient.put(`/guilds/${guildId}/config`, {archiveChannel: archive}).then((res) => res.data);
+	const putGuildConfig = () =>
+		slotbotServerClient.put<void>(`/guilds/${guildId}/config`, {archiveChannel: archive}).then((res) => res.data);
 	const {mutate} = useMutation<void, AxiosError>({
 		mutationFn: putGuildConfig,
 		onSuccess: () => {

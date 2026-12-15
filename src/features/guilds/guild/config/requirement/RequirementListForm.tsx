@@ -66,9 +66,8 @@ export function RequirementListForm(props: Readonly<RequirementListFormProps>): 
 
 	const {guildId} = useGuildPage();
 	const queryClient = useQueryClient();
-	const putRequirementList = (list: RequirementListPostDto) => slotbotServerClient
-		.put(`/requirement-list/${guildId}`, list)
-		.then((res) => res.data);
+	const putRequirementList = (list: RequirementListPostDto) =>
+		slotbotServerClient.put<RequirementListDto>(`/requirement-list/${guildId}`, list).then((res) => res.data);
 	const {mutate} = useMutation<RequirementListDto, Error, RequirementListPostDto>({
 		mutationFn: putRequirementList,
 		onSuccess: (data) => {
@@ -201,9 +200,11 @@ function IconUploadFormInput(props: Readonly<IconUploadFormInputProps>): JSX.Ele
 	const postImageFile = (file: File) => {
 		const formData = new FormData();
 		formData.append('file', file);
-		return slotbotServerClient.post('/files/uploadImage', formData, {
-			headers: {'Content-Type': 'multipart/form-data'},
-		}).then((res) => res.data);
+		return slotbotServerClient
+			.post<string>('/files/uploadImage', formData, {
+				headers: {'Content-Type': 'multipart/form-data'},
+			})
+			.then((res) => res.data);
 	};
 	const {mutate, isPending} = useMutation<string, AxiosError, File>({
 		mutationFn: postImageFile,
@@ -215,8 +216,10 @@ function IconUploadFormInput(props: Readonly<IconUploadFormInputProps>): JSX.Ele
 		},
 	});
 
-	const getImage = () => slotbotServerClient.get(_value ?? '', {responseType: 'blob'})
-		.then(res => res.data);
+	const getImage = () =>
+		slotbotServerClient
+			.get<Blob>(_value ?? '', {responseType: 'blob'})
+			.then((res) => new File([res.data], _value ?? ''));
 	const {data} = useQuery({
 		queryKey: ['image', _value],
 		queryFn: getImage,

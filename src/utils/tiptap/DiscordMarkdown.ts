@@ -22,7 +22,7 @@ function toMarkdown(editor: Editor): string {
 		}
 
 		if (element.type.name === Heading.name) {
-			markdown += `${'#'.repeat(element.attrs.level)} `;
+			markdown += `${'#'.repeat(element.attrs.level as number)} `;
 		} else if (element.type.name === Small.name) {
 			markdown += '-# ';
 		}
@@ -88,7 +88,7 @@ declare module '@tiptap/core' {
 /**
  * Adds the editor content in discord Markdown format to the storage
  */
-export const DiscordMarkdown = Extension.create<{}, DiscordMarkdownStorage>({
+export const DiscordMarkdown = Extension.create<Record<string, never>, DiscordMarkdownStorage>({
 	name: 'markdown',
 
 	addStorage() {

@@ -1,6 +1,6 @@
 import {JSX} from 'react';
 
-import('./themeDAA.css');
+void import('./themeDAA.css');
 
 export default function ThemeDAA(): JSX.Element {
 	return <></>;

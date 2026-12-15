@@ -58,11 +58,14 @@ export function ImageUpload(): JSX.Element {
  * @param editor the current editor instance
  * @param position to insert the images at. Defaults to the current cursor position
  */
-// noinspection JSDeprecatedSymbols - false positive, the anchor is part of the editor selection and not a string anchor
-export function uploadImages(files: FileList | File[], editor: Editor, position: Parameters<typeof insertContentAt>[0] = editor.state.selection.anchor) {
+export function uploadImages(
+	files: FileList | File[],
+	editor: Editor,
+	position: Parameters<typeof insertContentAt>[0] = editor.state.selection.anchor
+) {
 	for (const file of files) {
-		uploadFn(file)
-			.then(result => editor
+		void uploadFn(file).then((result) =>
+			editor
 				.chain()
 				.insertContentAt(position, {
 					type: 'image',
@@ -71,7 +74,8 @@ export function uploadImages(files: FileList | File[], editor: Editor, position:
 					},
 				})
 				.focus()
-				.run());
+				.run()
+		);
 	}
 }
 
@@ -81,11 +85,11 @@ export function uploadImages(files: FileList | File[], editor: Editor, position:
 function uploadFn(file: File): Promise<string> {
 	const formData = new FormData();
 	formData.append('file', file);
-	return slotbotServerClient.post('/files/uploadImage', formData, {
-		headers: {'Content-Type': 'multipart/form-data'},
-	}).then((fileUrl) => {
-		return fileUrl.data;
-	}).catch((e) => {
-		throw e.response.data.error;
-	});
+	return slotbotServerClient
+		.post<string>('/files/uploadImage', formData, {
+			headers: {'Content-Type': 'multipart/form-data'},
+		})
+		.then((fileUrl) => {
+			return fileUrl.data;
+		});
 }

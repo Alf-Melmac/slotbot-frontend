@@ -6,15 +6,15 @@ import {T} from '../components/T';
 import {URL} from './maxLength';
 
 /*
-* HINT: The more advanced version of the validations is in formValidation.tsx. Prefer using that one.
-* Maybe refactor this one to the function approach.
-*/
+ * HINT: The more advanced version of the validations is in formValidation.tsx. Prefer using that one.
+ * Maybe refactor this one to the function approach.
+ */
 
 /**
  * Validates that the field is not empty
  */
 export function requiredField(length: number, check: () => ReactNode): ReactNode {
-	return validate(length < 1, <T k={'validation.required'}/>, check);
+	return validate(length < 1, <T k={'validation.required'} />, check);
 }
 
 /**
@@ -30,14 +30,14 @@ export function requiredFieldWithMaxLength(field: string, maxLength: number): Re
  */
 export function maxLengthField(field: string, maxLength: number): ReactNode {
 	const fieldLength = length(field);
-	return validate(fieldLength > maxLength, <T k={'validation.maxLength'} args={[maxLength]}/>);
+	return validate(fieldLength > maxLength, <T k={'validation.maxLength'} args={[maxLength]} />);
 }
 
 /**
  * Validates that the field contains a valid hex color
  */
 export function colorField(field: string): ReactNode {
-	return validate(!/^#([a-f\d]{3}){1,2}$/.test(field), <T k={'validation.hexColor'}/>);
+	return validate(!/^#([a-f\d]{3}){1,2}$/.test(field), <T k={'validation.hexColor'} />);
 }
 
 /**
@@ -64,8 +64,8 @@ export function length(s: string) {
 /**
  * Workaround method if the path is too complex to be used by direct access to `form.values`
  */
-export function getFormFieldValue(form: UseFormReturnType<any>, path: string) {
-	return form.getInputProps(path).value;
+export function getFormFieldValue<Field>(form: UseFormReturnType<unknown>, path: string): Field {
+	return form.getInputProps(path).value as Field;
 }
 
 export function filterFrontendIds<Field extends FrontendIdDto | IdEntity>(list: Field[]): Field[] {
@@ -74,7 +74,7 @@ export function filterFrontendIds<Field extends FrontendIdDto | IdEntity>(list: 
 	return newList;
 }
 
-function removeFrontendIds(list: any[]): void {
+function removeFrontendIds(list: unknown[]): void {
 	for (const element of list) {
 		removeFrontendId(element);
 	}
@@ -86,9 +86,11 @@ export function removeFrontendIdsFromElement<Field extends FrontendIdDto>(elemen
 	return newElement;
 }
 
-function removeFrontendId(element: any): void {
-	const id = element.id;
-	if (typeof id === 'string' && id.startsWith('mantine-')) {
+function removeFrontendId(element: unknown): void {
+	if (typeof element !== 'object' || element === null) {
+		return;
+	}
+	if ('id' in element && typeof element.id === 'string' && element.id.startsWith('mantine-')) {
 		delete element.id;
 	}
 	for (const value of Object.values(element)) {

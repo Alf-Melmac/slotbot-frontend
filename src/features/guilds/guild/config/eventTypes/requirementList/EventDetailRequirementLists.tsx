@@ -16,23 +16,32 @@ export function EventDetailRequirementLists(props: Readonly<EventDetailRequireme
 	const {id} = props;
 	const {guildId} = useGuildPage();
 
-	const getRequirementLists = () => slotbotServerClient.get(`/requirement-list/${guildId}/event-type/${id}`)
-		.then((res) => res.data);
-	const {data, isLoading} = useQuery<EventTypeRequirementListDto[], Error>({
+	const getRequirementLists = () =>
+		slotbotServerClient
+			.get<EventTypeRequirementListDto[]>(`/requirement-list/${guildId}/event-type/${id}`)
+			.then((res) => res.data);
+	const {data, isLoading} = useQuery({
 		queryKey: ['eventTypeRequirementLists', guildId, id],
 		queryFn: getRequirementLists,
 	});
 
 	const queryClient = useQueryClient();
-	const putEventTypeRequirementList = ({listId, active}: {
-		listId: EventTypeRequirementListDto['id'],
-		active: EventTypeRequirementListDto['active']
-	}) => slotbotServerClient
-		.put(`/events/types/${guildId}/${id}/requirement-list/${listId}/${active}`).then(voidFunction);
-	const {mutate, isPending} = useMutation<void, Error, {
-		listId: EventTypeRequirementListDto['id'],
-		active: EventTypeRequirementListDto['active']
-	}>({
+	const putEventTypeRequirementList = ({
+		listId,
+		active,
+	}: {
+		listId: EventTypeRequirementListDto['id'];
+		active: EventTypeRequirementListDto['active'];
+	}) =>
+		slotbotServerClient.put(`/events/types/${guildId}/${id}/requirement-list/${listId}/${active}`).then(voidFunction);
+	const {mutate, isPending} = useMutation<
+		void,
+		Error,
+		{
+			listId: EventTypeRequirementListDto['id'];
+			active: EventTypeRequirementListDto['active'];
+		}
+	>({
 		mutationFn: putEventTypeRequirementList,
 		onSuccess: (_, variables) => {
 			successNotification();

@@ -6,6 +6,7 @@ import {useEventTextChange} from './useEventUpdate';
 import {InlineEditableTextAndUpload} from '../../../components/Input/InlineEditable/InlineEditables';
 import {TextKey} from '../../../contexts/language/Language';
 import {useTranslationIfPresent} from '../../../utils/translationHelper';
+import {getFormFieldValue} from '../../../utils/formHelper';
 import {ImageUploadModal} from '../../../components/Input/UploadImage/ImageUploadModal';
 import {useEventAction} from '../../../contexts/event/action/EventActionContext';
 
@@ -26,8 +27,9 @@ export function EventActionUpload(props: Readonly<FormTextInputProps>): JSX.Elem
 	const form = useFormContext(overrideFormContextEditMode ? true : undefined);
 	const formInputProps = form.getInputProps(formPath);
 
-	const [oldValue, setOldValue] = useState<string>(formInputProps.value || '');
-	const {mutate} = useEventTextChange(formPath, formInputProps.value, setOldValue);
+	const value = getFormFieldValue<string>(form, formPath);
+	const [oldValue, setOldValue] = useState(value || '');
+	const {mutate} = useEventTextChange(formPath, value, setOldValue);
 
 	const translatedInputProps = useTranslationIfPresent(inputProps, ['label']);
 	return useEventAction().editMode ? (

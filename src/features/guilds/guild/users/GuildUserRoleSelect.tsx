@@ -8,7 +8,7 @@ import classes from './GuildUserRoleSelect.module.css';
 type GuildUserRoleSelectProps = {
 	roles: RoleItem[];
 	matchingRole: RoleItem;
-	onChange: (role: string) => void;
+	onChange: (role: RoleItem['value']) => void;
 };
 
 export function GuildUserRoleSelect(props: Readonly<GuildUserRoleSelectProps>): JSX.Element {
@@ -41,7 +41,8 @@ export function GuildUserRoleSelect(props: Readonly<GuildUserRoleSelectProps>): 
 		<Combobox
 			store={combobox}
 			onOptionSubmit={(val) => {
-				onChange(val);
+				// Combobox values are strings, but every option value comes from a RoleItem
+				onChange(val as RoleItem['value']);
 				combobox.closeDropdown();
 			}}
 		>
@@ -57,7 +58,7 @@ export function GuildUserRoleSelect(props: Readonly<GuildUserRoleSelectProps>): 
 					variant={'unstyled'}
 					maw={200}
 				>
-					<GuildUserRoleSelected role={matchingRole}/>
+					<GuildUserRoleSelected role={matchingRole} />
 				</InputBase>
 			</Combobox.Target>
 

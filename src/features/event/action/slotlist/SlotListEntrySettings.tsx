@@ -12,6 +12,7 @@ import {duplicateSlot, duplicateSquad} from './utils';
 import {useGetGuilds} from '../../../guilds/useGetGuilds';
 import {useGetEventTypeRequirements} from './useGetEventTypeRequirements';
 import {SlotListEntryRequirementSetting} from './SlotListEntryRequirementSetting';
+import {SlotDto, SquadDto} from '../../eventTypes';
 
 export type SlotListEntrySettingsProps = {
 	entry: SlotListEntryModalHeaderModalHeaderProps['entry'];
@@ -27,43 +28,56 @@ export function SlotListEntrySettings(props: Readonly<SlotListEntrySettingsProps
 	const [opened, setOpened] = useState(false);
 	const form = useFormContext();
 
-	return <>
-		<Modal opened={opened} onClose={() => setOpened(false)}
-			   title={<SlotListEntryModalHeader entry={entry} isSlot={slot}/>}>
-			<Stack gap={'sm'}>
-				<SlotListEntryReservationSetting guildsQuery={guildsQuery} path={path} index={index} slot={slot}/>
-				<SlotListEntryRequirementSetting requirementsQuery={requirementsQuery} path={path} index={index}
-												 slot={slot}/>
-				{slot &&
-					<SlotBlockedSetting path={path} index={index}/>
-				}
-			</Stack>
-		</Modal>
-		<Menu>
-			<Menu.Target>
-				<ActionIcon color={'gray'} variant={'subtle'} size={'lg'}>
-					<FontAwesomeIcon icon={faEllipsisH} size={'lg'}/>
-				</ActionIcon>
-			</Menu.Target>
-			<Menu.Dropdown>
-				<Menu.Item leftSection={<FontAwesomeIcon icon={faUserGear}/>}
-						   onClick={() => setOpened(true)}>
-					<T k={'slotlistEntry.settings'}/>
-				</Menu.Item>
-				<Menu.Item leftSection={<FontAwesomeIcon icon={faClone}/>}
-						   onClick={() => {
-							   const entry = getFormFieldValue(form, `${path}.${index}`);
-							   form.insertListItem(path, slot ? duplicateSlot(form, entry) : duplicateSquad(form, entry), index + 1);
-						   }}>
-					<T k={'action.duplicate'}/>
-				</Menu.Item>
-				<Menu.Item leftSection={<FontAwesomeIcon icon={faTrashCan}/>}
-						   onClick={() => form.removeListItem(path, index)}>
-					<T k={'action.delete'}/>
-				</Menu.Item>
-			</Menu.Dropdown>
-		</Menu>
-	</>;
+	return (
+		<>
+			<Modal
+				opened={opened}
+				onClose={() => setOpened(false)}
+				title={<SlotListEntryModalHeader entry={entry} isSlot={slot} />}
+			>
+				<Stack gap={'sm'}>
+					<SlotListEntryReservationSetting guildsQuery={guildsQuery} path={path} index={index} slot={slot} />
+					<SlotListEntryRequirementSetting
+						requirementsQuery={requirementsQuery}
+						path={path}
+						index={index}
+						slot={slot}
+					/>
+					{slot && <SlotBlockedSetting path={path} index={index} />}
+				</Stack>
+			</Modal>
+			<Menu>
+				<Menu.Target>
+					<ActionIcon color={'gray'} variant={'subtle'} size={'lg'}>
+						<FontAwesomeIcon icon={faEllipsisH} size={'lg'} />
+					</ActionIcon>
+				</Menu.Target>
+				<Menu.Dropdown>
+					<Menu.Item leftSection={<FontAwesomeIcon icon={faUserGear} />} onClick={() => setOpened(true)}>
+						<T k={'slotlistEntry.settings'} />
+					</Menu.Item>
+					<Menu.Item
+						leftSection={<FontAwesomeIcon icon={faClone} />}
+						onClick={() => {
+							const entryPath = `${path}.${index}`;
+							const duplicate = slot
+								? duplicateSlot(form, getFormFieldValue<SlotDto>(form, entryPath))
+								: duplicateSquad(form, getFormFieldValue<SquadDto>(form, entryPath));
+							form.insertListItem(path, duplicate, index + 1);
+						}}
+					>
+						<T k={'action.duplicate'} />
+					</Menu.Item>
+					<Menu.Item
+						leftSection={<FontAwesomeIcon icon={faTrashCan} />}
+						onClick={() => form.removeListItem(path, index)}
+					>
+						<T k={'action.delete'} />
+					</Menu.Item>
+				</Menu.Dropdown>
+			</Menu>
+		</>
+	);
 }
 
 type SlotListEntryModalHeaderModalHeaderProps = {

@@ -1,5 +1,5 @@
 import {DelayedSkeleton} from '../../../components/Delayed/DelayedSkeleton';
-import {Button, Group, Stack, Text, Title} from '@mantine/core';
+import {Button, Group, Stack, Text, Title, TitleProps} from '@mantine/core';
 import {T} from '../../../components/T';
 import {DelayedVisible} from '../../../components/Delayed/DelayedVisible';
 import {JSX} from 'react';
@@ -7,10 +7,11 @@ import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faArrowUpRightFromSquare} from '@fortawesome/free-solid-svg-icons';
 
 export function GuildLoading(): JSX.Element {
-	return <>
-		<DelayedSkeleton mb={'xs'}>
-			<Text>Loading breadcrumb</Text>
-		</DelayedSkeleton>
+	return (
+		<>
+			<DelayedSkeleton mb={'xs'}>
+				<Text>Loading breadcrumb</Text>
+			</DelayedSkeleton>
 
 			<Group justify={'space-between'} align={'center'} mb={'md'}>
 				<Stack gap={'xs'}>
@@ -31,7 +32,10 @@ export function GuildLoading(): JSX.Element {
 				</DelayedVisible>
 			</Group>
 
-		<DelayedVisible component={Title} order={2} mt={'lg'}><T k={'members'}/></DelayedVisible>
-		<DelayedSkeleton height={180}/>
-	</>;
+			<DelayedVisible<TitleProps> component={Title} order={2} mt={'lg'}>
+				<T k={'members'} />
+			</DelayedVisible>
+			<DelayedSkeleton height={180} />
+		</>
+	);
 }

@@ -54,7 +54,7 @@ function EventDeletion(props: Readonly<Pick<EventDetailsButtonsProps, 'id' | 'na
 	const {mutate, isPending} = useMutation<void, AxiosError>({
 		mutationFn: deleteEvent,
 		onSuccess: () => {
-			navigate(`/events/calendar${guildUrlPath}`);
+			void navigate(`/events/calendar${guildUrlPath}`);
 		},
 	});
 

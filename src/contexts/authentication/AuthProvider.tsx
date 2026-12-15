@@ -1,27 +1,20 @@
-import {createContext, JSX, PropsWithChildren, useContext, useEffect, useMemo, useState} from 'react';
+import {createContext, JSX, PropsWithChildren, useContext, useMemo} from 'react';
 import {DiscordUserDto} from './authenticationTypes';
 import useAuthenticationQuery from './useAuthenticationQuery';
 import {getBackendUrl} from '../../utils/urlHelper';
 
+function login() {
+	globalThis.location.href = `${getBackendUrl()}/login?redirectUrl=${globalThis.location.pathname}`;
+}
+
+function logout() {
+	globalThis.location.href = `${getBackendUrl()}/logout`;
+}
+
 export function AuthProvider(props: Readonly<PropsWithChildren>): JSX.Element {
-	const [user, setUser] = useState<AuthContextType['user']>();
+	const {user} = useAuthenticationQuery();
 
-	const {user: authenticatedUser} = useAuthenticationQuery();
-
-	useEffect(() => {
-			setUser(authenticatedUser);
-		}, [authenticatedUser],
-	);
-
-	const login = () => {
-		globalThis.location.href = `${getBackendUrl()}/login?redirectUrl=${globalThis.location.pathname}`;
-	};
-
-	const logout = () => {
-		globalThis.location.href = `${getBackendUrl()}/logout`;
-	};
-
-	const value = useMemo((): AuthContextType => ({user, login, logout}), [user, login, logout]);
+	const value = useMemo((): AuthContextType => ({user, login, logout}), [user]);
 	return <AuthContext.Provider value={value}>{props.children}</AuthContext.Provider>;
 }
 

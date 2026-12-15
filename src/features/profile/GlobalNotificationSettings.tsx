@@ -26,11 +26,11 @@ export function GlobalNotificationSettings(props: Readonly<GlobalNotificationSet
 	});
 
 	const queryClient = useQueryClient();
-	const postNotificationSettings = () => slotbotServerClient.put('/notifications/own', form.values.notificationSettings).then((res) => res.data);
-	const {
-		mutate,
-		isPending,
-	} = useMutation<UserOwnProfileDto['notificationSettings'], AxiosError>({
+	const postNotificationSettings = () =>
+		slotbotServerClient
+			.put<UserOwnProfileDto['notificationSettings']>('/notifications/own', form.values.notificationSettings)
+			.then((res) => res.data);
+	const {mutate, isPending} = useMutation<UserOwnProfileDto['notificationSettings'], AxiosError>({
 		mutationFn: postNotificationSettings,
 		onSuccess: (data) => {
 			const noOfNotifications = data.length;

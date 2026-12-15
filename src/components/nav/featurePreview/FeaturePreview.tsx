@@ -13,7 +13,7 @@ export function FeaturePreview(props: Readonly<FeaturePreviewProps>): JSX.Elemen
 	/*const featureQuery = useGetFeatureFlags();
 
 	const queryClient = useQueryClient();
-	const toggleFeatureFlag = (feature: MaybeFeatureFlag) => slotbotServerClient.post('/feature-flags', feature, {headers: {'Content-Type': 'text/plain'}})
+	const toggleFeatureFlag = (feature: MaybeFeatureFlag) => slotbotServerClient.post<boolean>('/feature-flags', feature, {headers: {'Content-Type': 'text/plain'}})
 		.then((res) => res.data);
 	const {mutate, isPending} = useMutation<boolean, AxiosError, MaybeFeatureFlag>({
 		mutationFn: toggleFeatureFlag,
@@ -85,6 +85,7 @@ type FeatureToggleProps = {
 	isPending: boolean;
 };
 
+// oxlint-disable-next-line no-unused-vars
 function FeatureToggle({feature, featureFlags, mutate, isPending}: Readonly<FeatureToggleProps>): JSX.Element {
 	return (
 		<Button size={'xs'} variant={'default'} loading={isPending} onClick={() => mutate(feature)}>

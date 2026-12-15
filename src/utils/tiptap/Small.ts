@@ -2,7 +2,7 @@ import {mergeAttributes, Node, textblockTypeInputRule} from '@tiptap/core';
 import {Paragraph} from '@tiptap/extension-paragraph';
 
 export interface SmallOptions {
-	HTMLAttributes: Record<string, any>,
+	HTMLAttributes: Record<string, unknown>;
 }
 
 declare module '@tiptap/core' {

@@ -41,9 +41,8 @@ export function CreateGuild(): JSX.Element {
 	});
 
 	const queryClient = useQueryClient();
-	const postGuild = (guild: GuildCreateDto) => slotbotServerClient
-		.post('guilds', guild)
-		.then((res) => res.data);
+	const postGuild = (guild: GuildCreateDto) =>
+		slotbotServerClient.post<GuildDetailsDto>('guilds', guild).then((res) => res.data);
 	const navigate = useNavigate();
 	const {mutate, isPending} = useMutation<GuildDetailsDto, AxiosError, GuildCreateDto>({
 		mutationFn: postGuild,

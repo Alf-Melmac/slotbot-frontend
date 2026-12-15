@@ -67,7 +67,8 @@ function RoleSelect(props: Readonly<RoleSelectType>): JSX.Element {
 	const {guildId} = useGuildPage();
 	const {t} = useLanguage();
 
-	const putGuildConfig = () => slotbotServerClient.put(`/guilds/${guildId}/config`, {[`${roleName}Role`]: role}).then((res) => res.data);
+	const putGuildConfig = () =>
+		slotbotServerClient.put<void>(`/guilds/${guildId}/config`, {[`${roleName}Role`]: role}).then((res) => res.data);
 	const {mutate} = useMutation<void, AxiosError>({
 		mutationFn: putGuildConfig,
 		onSuccess: () => {

@@ -17,8 +17,9 @@ import {useDisclosure} from '@mantine/hooks';
 export function GuildRequirementList(): JSX.Element {
 	const {guildId} = useGuildPage();
 
-	const getGuildRequirementLists = () => slotbotServerClient.get(`/requirement-list/${guildId}`).then(res => res.data);
-	const {data, isLoading} = useQuery<RequirementListDto[], Error>({
+	const getGuildRequirementLists = () =>
+		slotbotServerClient.get<RequirementListDto[]>(`/requirement-list/${guildId}`).then((res) => res.data);
+	const {data, isLoading} = useQuery({
 		queryKey: ['requirementLists', guildId],
 		queryFn: getGuildRequirementLists,
 	});

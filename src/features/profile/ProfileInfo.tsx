@@ -22,8 +22,9 @@ export function ProfileInfo(props: Readonly<ProfileInfoProps>): JSX.Element {
 
 	let ownProfileInfo;
 	if (ownProfile) {
-		const getOwnProfileInfo = () => slotbotServerClient.get('/user/own').then((res) => res.data);
-		const query = useQuery<UserOwnProfileDto, Error>({
+		const getOwnProfileInfo = () => slotbotServerClient.get<UserOwnProfileDto>('/user/own').then((res) => res.data);
+		// oxlint-disable-next-line react-hooks/rules-of-hooks You're either on your profile or not
+		const query = useQuery({
 			queryKey: ['ownProfile'],
 			queryFn: getOwnProfileInfo,
 		});

@@ -1,10 +1,10 @@
-import {JSX, useEffect, useRef, useState} from 'react';
+import {ComponentType, JSX, useEffect, useState} from 'react';
 import {ButtonProps, CardProps, StackProps, TitleProps} from '@mantine/core';
 import {DELAY} from './Delayed';
 
 type DelayedComponentProps = CardProps | TitleProps | ButtonProps | StackProps;
 type DelayedVisibleProps<ComponentProps extends DelayedComponentProps> = ComponentProps & {
-	component: any;
+	component: ComponentType<ComponentProps>;
 };
 
 /**
@@ -19,21 +19,23 @@ type DelayedVisibleProps<ComponentProps extends DelayedComponentProps> = Compone
  * </ul>
  * @see Delayed
  */
-export function DelayedVisible<ComponentProps extends DelayedComponentProps>(props: Readonly<DelayedVisibleProps<ComponentProps>>): JSX.Element {
-	const {component: DelayedComponent, ...componentProps} = props;
+export function DelayedVisible<ComponentProps extends DelayedComponentProps>(
+	props: Readonly<DelayedVisibleProps<ComponentProps>>
+): JSX.Element {
+	const {component, ...rest} = props;
+	// TypeScript can't narrow the rest of a generic intersection back to ComponentProps
+	const componentProps = rest as unknown as ComponentProps;
+	const DelayedComponent: ComponentType<ComponentProps> = component;
 
-	const eventCalendarWrapper = useRef<HTMLDivElement>(null);
 	const [visible, setVisible] = useState(false);
-	useEffect(() => {
-		eventCalendarWrapper.current?.style.setProperty('display', visible ? '' : 'none');
-	}, [visible, eventCalendarWrapper]);
 
 	useEffect(() => {
 		const timer = setTimeout(() => setVisible(true), DELAY);
 		return (): void => {
 			clearTimeout(timer);
 		};
-	}, [componentProps]);
+	}, []);
 
-	return <DelayedComponent ref={eventCalendarWrapper} {...componentProps}/>;
+	const visibilityProps: ComponentProps = {...componentProps, display: visible ? componentProps.display : 'none'};
+	return <DelayedComponent {...visibilityProps} />;
 }

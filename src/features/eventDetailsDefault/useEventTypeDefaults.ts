@@ -6,10 +6,16 @@ import {EventDetailDefaultDto} from './eventDetailsDefaultTypes';
 import {useGuildContext} from '../../contexts/guildcontext/GuildContext';
 import {useEventAction} from '../../contexts/event/action/EventActionContext';
 
-export function useEventTypeDefaultsForGuild(eventTypeId: EventTypeDto['id'], guildId: string, transformBooleanValues: boolean = false) {
-	const getEventTypeDefaults = () => slotbotServerClient.get(`/events/types/${guildId}/${eventTypeId}/defaults`)
-		.then((res) => res.data);
-	const query = useQuery<EventDetailDefaultDto[], Error>({
+export function useEventTypeDefaultsForGuild(
+	eventTypeId: EventTypeDto['id'],
+	guildId: string,
+	transformBooleanValues: boolean = false
+) {
+	const getEventTypeDefaults = () =>
+		slotbotServerClient
+			.get<EventDetailDefaultDto[]>(`/events/types/${guildId}/${eventTypeId}/defaults`)
+			.then((res) => res.data);
+	const query = useQuery({
 		queryKey: ['field-defaults', eventTypeId],
 		queryFn: getEventTypeDefaults,
 	});
@@ -23,15 +29,21 @@ export function useEventTypeDefaults(eventTypeId: EventTypeDto['id'] | undefined
 		return {defaultFields: undefined};
 	}
 
+	// oxlint-disable-next-line react-hooks/rules-of-hooks Need to change the page for this to change
 	const {ownerGuild} = useEventAction();
 	if (ownerGuild) {
+		// oxlint-disable-next-line react-hooks/rules-of-hooks Owner doesn't change
 		return useEventTypeDefaultsForGuild(eventTypeId, ownerGuild, true);
 	}
 
+	// oxlint-disable-next-line react-hooks/rules-of-hooks see above
 	const {guild} = useGuildContext();
-	const getEventTypeDefaults = () => slotbotServerClient.get(`/events/types/guild/${guild}/${eventTypeId}/defaults`)
-		.then((res) => res.data);
-	const query = useQuery<EventDetailDefaultDto[], Error>({
+	const getEventTypeDefaults = () =>
+		slotbotServerClient
+			.get<EventDetailDefaultDto[]>(`/events/types/guild/${guild}/${eventTypeId}/defaults`)
+			.then((res) => res.data);
+	// oxlint-disable-next-line react-hooks/rules-of-hooks see above
+	const query = useQuery({
 		queryKey: ['field-defaults-by-identifier', eventTypeId, guild],
 		queryFn: getEventTypeDefaults,
 	});

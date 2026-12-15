@@ -40,12 +40,12 @@ export function useEventSave() {
 		</>
 	);
 
-	const postEvent = () => slotbotServerClient.post(`/events${guildUrlPath}`, eventPost).then((res) => res.data);
+	const postEvent = () => slotbotServerClient.post<number>(`/events${guildUrlPath}`, eventPost).then((res) => res.data);
 	const navigate = useNavigate();
 	const {mutate} = useMutation<number, AxiosError>({
 		mutationFn: postEvent,
-		onSuccess: data => {
-			navigate(generatePath('/events/:eventId', {eventId: data.toString()}));
+		onSuccess: (data) => {
+			void navigate(generatePath('/events/:eventId', {eventId: data.toString()}));
 		},
 		onError: (error) => {
 			setPage(

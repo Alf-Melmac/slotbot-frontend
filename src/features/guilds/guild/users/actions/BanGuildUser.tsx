@@ -26,13 +26,14 @@ export function BanGuildUser(props: Readonly<GuildUserActionProps>): JSX.Element
 	});
 
 	const queryClient = useQueryClient();
-	const putGuildUserBan = (reason: string) => slotbotServerClient.put(`/guilds/${guildId}/users/${user.id}/ban`,
-		reason, {headers: {'Content-Type': 'text/plain'}}).then(voidFunction);
+	const putGuildUserBan = (reason: string) =>
+		slotbotServerClient
+			.put(`/guilds/${guildId}/users/${user.id}/ban`, reason, {headers: {'Content-Type': 'text/plain'}})
+			.then(voidFunction);
 	const {mutate} = useMutation<void, AxiosError, string>({
 		mutationFn: putGuildUserBan,
 		onSuccess: () => {
-			// noinspection JSIgnoredPromiseFromCall
-			queryClient.invalidateQueries({queryKey: ['guildUsers', guildId]});
+			void queryClient.invalidateQueries({queryKey: ['guildUsers', guildId]});
 			showNotification({
 				title: <T k={'guild.user.banned'} />,
 				message: <></>,

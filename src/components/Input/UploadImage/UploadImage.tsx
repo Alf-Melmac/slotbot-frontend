@@ -21,9 +21,12 @@ export function UploadImage(props: Readonly<UploadImageProps>): JSX.Element {
 
 	const {t} = useLanguage();
 
-	const postImageFile = () => slotbotServerClient.post('/files/uploadImage', formData, {
-		headers: {'Content-Type': 'multipart/form-data'},
-	}).then((res) => res.data);
+	const postImageFile = () =>
+		slotbotServerClient
+			.post<string>('/files/uploadImage', formData, {
+				headers: {'Content-Type': 'multipart/form-data'},
+			})
+			.then((res) => res.data);
 	const {mutate} = useMutation<string, AxiosError>({
 		mutationFn: postImageFile,
 		onMutate: () => {

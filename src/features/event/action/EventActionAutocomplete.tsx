@@ -6,6 +6,7 @@ import {InlineEditableAutocomplete} from '../../../components/Input/InlineEditab
 import {useEventTextChange} from './useEventUpdate';
 import {TextKey} from '../../../contexts/language/Language';
 import {useTranslationIfPresent} from '../../../utils/translationHelper';
+import {getFormFieldValue} from '../../../utils/formHelper';
 
 interface TranslatableAutocompleteProps extends AutocompleteProps {
 	label?: TextKey;
@@ -24,17 +25,24 @@ export function EventActionAutocomplete(props: Readonly<FormTextInputProps>): JS
 	const form = useFormContext(overrideFormContextEditMode ? true : undefined);
 	const formInputProps = form.getInputProps(formPath);
 
-	const [oldValue, setOldValue] = useState<string>(formInputProps.value || '');
-	const {mutate} = useEventTextChange(formPath, formInputProps.value, setOldValue);
+	const value = getFormFieldValue<string>(form, formPath);
+	const [oldValue, setOldValue] = useState(value || '');
+	const {mutate} = useEventTextChange(formPath, value, setOldValue);
 
 	const translatedInputProps = useTranslationIfPresent(inputProps, ['label', 'placeholder']);
-	return <>
-		{useEventAction().editMode ?
-			<InlineEditableAutocomplete {...translatedInputProps} position={'group'} {...formInputProps}
-										onSubmit={() => mutate()}
-										onCancel={() => form.setFieldValue(formPath, oldValue)}/>
-			:
-			<Autocomplete {...translatedInputProps} {...formInputProps}/>
-		}
-	</>;
+	return (
+		<>
+			{useEventAction().editMode ? (
+				<InlineEditableAutocomplete
+					{...translatedInputProps}
+					position={'group'}
+					{...formInputProps}
+					onSubmit={() => mutate()}
+					onCancel={() => form.setFieldValue(formPath, oldValue)}
+				/>
+			) : (
+				<Autocomplete {...translatedInputProps} {...formInputProps} />
+			)}
+		</>
+	);
 }

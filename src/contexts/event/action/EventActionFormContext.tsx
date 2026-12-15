@@ -76,5 +76,6 @@ export function EventWizardProvider(props: Readonly<PropsWithChildren<EventWizar
 }
 
 export function useFormContext(editMode = useEventAction().editMode): EventActionFormReturn {
+	// oxlint-disable-next-line react-hooks/rules-of-hooks edit mode doesn't change
 	return (editMode ? useEventEditFormContext() : useEventWizardFormContext()) as unknown as EventActionFormReturn;
 }

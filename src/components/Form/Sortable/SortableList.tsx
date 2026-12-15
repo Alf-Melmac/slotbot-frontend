@@ -14,6 +14,7 @@ import {useFormContext} from '../../../contexts/event/action/EventActionFormCont
 import {JSX, useState} from 'react';
 import {Box, Overlay, useMantineTheme} from '@mantine/core';
 import classes from './SortableList.module.css';
+import {getFormFieldValue} from '../../../utils/formHelper';
 
 /**
  * dnd-kit item
@@ -34,7 +35,7 @@ type SortableListProps<T extends BaseItem> = {
 export function SortableList<T extends BaseItem>(props: Readonly<SortableListProps<T>>): JSX.Element {
 	const {formPath, renderItem, onReorder, ...sortableItemProps} = props;
 	const form = useFormContext();
-	const formValues: T[] = form.getInputProps(formPath).value;
+	const formValues = getFormFieldValue<T[]>(form, formPath);
 
 	const sensors = useSensors(
 		useSensor(PointerSensor),

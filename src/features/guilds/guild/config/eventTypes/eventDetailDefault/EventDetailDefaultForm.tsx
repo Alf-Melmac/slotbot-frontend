@@ -74,9 +74,10 @@ function Form(props: Readonly<FormProps>): JSX.Element {
 
 	const {guildId} = useGuildPage();
 	const queryClient = useQueryClient();
-	const putEventTypeDefaults = (details: EventDetailDefaultPostDto[]) => slotbotServerClient
-		.put(`/events/types/${guildId}/${id}/defaults`, details)
-		.then((res) => res.data);
+	const putEventTypeDefaults = (details: EventDetailDefaultPostDto[]) =>
+		slotbotServerClient
+			.put<EventDetailDefaultDto[]>(`/events/types/${guildId}/${id}/defaults`, details)
+			.then((res) => res.data);
 	const {mutate, isPending} = useMutation<EventDetailDefaultDto[], AxiosError, EventDetailDefaultPostDto[]>({
 		mutationFn: putEventTypeDefaults,
 		onSuccess: (data) => {

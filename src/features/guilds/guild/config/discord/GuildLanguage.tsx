@@ -16,7 +16,8 @@ export function GuildLanguage(props: Readonly<GuildConfigDto>): JSX.Element {
 	const [selectedLanguage, setSelectedLanguage] = useState(language);
 	const [savedLanguage, setSavedLanguage] = useState(language);
 
-	const putGuildConfig = () => slotbotServerClient.put(`/guilds/${guildId}/config`, {language: selectedLanguage}).then((res) => res.data);
+	const putGuildConfig = () =>
+		slotbotServerClient.put<void>(`/guilds/${guildId}/config`, {language: selectedLanguage}).then((res) => res.data);
 	const {mutate} = useMutation<void, AxiosError>({
 		mutationFn: putGuildConfig,
 		onSuccess: () => {

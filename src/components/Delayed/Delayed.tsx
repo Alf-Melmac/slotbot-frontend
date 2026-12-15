@@ -1,9 +1,9 @@
-import {JSX, useEffect, useState} from 'react';
+import {ComponentType, JSX, useEffect, useState} from 'react';
 import {LoadingOverlayProps, SkeletonProps} from '@mantine/core';
 
 type DelayedComponentProps = SkeletonProps | LoadingOverlayProps;
 type DelayedProps<ComponentProps extends DelayedComponentProps> = ComponentProps & {
-	component: any;
+	component: ComponentType<ComponentProps>;
 };
 
 /**
@@ -20,8 +20,13 @@ export const DELAY = 700;
  *     <li>{@link LoadingOverlayProps}</li>
  * </ul>
  */
-export function Delayed<ComponentProps extends DelayedComponentProps>(props: Readonly<DelayedProps<ComponentProps>>): JSX.Element {
-	const {component: DelayedComponent, ...componentProps} = props;
+export function Delayed<ComponentProps extends DelayedComponentProps>(
+	props: Readonly<DelayedProps<ComponentProps>>
+): JSX.Element {
+	const {component, ...rest} = props;
+	// TypeScript can't narrow the rest of a generic intersection back to ComponentProps
+	const componentProps = rest as unknown as ComponentProps;
+	const DelayedComponent: ComponentType<ComponentProps> = component;
 
 	const [visible, setVisible] = useState(false);
 
@@ -30,10 +35,10 @@ export function Delayed<ComponentProps extends DelayedComponentProps>(props: Rea
 		return (): void => {
 			clearTimeout(timer);
 		};
-	}, [componentProps]);
+	}, []);
 
 	if (visible) {
-		return <DelayedComponent {...componentProps}/>;
+		return <DelayedComponent {...componentProps} />;
 	}
 	return <></>;
 }

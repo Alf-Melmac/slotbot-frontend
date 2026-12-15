@@ -19,29 +19,35 @@ type ActionLogProps = {
 };
 
 export function ActionLog({eventId}: Readonly<ActionLogProps>): JSX.Element {
-	const getEventLogs = () => slotbotServerClient.get(`/action-logs/events/${eventId}`).then(res => res.data);
-	const {data, isLoading} = useQuery<ActionLogDto[], Error>({
+	const getEventLogs = () =>
+		slotbotServerClient.get<ActionLogDto[]>(`/action-logs/events/${eventId}`).then((res) => res.data);
+	const {data, isLoading} = useQuery({
 		queryKey: ['action-logs', eventId],
 		queryFn: getEventLogs,
 	});
 
 	if (isLoading) {
-		return <Stack gap={'xs'}>
-			{new Array(6).map((_, i) => <DelayedSkeleton h={28} key={i}/>)}
-		</Stack>;
+		return (
+			<Stack gap={'xs'}>
+				{Array.from({length: 6}, (_, i) => (
+					<DelayedSkeleton h={28} key={i} />
+				))}
+			</Stack>
+		);
 	}
 
-	let eventShown = false;
-	return <>
-		{data?.length === 0 && <Center><T k={'actionLog.empty'}/></Center>}
-		{data?.map((log, index) => {
-			const duration = dayjs.duration(log.timeGap);
-			const beforeEvent = duration.asSeconds() > 0;
-			let showEvent = false;
-			if (!eventShown) {
-				showEvent = beforeEvent && index > 0;
-				eventShown = beforeEvent;
-			}
+	const eventDividerIndex = data?.findIndex((log) => dayjs.duration(log.timeGap).asSeconds() > 0) ?? -1;
+	return (
+		<>
+			{data?.length === 0 && (
+				<Center>
+					<T k={'actionLog.empty'} />
+				</Center>
+			)}
+			{data?.map((log, index) => {
+				const duration = dayjs.duration(log.timeGap);
+				const beforeEvent = duration.asSeconds() > 0;
+				const showEvent = index > 0 && index === eventDividerIndex;
 
 				return (
 					<Fragment key={log.id}>

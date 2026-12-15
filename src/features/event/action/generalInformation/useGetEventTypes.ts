@@ -7,19 +7,24 @@ import {useEventAction} from '../../../../contexts/event/action/EventActionConte
 export function useGetEventTypes(): UseQueryResult<EventTypeDto[], Error> {
 	const {ownerGuild} = useEventAction();
 	if (ownerGuild) {
+		// oxlint-disable-next-line react-hooks/rules-of-hooks ownerGuild doesn't change
 		return useGetEventTypeForGuild(ownerGuild);
 	}
+	// oxlint-disable-next-line react-hooks/rules-of-hooks see above
 	const {guild} = useGuildContext();
-	const getEventTypes = () => slotbotServerClient.get(`/events/types/guild/${guild}`).then((res) => res.data);
-	return useQuery<EventTypeDto[], Error>({
+	const getEventTypes = () =>
+		slotbotServerClient.get<EventTypeDto[]>(`/events/types/guild/${guild}`).then((res) => res.data);
+	// oxlint-disable-next-line react-hooks/rules-of-hooks see above
+	return useQuery({
 		queryKey: ['eventTypesByIdentifier', guild],
 		queryFn: getEventTypes,
 	});
 }
 
 export function useGetEventTypeForGuild(guildId: string): UseQueryResult<EventTypeDto[], Error> {
-	const getEventTypes = () => slotbotServerClient.get(`/events/types/${guildId}`).then((res) => res.data);
-	return useQuery<EventTypeDto[], Error>({
+	const getEventTypes = () =>
+		slotbotServerClient.get<EventTypeDto[]>(`/events/types/${guildId}`).then((res) => res.data);
+	return useQuery({
 		queryKey: ['eventTypes', guildId],
 		queryFn: getEventTypes,
 	});

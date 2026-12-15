@@ -3,7 +3,7 @@ import {EventTypeDto} from '../../eventTypes';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faCircleExclamation} from '@fortawesome/free-solid-svg-icons';
 import {TEXT} from '../../../../utils/maxLength';
-import {JSX, useEffect, useState} from 'react';
+import {JSX} from 'react';
 import {UseQueryResult} from '@tanstack/react-query';
 import {useFormContext} from '../../../../contexts/event/action/EventActionFormContext';
 import {useEventAction} from '../../../../contexts/event/action/EventActionContext';
@@ -23,33 +23,29 @@ export function EventTypeInputs(props: Readonly<EventTypeInputsProps>): JSX.Elem
 	const eventTypes = query.data;
 	const form = useFormContext();
 
-	function setEventTypeColor(color: EventTypeDto['color']): void {
-		form.setFieldValue('eventType.color', color);
-	}
+	const findEventType = (name: string) => eventTypes?.find((eventType) => eventType.name === name);
+	const colorInputDisabled = !!findEventType(form.values.eventType.name);
 
-	const [colorInputDisabled, setColorInputDisabled] = useState(false);
-	useEffect(() => {
-		const existingEventType = eventTypes?.find(value => form.values.eventType.name === value.name);
+	form.watch('eventType.name', ({previousValue, value}) => {
+		const existingEventType = findEventType(value);
 		if (existingEventType) {
 			form.setFieldValue('eventType.id', existingEventType.id);
-			setEventTypeColor(existingEventType.color);
-			setColorInputDisabled(true);
+			form.setFieldValue('eventType.color', existingEventType.color);
 		} else {
-			// @ts-ignore Reset the id
+			// @ts-expect-error Reset the id
 			form.setFieldValue('eventType.id', undefined);
-			if (colorInputDisabled) {
-				setEventTypeColor(randomColor());
+			// Don't keep the color of the previously selected existing event type
+			if (findEventType(previousValue)) {
+				form.setFieldValue('eventType.color', randomColor());
 			}
-			setColorInputDisabled(false);
 		}
-	}, [form.values.eventType.name]);
+	});
 
-	const {mutate} = useEventUpdate({eventType: form.values.eventType},
-		result => {
-			form.setFieldValue('eventType', result.eventType);
-			// @ts-ignore
-			form.resetDirty(convertDtoToFormEvent(result));
-		});
+	const {mutate} = useEventUpdate({eventType: form.values.eventType}, (result) => {
+		form.setFieldValue('eventType', result.eventType);
+		// @ts-expect-error type is correct
+		form.resetDirty(convertDtoToFormEvent(result));
+	});
 
 	const {editMode} = useEventAction();
 	return (

@@ -6,10 +6,11 @@ import {DelayedVisible} from '../../../../components/Delayed/DelayedVisible';
 import classes from './GuildConfig.module.css';
 
 export function GuildConfigLoading(): JSX.Element {
-	return <>
-		<DelayedSkeleton mb={'xs'}>
-			<Text>Loading breadcrumb</Text>
-		</DelayedSkeleton>
+	return (
+		<>
+			<DelayedSkeleton mb={'xs'}>
+				<Text>Loading breadcrumb</Text>
+			</DelayedSkeleton>
 
 			<DelayedVisible component={Stack} gap={'lg'}>
 				<Box>
@@ -19,11 +20,12 @@ export function GuildConfigLoading(): JSX.Element {
 					<T k={'configuration.description'} />
 				</Box>
 
-			{new Array(3).map((_, i) => (
-				<ConfigItemLoading key={i}/>
-			))}
-		</DelayedVisible>
-	</>;
+				{Array.from({length: 3}, (_, i) => (
+					<ConfigItemLoading key={i} />
+				))}
+			</DelayedVisible>
+		</>
+	);
 }
 
 function ConfigItemLoading(): JSX.Element {

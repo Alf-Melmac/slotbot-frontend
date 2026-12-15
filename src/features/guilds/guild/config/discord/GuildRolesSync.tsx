@@ -22,9 +22,8 @@ export function GuildRolesSync({hasAdminRole}: Readonly<GuildRolesSyncProps>): J
 	const {mutate, isPending} = useMutation<void, AxiosError>({
 		mutationFn: putDiscordSync,
 		onSuccess: () => {
-			successNotification(<T k={'guild.config.roles.sync.submitted'}/>);
-			// noinspection JSIgnoredPromiseFromCall
-			queryClient.invalidateQueries({queryKey: ['guildUsers', guildId]});
+			successNotification(<T k={'guild.config.roles.sync.submitted'} />);
+			void queryClient.invalidateQueries({queryKey: ['guildUsers', guildId]});
 		},
 		onError: errorNotification,
 	});

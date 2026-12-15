@@ -17,8 +17,8 @@ import {LoadingRows} from '../../../../components/Table/LoadingRows';
 export function GuildBans(): JSX.Element {
 	const {guildId} = useGuildPage();
 
-	const getGuildBans = () => slotbotServerClient.get(`/guilds/${guildId}/bans`).then((res) => res.data);
-	const {data, isLoading} = useQuery<GuildBanDto[], Error>({
+	const getGuildBans = () => slotbotServerClient.get<GuildBanDto[]>(`/guilds/${guildId}/bans`).then((res) => res.data);
+	const {data, isLoading} = useQuery({
 		queryKey: ['guildBans', guildId],
 		queryFn: getGuildBans,
 	});

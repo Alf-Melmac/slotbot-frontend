@@ -25,7 +25,6 @@ import {CounterBadge} from '../../../../../../components/Form/CounterBadge';
 
 export function EventDetailDefaultFormTextField({form, index}: Readonly<EventDetailDefaultFormItemProps>): JSX.Element {
 	const formPath = `fields.${index}.text`;
-	const formInputProps = form.getInputProps(formPath);
 
 	const editor = useEditor({
 		extensions: [
@@ -44,7 +43,7 @@ export function EventDetailDefaultFormTextField({form, index}: Readonly<EventDet
 			DiscordMarkdownCharacterCount.configure({limit: EMBEDDABLE_VALUE}),
 		],
 		shouldRerenderOnTransaction: true,
-		content: formInputProps.defaultValue,
+		content: form.getValues().fields[index].text,
 		onUpdate: ({editor}) => {
 			form.setFieldValue(formPath, editor.getHTML(), {forceUpdate: false});
 
@@ -58,28 +57,40 @@ export function EventDetailDefaultFormTextField({form, index}: Readonly<EventDet
 		},
 	});
 
-	return <>
-		<Input.Wrapper label={<T k={'event.details.default.standard'}/>}
-					   key={form.key(formPath)} error={formInputProps.error}
-					   flex={1} classNames={{root: Input.classes.wrapper}}>
-			<RichTextEditor editor={editor} withCodeHighlightStyles={false} variant={'subtle'}
-							classNames={{content: classes.content}}>
-				{editor && <BubbleMenu editor={editor}>
-					<RichTextEditor.ControlsGroup>
-						<RichTextEditor.Bold/>
-						<RichTextEditor.Italic/>
-						<RichTextEditor.Underline/>
-						<RichTextEditor.Strikethrough/>
-						<RTEControlSmall/>
-						<RichTextEditor.Link/>
-					</RichTextEditor.ControlsGroup>
-				</BubbleMenu>}
-				<RichTextEditor.Content/>
-			</RichTextEditor>
-		</Input.Wrapper>
+	return (
+		<>
+			<Input.Wrapper
+				label={<T k={'event.details.default.standard'} />}
+				key={form.key(formPath)}
+				error={form.errors[formPath]}
+				flex={1}
+				classNames={{root: Input.classes.wrapper}}
+			>
+				<RichTextEditor
+					editor={editor}
+					withCodeHighlightStyles={false}
+					variant={'subtle'}
+					classNames={{content: classes.content}}
+				>
+					{editor && (
+						<BubbleMenu editor={editor}>
+							<RichTextEditor.ControlsGroup>
+								<RichTextEditor.Bold />
+								<RichTextEditor.Italic />
+								<RichTextEditor.Underline />
+								<RichTextEditor.Strikethrough />
+								<RTEControlSmall />
+								<RichTextEditor.Link />
+							</RichTextEditor.ControlsGroup>
+						</BubbleMenu>
+					)}
+					<RichTextEditor.Content />
+				</RichTextEditor>
+			</Input.Wrapper>
 
-		{editor?.isFocused &&
-			<CounterBadge currentValue={editor.storage.characterCount.characters()} maxValue={EMBEDDABLE_VALUE}/>
-		}
-	</>;
+			{editor?.isFocused && (
+				<CounterBadge currentValue={editor.storage.characterCount.characters()} maxValue={EMBEDDABLE_VALUE} />
+			)}
+		</>
+	);
 }

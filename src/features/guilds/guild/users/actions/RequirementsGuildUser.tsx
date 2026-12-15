@@ -17,9 +17,9 @@ export function RequirementsGuildUser(props: Readonly<GuildUserActionProps>): JS
 	const {user, guildId} = props;
 	const [opened, {open, close}] = useDisclosure(false);
 
-	const hasManagedRequirementLists = () => slotbotServerClient.get(`/requirement-list/guild/${guildId}`)
-		.then((res) => res.data);
-	const {data} = useQuery<boolean, Error>({
+	const hasManagedRequirementLists = () =>
+		slotbotServerClient.get<boolean>(`/requirement-list/guild/${guildId}`).then((res) => res.data);
+	const {data} = useQuery({
 		queryKey: ['hasManagedRequirementLists', guildId],
 		queryFn: hasManagedRequirementLists,
 	});
@@ -42,9 +42,11 @@ export function RequirementsGuildUser(props: Readonly<GuildUserActionProps>): JS
 }
 
 function RequirementsGuildUserModal({user, guildId}: Readonly<GuildUserActionProps>): JSX.Element {
-	const getManagedRequirementLists = () => slotbotServerClient.get(`/requirement-list/guild/${guildId}/user/${user.id}`)
-		.then((res) => res.data);
-	const {data, isLoading} = useQuery<ManagedRequirementListDto[], Error>({
+	const getManagedRequirementLists = () =>
+		slotbotServerClient
+			.get<ManagedRequirementListDto[]>(`/requirement-list/guild/${guildId}/user/${user.id}`)
+			.then((res) => res.data);
+	const {data, isLoading} = useQuery({
 		queryKey: ['managedRequirementLists', guildId, user.id],
 		queryFn: getManagedRequirementLists,
 	});

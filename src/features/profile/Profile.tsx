@@ -13,8 +13,8 @@ export default function Profile(): JSX.Element {
 	const {userId} = useParams<ProfilePageParams>();
 	if (!userId) throw new Error('Invalid state: User id required');
 
-	const getProfileInfo = () => slotbotServerClient.get(`/user/${userId}`).then((res) => res.data);
-	const query = useQuery<UserProfileDto, Error>({
+	const getProfileInfo = () => slotbotServerClient.get<UserProfileDto>(`/user/${userId}`).then((res) => res.data);
+	const query = useQuery({
 		queryKey: ['user', userId],
 		queryFn: getProfileInfo,
 	});

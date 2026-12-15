@@ -14,21 +14,21 @@ export function useSlotting(id: SlotTextProps['slot']['id']) {
 		onSuccess: (data: EventDetailsDto) => {
 			queryClient.setQueryData(['eventDetails', eventId.toString()], data);
 			setPendingSlotting(false);
-			// noinspection JSIgnoredPromiseFromCall
-			queryClient.invalidateQueries({queryKey: ['action-logs', eventId]});
+			void queryClient.invalidateQueries({queryKey: ['action-logs', eventId]});
 		},
 		onError: errorNotification,
 	};
-	const putSlotting = () => slotbotServerClient.put(`/events/slotting/${id}`).then((res) => res.data);
-	const {
-		mutate: mutateSlotting,
-		isPending: slottingLoading,
-	} = useMutation<EventDetailsDto, AxiosError>({mutationFn: putSlotting, ...mutationOptions});
-	const putUnslotting = () => slotbotServerClient.put(`/events/unslotting/${id}`).then((res) => res.data);
-	const {
-		mutate: mutateUnslotting,
-		isPending: unslottingLoading,
-	} = useMutation<EventDetailsDto, AxiosError>({mutationFn: putUnslotting, ...mutationOptions});
+	const putSlotting = () => slotbotServerClient.put<EventDetailsDto>(`/events/slotting/${id}`).then((res) => res.data);
+	const {mutate: mutateSlotting, isPending: slottingLoading} = useMutation<EventDetailsDto, AxiosError>({
+		mutationFn: putSlotting,
+		...mutationOptions,
+	});
+	const putUnslotting = () =>
+		slotbotServerClient.put<EventDetailsDto>(`/events/unslotting/${id}`).then((res) => res.data);
+	const {mutate: mutateUnslotting, isPending: unslottingLoading} = useMutation<EventDetailsDto, AxiosError>({
+		mutationFn: putUnslotting,
+		...mutationOptions,
+	});
 
 	useEffect(() => {
 		if (slottingLoading || unslottingLoading) {

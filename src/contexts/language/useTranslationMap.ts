@@ -6,7 +6,9 @@ type TranslationMap = Record<string, string>;
  * Returns the {@link TranslationMap} for the given {@link LanguageTag}
  */
 export function useTranslationMap(languageTag: LanguageTag): TranslationMap {
-	const translationFiles = import.meta.glob('../../assets/locales/*/translation.json', {eager: true});
-	// @ts-ignore
-	return translationFiles[`../../assets/locales/${languageTag}/translation.json`].default;
+	const translationFiles = import.meta.glob<TranslationMap>('../../assets/locales/*/translation.json', {
+		eager: true,
+		import: 'default',
+	});
+	return translationFiles[`../../assets/locales/${languageTag}/translation.json`];
 }

@@ -12,7 +12,7 @@ type BreadcrumbItem = {
 	/**
 	 * item text
 	 */
-	title: JSX.Element | TextKey | string;
+	title: JSX.Element | TextKey;
 	/**
 	 * Already translated or static `title`
 	 * @default false
@@ -33,29 +33,30 @@ type BreadcrumbProps = {
 };
 
 export function Breadcrumb(props: Readonly<BreadcrumbProps>): JSX.Element {
-	const breadcrumbItems = props.items.map((item, index) => {
-		const {title, staticTitle = false, href, ellipsis} = item;
-		const text = (staticTitle || typeof title !== 'string') ? title : <T k={title}/>;
-
-		const ellipsisClassName = ellipsis ? utilsClasses.ellipsis : undefined;
-		return href ?
-			<AnchorLink to={href} className={ellipsisClassName} key={index}>
-				{index == 0 ?
-					<Group gap={4} wrap={'nowrap'}>
-						<FontAwesomeIcon icon={faCircleChevronLeft} className={classes.chevron} widthAuto/>
-						<Text className={ellipsisClassName}>{text}</Text>
-					</Group>
-					:
-					<Text className={ellipsisClassName}>{text}</Text>
-				}
-			</AnchorLink>
-			:
-			<Box key={index}>{text}</Box>;
-	});
-
 	return (
 		<Breadcrumbs mb={6}>
-			{breadcrumbItems}
+			{props.items.map((item, index) => {
+				const {title, staticTitle = false, href, ellipsis} = item;
+				const text = staticTitle || typeof title !== 'string' ? title : <T k={title} />;
+
+				const ellipsisClassName = ellipsis ? utilsClasses.ellipsis : undefined;
+				return href ? (
+					// oxlint-disable-next-line react/no-array-index-key breadcrumbs are static
+					<AnchorLink to={href} className={ellipsisClassName} key={index}>
+						{index == 0 ? (
+							<Group gap={4} wrap={'nowrap'}>
+								<FontAwesomeIcon icon={faCircleChevronLeft} className={classes.chevron} widthAuto />
+								<Text className={ellipsisClassName}>{text}</Text>
+							</Group>
+						) : (
+							<Text className={ellipsisClassName}>{text}</Text>
+						)}
+					</AnchorLink>
+				) : (
+					// oxlint-disable-next-line react/no-array-index-key breadcrumbs are static
+					<Box key={index}>{text}</Box>
+				);
+			})}
 		</Breadcrumbs>
 	);
 }

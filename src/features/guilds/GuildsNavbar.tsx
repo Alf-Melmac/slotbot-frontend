@@ -29,8 +29,8 @@ export function GuildsNavbar(props: Readonly<GuildsNavbarProps>): JSX.Element {
 			return {
 				id: guild.id,
 				label: guild.groupIdentifier,
-				leftSection: <Avatar src={guild.emojiUrl}/>,
-				onClick: () => navigate(`/guilds/${guild.id}`),
+				leftSection: <Avatar src={guild.emojiUrl} />,
+				onClick: () => void navigate(`/guilds/${guild.id}`),
 			} satisfies SpotlightActionData;
 		});
 

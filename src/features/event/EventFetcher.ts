@@ -31,8 +31,9 @@ type EventDetailResult = (
 	Pick<UseQueryResult<EventDetailsDto, Error>, 'isLoading' | 'error'>;
 
 export function useFetchEventDetails(eventId: string): EventDetailResult {
-	const getEventDetails = () => slotbotServerClient.get(`/events/${eventId}/details`).then((res) => res.data);
-	const query = useQuery<EventDetailsDto, Error>({
+	const getEventDetails = () =>
+		slotbotServerClient.get<EventDetailsDto>(`/events/${eventId}/details`).then((res) => res.data);
+	const query = useQuery({
 		queryKey: ['eventDetails', eventId],
 		queryFn: getEventDetails,
 	});
@@ -50,12 +51,13 @@ type EventForEdit = {
 } & Pick<UseQueryResult<EventEditDto, Error>, 'isLoading' | 'error'>;
 
 export function useFetchEventForEdit(eventId: string): EventForEdit {
-	const getEventForEdit = () => slotbotServerClient.get(`/events/${eventId}/edit`).then((res) => res.data);
-	const query = useQuery<EventEditDto, Error>({
+	const getEventForEdit = () =>
+		slotbotServerClient.get<EventEditDto>(`/events/${eventId}/edit`).then((res) => res.data);
+	const query = useQuery({
 		queryKey: ['eventForEdit', eventId],
 		queryFn: getEventForEdit,
 	});
-	let event = query.data;
+	const event = query.data;
 
 	return {event, isLoading: query.isLoading, error: query.error};
 }

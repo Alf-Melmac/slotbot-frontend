@@ -21,6 +21,7 @@ import {Small} from '../../../../utils/tiptap/Small';
 import {HardBreak} from '@tiptap/extension-hard-break';
 import {RTEControlSmall} from '../../../../utils/tiptap/RTEControlSmall';
 import {useCharacterCountCache} from '../../../../contexts/event/action/CharacterCountCacheContext';
+import {getFormFieldValue} from '../../../../utils/formHelper';
 
 type EventDetailsInfoInputProps = {
 	placeholder: TextKey;
@@ -36,12 +37,11 @@ type EventDetailsInfoProps = {
 };
 
 export function EventDetailsInfo({
-									 inputProps: {placeholder, maxLength, flex},
-									 formPath,
-									 overrideFormContextEditMode = false,
-								 }: Readonly<EventDetailsInfoProps>): JSX.Element {
+	inputProps: {placeholder, maxLength, flex},
+	formPath,
+	overrideFormContextEditMode = false,
+}: Readonly<EventDetailsInfoProps>): JSX.Element {
 	const form = useFormContext(overrideFormContextEditMode ? true : undefined);
-	const formInputProps = form.getInputProps(formPath);
 	const {setCharacterCount} = useCharacterCountCache();
 
 	const {t} = useLanguage();
@@ -63,7 +63,7 @@ export function EventDetailsInfo({
 			DiscordMarkdownCharacterCount.configure({limit: maxLength}),
 		],
 		shouldRerenderOnTransaction: true,
-		content: formInputProps.value,
+		content: getFormFieldValue<string>(form, formPath),
 		onCreate: ({editor}) => {
 			// Initialize cache
 			setCharacterCount(formPath, editor.storage.characterCount.characters());
@@ -76,26 +76,34 @@ export function EventDetailsInfo({
 		},
 	});
 
-	return <>
-		<Input.Wrapper flex={flex} error={formInputProps.error} classNames={{root: Input.classes.wrapper}}>
-			<RichTextEditor editor={editor} withCodeHighlightStyles={false} variant={'subtle'}
-							classNames={{content: classes.content}}>
-				{editor && <BubbleMenu editor={editor}>
-					<RichTextEditor.ControlsGroup>
-						<RichTextEditor.Bold/>
-						<RichTextEditor.Italic/>
-						<RichTextEditor.Underline/>
-						<RichTextEditor.Strikethrough/>
-						<RTEControlSmall/>
-						<RichTextEditor.Link/>
-					</RichTextEditor.ControlsGroup>
-				</BubbleMenu>}
-				<RichTextEditor.Content/>
-			</RichTextEditor>
-		</Input.Wrapper>
+	return (
+		<>
+			<Input.Wrapper flex={flex} error={form.errors[formPath]} classNames={{root: Input.classes.wrapper}}>
+				<RichTextEditor
+					editor={editor}
+					withCodeHighlightStyles={false}
+					variant={'subtle'}
+					classNames={{content: classes.content}}
+				>
+					{editor && (
+						<BubbleMenu editor={editor}>
+							<RichTextEditor.ControlsGroup>
+								<RichTextEditor.Bold />
+								<RichTextEditor.Italic />
+								<RichTextEditor.Underline />
+								<RichTextEditor.Strikethrough />
+								<RTEControlSmall />
+								<RichTextEditor.Link />
+							</RichTextEditor.ControlsGroup>
+						</BubbleMenu>
+					)}
+					<RichTextEditor.Content />
+				</RichTextEditor>
+			</Input.Wrapper>
 
-		{editor?.isFocused &&
-			<CounterBadge currentValue={editor.storage.characterCount.characters()} maxValue={maxLength}/>
-		}
-	</>;
+			{editor?.isFocused && (
+				<CounterBadge currentValue={editor.storage.characterCount.characters()} maxValue={maxLength} />
+			)}
+		</>
+	);
 }

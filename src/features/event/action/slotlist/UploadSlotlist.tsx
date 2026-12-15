@@ -48,7 +48,10 @@ function SqmDropzone(props: Readonly<SqmDropzoneProps>): JSX.Element {
 	const {t} = useLanguage();
 
 	const form = useFormContext();
-	const postSlotlist = () => slotbotServerClient.post('/files/uploadSqm', formData, {headers: {'Content-Type': 'multipart/form-data'}}).then((res) => res.data);
+	const postSlotlist = () =>
+		slotbotServerClient
+			.post<SquadDto[]>('/files/uploadSqm', formData, {headers: {'Content-Type': 'multipart/form-data'}})
+			.then((res) => res.data);
 	const {mutate} = useMutation<SquadDto[], AxiosError>({
 		mutationFn: postSlotlist,
 		onMutate: () => {
@@ -71,7 +74,7 @@ function SqmDropzone(props: Readonly<SqmDropzoneProps>): JSX.Element {
 					}
 				}
 			}
-			// @ts-ignore These can no longer be existing slots for editing. Therefore, the "new squad"-type can be forced
+			// @ts-expect-error These can no longer be existing slots for editing. Therefore, the "new squad"-type can be forced
 			form.setFieldValue('squadList', squadList);
 			props.closeModal();
 		},

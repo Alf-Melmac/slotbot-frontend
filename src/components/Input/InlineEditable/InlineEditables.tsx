@@ -12,16 +12,25 @@ type InlineEditableTextProps = PartialBy<
 >;
 
 export function InlineEditableText(props: Readonly<InlineEditableTextProps>): JSX.Element {
-	return <InlineEditable viewModeComponent={TextInput}
-						   editModeComponent={TextInput} editModeMaxLengthComponent={TextInputMaxLength}
-						   {...props}/>;
+	return (
+		<InlineEditable<TextInputProps>
+			viewModeComponent={TextInput}
+			editModeComponent={TextInput}
+			editModeMaxLengthComponent={TextInputMaxLength}
+			{...props}
+		/>
+	);
 }
 
 export function InlineEditableTextAndUpload(props: Readonly<InlineEditableTextProps>): JSX.Element {
-	return <InlineEditable viewModeComponent={TextInput}
-						   editModeComponent={TextInputAndUpload}
-						   editModeMaxLengthComponent={TextInputAndUploadMaxLength}
-						   {...props}/>;
+	return (
+		<InlineEditable<TextInputProps>
+			viewModeComponent={TextInput}
+			editModeComponent={TextInputAndUpload}
+			editModeMaxLengthComponent={TextInputAndUploadMaxLength}
+			{...props}
+		/>
+	);
 }
 
 type InlineEditableAutocompleteProps = PartialBy<
@@ -30,5 +39,7 @@ type InlineEditableAutocompleteProps = PartialBy<
 >;
 
 export function InlineEditableAutocomplete(props: Readonly<InlineEditableAutocompleteProps>): JSX.Element {
-	return <InlineEditable viewModeComponent={Autocomplete} editModeComponent={Autocomplete} {...props}/>;
+	return (
+		<InlineEditable<AutocompleteProps> viewModeComponent={Autocomplete} editModeComponent={Autocomplete} {...props} />
+	);
 }

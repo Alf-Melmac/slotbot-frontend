@@ -45,8 +45,10 @@ export function HomeBlogItem(props: Readonly<HomeBlogItemProps>): JSX.Element {
 
 	const [editMode, setEditMode] = useState(false);
 	const queryClient = useQueryClient();
-	const updateBlogPost = (content: string) => slotbotServerClient.put(`/blog/${post.id}`, content, {headers: {'Content-Type': 'text/plain'}})
-		.then((res) => res.data);
+	const updateBlogPost = (content: string) =>
+		slotbotServerClient
+			.put<BlogPostDto>(`/blog/${post.id}`, content, {headers: {'Content-Type': 'text/plain'}})
+			.then((res) => res.data);
 	const {mutate, isPending} = useMutation<BlogPostDto, AxiosError, string>({
 		mutationFn: updateBlogPost,
 		onSuccess: (data) => {

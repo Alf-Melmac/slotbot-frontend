@@ -1,5 +1,5 @@
 import FullCalendar from '@fullcalendar/react';
-import {DayCellContentArg, EventContentArg} from '@fullcalendar/core';
+import {DayCellContentArg, EventContentArg, EventInput} from '@fullcalendar/core';
 import de from '@fullcalendar/core/locales/de';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import {Box, ColorSwatch, Flex, Text, Tooltip} from '@mantine/core';
@@ -70,43 +70,47 @@ export function EventCalendar(props: Readonly<EventCalendarProps>): JSX.Element 
 		);
 	};
 
-	return <FullCalendar
-		ref={calendarRef}
-		plugins={[dayGridPlugin, EventCalendarMobile]}
-		initialView={isMobile ? 'custom' : 'dayGridMonth'}
-		height={isMobile ? 'auto' : undefined}
-		locale={useIsGerman() ? de : undefined}
-		dayCellContent={DayCellContent}
-		events={(info, successCallback, failureCallback) => {
-			const start = dayjs(info.start.valueOf()).format();
-			const end = dayjs(info.end.valueOf()).format();
-			slotbotServerClient.get(`/events/calendar${guildUrlPath}`, {params: {start, end}})
-				.then((res) => {
-					const data = res.data;
-					for (const event of data) {
-						event.start = `${event.start}Z`;
-					}
-					successCallback(data);
-				})
-				.catch(failureCallback);
-		}}
-		eventTimeFormat={{
-			hour: '2-digit',
-			minute: '2-digit',
-		}}
-		nextDayThreshold={'01:00:00'}
-		eventContent={eventContent}
-		eventSourceSuccess={(_content, _response) => toggleVisible(false)}
-		eventSourceFailure={(error) => {
-			showNotification({
-				title: 'Oops',
-				message: error.message,
-				color: 'red',
-				autoClose: false,
-			});
-			onFailure();
-		}}
-	/>;
+	return (
+		<FullCalendar
+			ref={calendarRef}
+			plugins={[dayGridPlugin, EventCalendarMobile]}
+			initialView={isMobile ? 'custom' : 'dayGridMonth'}
+			height={isMobile ? 'auto' : undefined}
+			locale={useIsGerman() ? de : undefined}
+			dayCellContent={DayCellContent}
+			events={(info, successCallback, failureCallback) => {
+				const start = dayjs(info.start.valueOf()).format();
+				const end = dayjs(info.end.valueOf()).format();
+				slotbotServerClient
+					.get<CalendarEventDto[]>(`/events/calendar${guildUrlPath}`, {params: {start, end}})
+					.then((res) => {
+						const data: EventInput[] = res.data as unknown as EventInput[];
+						for (const event of data) {
+							// oxlint-disable-next-line typescript/restrict-template-expressions this is a string
+							event.start = `${event.start}Z`;
+						}
+						successCallback(data);
+					})
+					.catch(failureCallback);
+			}}
+			eventTimeFormat={{
+				hour: '2-digit',
+				minute: '2-digit',
+			}}
+			nextDayThreshold={'01:00:00'}
+			eventContent={eventContent}
+			eventSourceSuccess={(_content, _response) => toggleVisible(false)}
+			eventSourceFailure={(error: Error) => {
+				showNotification({
+					title: 'Oops',
+					message: error.message,
+					color: 'red',
+					autoClose: false,
+				});
+				onFailure();
+			}}
+		/>
+	);
 }
 
 function DayCellContent(props: DayCellContentArg): JSX.Element | string {

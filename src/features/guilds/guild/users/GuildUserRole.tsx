@@ -44,9 +44,11 @@ export function GuildUserRole(props: Readonly<TableCellProps>): JSX.Element {
 	const {guildId, isAdmin} = useGuildPage();
 	const {user: currentUser} = useAuth();
 	const queryClient = useQueryClient();
-	const putRole = (newRole: string) => slotbotServerClient.put(`/guilds/${guildId}/users/${user.id}`, newRole,
-		{headers: {'Content-Type': 'text/plain'}}).then(voidFunction);
-	const {mutate, isPending, variables} = useMutation<void, AxiosError, string>({
+	const putRole = (newRole: RoleItem['value']) =>
+		slotbotServerClient
+			.put(`/guilds/${guildId}/users/${user.id}`, newRole, {headers: {'Content-Type': 'text/plain'}})
+			.then(voidFunction);
+	const {mutate, isPending, variables} = useMutation<void, AxiosError, RoleItem['value']>({
 		mutationFn: putRole,
 		onSuccess: (_, sentRole) => {
 			queryClient.setQueryData<InfiniteData<FrontendPageable<UserInGuildDto>>>(['guildUsers', guildId], (oldData) => {
@@ -54,7 +56,7 @@ export function GuildUserRole(props: Readonly<TableCellProps>): JSX.Element {
 					return oldData;
 				}
 
-				const newRole = sentRole ? sentRole as Role : null;
+				const newRole = sentRole || null;
 				return {
 					...oldData,
 					pages: oldData.pages.map((page) => ({
@@ -75,7 +77,7 @@ export function GuildUserRole(props: Readonly<TableCellProps>): JSX.Element {
 	// Show requested role while the request is running; otherwise role from cache
 	const displayedRole = isPending ? variables : roleValue;
 
-	function changeRole(newRole: string) {
+	function changeRole(newRole: RoleItem['value']) {
 		if (newRole !== displayedRole) {
 			mutate(newRole);
 		}

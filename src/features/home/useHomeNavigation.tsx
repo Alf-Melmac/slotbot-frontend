@@ -5,8 +5,8 @@ import {useQuery} from '@tanstack/react-query';
 export function useHomeNavigation(): boolean | null {
 	const {guild} = useGuildContext();
 
-	const getGuildAdvanced = () => slotbotServerClient.get(`/guilds/${guild}/advanced`).then((res) => res.data);
-	const {data, isLoading} = useQuery<boolean, Error>({
+	const getGuildAdvanced = () => slotbotServerClient.get<boolean>(`/guilds/${guild}/advanced`).then((res) => res.data);
+	const {data, isLoading} = useQuery({
 		queryKey: ['guildAdvanced', guild],
 		queryFn: getGuildAdvanced,
 		staleTime: 1000 * 60 * 60,

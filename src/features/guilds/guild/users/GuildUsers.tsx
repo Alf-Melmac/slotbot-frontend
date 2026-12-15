@@ -3,7 +3,7 @@ import {voidFunction} from '../../../../hooks/slotbotServerClient';
 import {useGetGuildUsers} from '../useGetGuild';
 import {MRT_ColumnDef, MRT_Row} from 'mantine-react-table-open';
 import {UserInGuildDto} from '../../guildTypes';
-import {JSX, lazy, ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {JSX, lazy, ReactNode, Suspense, useCallback, useEffect, useMemo, useRef} from 'react';
 import {useLanguage} from '../../../../contexts/language/Language';
 import {MRTable} from '../../../../components/Table/MRTable';
 import {GuildUserCell} from './GuildUser';
@@ -13,7 +13,9 @@ import {useGuildPage} from '../../../../contexts/guild/GuildPageContext';
 export type TableCellProps = {
 	renderedCellValue: ReactNode;
 	row: MRT_Row<UserInGuildDto>;
-}
+};
+
+const GuildUserActions = lazy(() => import('./actions/GuildUserActions'));
 
 export function GuildUsers(): JSX.Element {
 	const {guildId, isAdmin} = useGuildPage();
@@ -32,7 +34,6 @@ export function GuildUsers(): JSX.Element {
 			},
 		];
 		if (isAdmin) {
-			const GuildUserActions = lazy(() => import('./actions/GuildUserActions'));
 			columnsDef.push({
 				id: 'guild-user-action',
 				header: '',
@@ -46,38 +47,45 @@ export function GuildUsers(): JSX.Element {
 		return columnsDef;
 	}, [isAdmin]);
 
-	const [flatData, setFlatData] = useState<UserInGuildDto[]>([]);
-	useEffect(() => {
-		setFlatData(data?.pages.flatMap((page) => page.content) ?? []);
-	}, [data]);
+	const flatData = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data]);
 
-	const fetchMoreOnBottomReached = useCallback((containerRefElement: HTMLDivElement | null) => {
-		if (containerRefElement) {
-			const {scrollHeight, scrollTop, clientHeight} = containerRefElement;
-			//If there is more data, load it as soon as the user scrolls closer than 200px to the bottom of the table
-			if (scrollHeight - scrollTop - clientHeight < 200 && !isFetching && hasNextPage) {
-				// noinspection JSIgnoredPromiseFromCall
-				fetchNextPage();
+	const fetchMoreOnBottomReached = useCallback(
+		(containerRefElement: HTMLDivElement | null) => {
+			if (containerRefElement) {
+				const {scrollHeight, scrollTop, clientHeight} = containerRefElement;
+				//If there is more data, load it as soon as the user scrolls closer than 200px to the bottom of the table
+				if (scrollHeight - scrollTop - clientHeight < 200 && !isFetching && hasNextPage) {
+					void fetchNextPage();
+				}
 			}
-		}
-	}, [fetchNextPage, isFetching, hasNextPage]);
+		},
+		[fetchNextPage, isFetching, hasNextPage]
+	);
 
 	const tableContainerRef = useRef<HTMLDivElement>(null);
 	useEffect(() => {
 		fetchMoreOnBottomReached(tableContainerRef.current);
 	}, [fetchMoreOnBottomReached]); //Initial load
 
-	return <>
-		{isAdmin && false && //TODO Allow member addition via web interface
-            <AddButton label={'guild.user.add'} mb={'sm'} onClick={voidFunction} disabled/>}
+	return (
+		<>
+			{/*oxlint-disable-next-line no-constant-binary-expression TODO Allow member addition via web interface*/}
+			{isAdmin && //NOSONAR typescript:S6638 see above
+				false && ( //NOSONAR typescript:S6638 see above
+					<AddButton label={'guild.user.add'} mb={'sm'} onClick={voidFunction} disabled />
+				)}
 
-		<MRTable columns={columns} data={flatData}
-				 localization={{noRecordsToDisplay: t('guild.users.none')}}
-				 mantineTableContainerProps={{
-					 ref: tableContainerRef,
-					 style: {maxHeight: '550px'},
-					 onScroll: (event) => fetchMoreOnBottomReached(event.target as HTMLDivElement),
-				 }}
-				 state={{showProgressBars: isFetching, showSkeletons: isFetching && !isFetchingNextPage}}/>
-	</>;
+			<MRTable
+				columns={columns}
+				data={flatData}
+				localization={{noRecordsToDisplay: t('guild.users.none')}}
+				mantineTableContainerProps={{
+					ref: tableContainerRef,
+					style: {maxHeight: '550px'},
+					onScroll: (event) => fetchMoreOnBottomReached(event.target as HTMLDivElement),
+				}}
+				state={{showProgressBars: isFetching, showSkeletons: isFetching && !isFetchingNextPage}}
+			/>
+		</>
+	);
 }

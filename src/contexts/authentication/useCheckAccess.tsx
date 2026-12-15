@@ -15,9 +15,11 @@ export function useCheckAccess(authority?: ApplicationRoles, guildId?: string, e
 
 export function useCheckAccessQuery(authority?: ApplicationRoles, guildId?: string, eventId?: number) {
 	const {guildUrlPath} = useGuildContext();
-	const getAllowedToAccess = () => slotbotServerClient.get(`/authentication${guildUrlPath}/access/${authority}`, {params: {guildId, eventId}})
-		.then((res) => res.data);
-	const query = useQuery<boolean>({
+	const getAllowedToAccess = () =>
+		slotbotServerClient
+			.get<boolean>(`/authentication${guildUrlPath}/access/${authority}`, {params: {guildId, eventId}})
+			.then((res) => res.data);
+	const query = useQuery({
 		queryKey: ['authentication', 'allowedToAccess', guildUrlPath, authority, guildId, eventId],
 		queryFn: getAllowedToAccess,
 		enabled: !!authority,

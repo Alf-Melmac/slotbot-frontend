@@ -1,7 +1,6 @@
 import {useField} from '@mantine/form';
 import slotbotServerClient from '../../hooks/slotbotServerClient';
 import {useMutation, useQueryClient} from '@tanstack/react-query';
-import {AxiosError} from 'axios';
 import {UserOwnProfileDto} from './profileTypes';
 import {InlineEditableText} from '../../components/Input/InlineEditable/InlineEditables';
 import {errorNotification, successNotification} from '../../utils/notificationHelper';
@@ -19,15 +18,18 @@ export function ProfileSteamId(props: Readonly<ProfileSteamIdProps>): JSX.Elemen
 	const [savedSteamId, setSavedSteamId] = useState(steamId);
 	const field = useField({
 		initialValue: steamId,
-		validate: (value) => validate(!/^(\d{17})?$/.test(value), <T k={'validation.steamId'}/>),
+		validate: (value) => validate(!/^(\d{17})?$/.test(value), <T k={'validation.steamId'} />),
 		validateOnChange: true,
 	});
 
 	const queryClient = useQueryClient();
-	const postSteamId = () => slotbotServerClient.put(`/user/steamid/${field.getValue()}`, null, {
-		transformResponse: (body) => body, // Force string value instead of automatic number conversion
-	}).then((res) => res.data);
-	const {mutate} = useMutation<string, AxiosError>({
+	const postSteamId = () =>
+		slotbotServerClient
+			.put<string>(`/user/steamid/${field.getValue()}`, null, {
+				transformResponse: (body: string) => body, // Force string value instead of automatic number conversion
+			})
+			.then((res) => res.data);
+	const {mutate} = useMutation({
 		mutationFn: postSteamId,
 		onSuccess: (data) => {
 			setSavedSteamId(data);

@@ -3,8 +3,8 @@ import {useQuery} from '@tanstack/react-query';
 import {DiscordUserDto} from './authenticationTypes';
 
 export default function useAuthenticationQuery() {
-	const getAuth = () => slotbotServerClient.get('/authentication').then((res) => res.data);
-	const query = useQuery<DiscordUserDto, Error>({
+	const getAuth = () => slotbotServerClient.get<DiscordUserDto>('/authentication').then((res) => res.data);
+	const query = useQuery({
 		queryKey: ['authentication'],
 		queryFn: getAuth,
 	});

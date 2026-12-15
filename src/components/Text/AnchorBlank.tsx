@@ -9,6 +9,8 @@ type AnchorBlankProps = {
 export function AnchorBlank(props: Readonly<AnchorBlankProps>): JSX.Element {
 	const {href, children, ...anchorProps} = props;
 	return (
-		<Anchor href={href} {...anchorProps} target={'_blank'} rel={'noopener noreferrer'}>{props.children}</Anchor>
+		<Anchor href={href} {...anchorProps} target={'_blank'} rel={'noopener noreferrer'}>
+			{children}
+		</Anchor>
 	);
 }

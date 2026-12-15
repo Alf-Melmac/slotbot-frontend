@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, {AxiosError} from 'axios';
 import {getBackendUrl} from '../utils/urlHelper';
 
 const slotbotServerClient = axios.create({
@@ -17,7 +17,7 @@ slotbotServerClient.interceptors.response.use(
 		}
 		return response;
 	},
-	(error) => {
+	(error: AxiosError<{errorMessage?: string}>) => {
 		if (error.response) {
 			// The request was made and the server responded with a status code
 			// that falls out of the range of 2xx
@@ -29,9 +29,7 @@ slotbotServerClient.interceptors.response.use(
 			}
 			console.error(error.response.data);
 			console.error(error.response.headers);
-			return Promise.reject({
-				message: error.response.data.errorMessage,
-			});
+			return Promise.reject(new Error(error.response.data.errorMessage));
 		} else if (error.request) {
 			// The request was made but no response was received
 			// `error.request` is an instance of XMLHttpRequest in the browser and an instance of

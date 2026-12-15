@@ -1,7 +1,7 @@
-import {JSX, useCallback, useEffect, useRef, useState} from 'react';
+import {JSX, useCallback, useMemo, useRef} from 'react';
 import {HomeBlogItem} from './HomeBlogItem';
 import slotbotServerClient from '../../../hooks/slotbotServerClient';
-import {QueryFunction, QueryKey, useInfiniteQuery} from '@tanstack/react-query';
+import {useInfiniteQuery} from '@tanstack/react-query';
 import {BlogPostDto} from '../homeTypes';
 import {GeneralError} from '../../../components/error/GeneralError';
 import {FrontendPageable} from '../../../utils/pagination';
@@ -17,17 +17,11 @@ export function HomeBlog(): JSX.Element {
 	useDocumentTitle('Slotbot');
 	const {guildUrlPath} = useGuildContext();
 
-	const getBlogPosts: QueryFunction<FrontendPageable<BlogPostDto>, QueryKey, unknown> = ({pageParam}) => slotbotServerClient
-		.get(`/blog${guildUrlPath}?size=5&page=${pageParam}`)
-		.then((res) => res.data);
-	const {
-		data,
-		fetchNextPage,
-		hasNextPage,
-		isFetching,
-		isError,
-		error,
-	} = useInfiniteQuery<FrontendPageable<BlogPostDto>, Error>({
+	const getBlogPosts = ({pageParam}: {pageParam: number}) =>
+		slotbotServerClient
+			.get<FrontendPageable<BlogPostDto>>(`/blog${guildUrlPath}?size=5&page=${pageParam}`)
+			.then((res) => res.data);
+	const {data, fetchNextPage, hasNextPage, isFetching, isError, error} = useInfiniteQuery({
 		queryKey: ['blogPosts'],
 		queryFn: getBlogPosts,
 		initialPageParam: 0,
@@ -40,24 +34,23 @@ export function HomeBlog(): JSX.Element {
 		},
 	});
 
-	const [flatData, setFlatData] = useState<BlogPostDto[]>([]);
-	useEffect(() => {
-		setFlatData(data?.pages.flatMap((page) => page.content) ?? []);
-	}, [data]);
+	const flatData = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data?.pages]);
 
 	const observer = useRef<IntersectionObserver | null>(null);
-	const lastElementRef = useCallback((node: HTMLDivElement) => {
-		if (observer.current) observer.current.disconnect();
-		observer.current = new IntersectionObserver(([entry]) => {
-			if (entry.isIntersecting && !isFetching && hasNextPage) {
-				// noinspection JSIgnoredPromiseFromCall
-				fetchNextPage();
-			}
-		});
-		if (node) observer.current.observe(node);
-	}, [fetchNextPage, isFetching, hasNextPage]);
+	const lastElementRef = useCallback(
+		(node: HTMLDivElement) => {
+			if (observer.current) observer.current.disconnect();
+			observer.current = new IntersectionObserver(([entry]) => {
+				if (entry.isIntersecting && !isFetching && hasNextPage) {
+					void fetchNextPage();
+				}
+			});
+			if (node) observer.current.observe(node);
+		},
+		[fetchNextPage, isFetching, hasNextPage]
+	);
 
-	if (isError) return <GeneralError error={error}/>;
+	if (isError) return <GeneralError error={error} />;
 
 	return (
 		<>

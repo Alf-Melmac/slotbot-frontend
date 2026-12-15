@@ -4,17 +4,16 @@ import {TextareaProps, TextInputProps} from '@mantine/core';
 
 type InputProps = TextInputProps | TextareaProps;
 
-export function MaxLengthHelper(maxLength: number | undefined, value: string, props: InputProps): any {
+export function MaxLengthHelper<P extends InputProps>(maxLength: number | undefined, value: string, props: P): P {
 	const [showRightSection, setShowRightSection] = useState(false);
 	if (!maxLength) {
 		throw new Error('MaxLength is missing.');
 	}
 
-	// noinspection UnnecessaryLocalVariableJS Want to type the variable. Any is required for the usages
-	const ret: InputProps = {
+	return {
 		...props,
 		maxLength: maxLength,
-		rightSection: showRightSection ? <CounterBadge currentValue={value.length} maxValue={maxLength}/> : null,
+		rightSection: showRightSection ? <CounterBadge currentValue={value.length} maxValue={maxLength} /> : null,
 		rightSectionWidth: (maxLength || 0) < 1000 ? 60 : 81,
 		onFocus: (e: FocusEvent<HTMLInputElement> & FocusEvent<HTMLTextAreaElement>) => {
 			props.onFocus?.(e);
@@ -25,5 +24,4 @@ export function MaxLengthHelper(maxLength: number | undefined, value: string, pr
 			setShowRightSection(false);
 		},
 	};
-	return ret;
 }
