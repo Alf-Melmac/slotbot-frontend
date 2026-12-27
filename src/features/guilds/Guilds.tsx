@@ -1,5 +1,5 @@
 import {useTranslatedDocumentTitle} from '../../hooks/useDocumentTitle';
-import {Button, Card, SimpleGrid, Stack, Text, ThemeIcon, Title} from '@mantine/core';
+import {Button, Card, Indicator, SimpleGrid, Stack, Text, ThemeIcon, Title} from '@mantine/core';
 import {T} from '../../components/T';
 import {SearchControl} from './SearchControl';
 import {JSX, ReactNode} from 'react';
@@ -11,10 +11,13 @@ import {CreateGuild} from './creation/CreateGuild';
 import {useAuth} from '../../contexts/authentication/AuthProvider';
 import {IconDefinition} from '@fortawesome/fontawesome-svg-core';
 import {TextKey} from '../../contexts/language/Language';
+import {useRequireFeatureFlagSave} from '../featureFlag/useRequireFeatureFlag';
+import {FeatureFlag} from '../featureFlag/useGetFeatureFlags';
 
 export function Guilds(): JSX.Element {
 	useTranslatedDocumentTitle('documentTitle.guilds');
 	const {user, login} = useAuth();
+	const guildCreation = useRequireFeatureFlagSave(FeatureFlag.GUILD_CREATION, true, false);
 
 	return (
 		<Stack gap={'xl'} align={'center'} mt={'xl'}>
@@ -29,21 +32,29 @@ export function Guilds(): JSX.Element {
 
 			<SearchControl big />
 
-			<SimpleGrid cols={{base: 1, xs: 2}}>
-				<CreateGuildCard
-					icon={faPlus}
-					title={'guilds.create'}
-					description={user ? 'guilds.create.description' : 'guilds.create.anonymous.description'}
-					content={
-						user ? (
-							<CreateGuild />
-						) : (
-							<Button onClick={login} fullWidth leftSection={<FontAwesomeIcon icon={faArrowRightToBracket} />}>
-								<T k={'guilds.create.anonymous.button'} />
-							</Button>
-						)
-					}
-				/>
+			<SimpleGrid cols={guildCreation ? {base: 1, xs: 2} : 1}>
+				{/*
+				 * TODO Remove the GUILD_CREATION check when the preview is promoted to stable. Anonymous users have no
+				 * feature flags, so the login variant of this card stays hidden until then.
+				 */}
+				{guildCreation && (
+					<Indicator label={'Preview'} color={'pink'} size={'xs'}>
+						<CreateGuildCard
+							icon={faPlus}
+							title={'guilds.create'}
+							description={user ? 'guilds.create.description' : 'guilds.create.anonymous.description'}
+							content={
+								user ? (
+									<CreateGuild />
+								) : (
+									<Button onClick={login} fullWidth leftSection={<FontAwesomeIcon icon={faArrowRightToBracket} />}>
+										<T k={'guilds.create.anonymous.button'} />
+									</Button>
+								)
+							}
+						/>
+					</Indicator>
+				)}
 
 				<CreateGuildCard
 					icon={faDiscord}

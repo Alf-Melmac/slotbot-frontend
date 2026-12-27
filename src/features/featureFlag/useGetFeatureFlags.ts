@@ -14,7 +14,7 @@ export function useGetFeatureFlags() {
  * Not complete list of available feature flags
  */
 export enum FeatureFlag {
-	FEATURE_FLAG = 'FEATURE_FLAG',
+	GUILD_CREATION = 'GUILD_CREATION',
 }
 
 export type MaybeFeatureFlag = FeatureFlag | string;
