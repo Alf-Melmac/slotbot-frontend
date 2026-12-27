@@ -25,13 +25,13 @@ import {useGuildContext} from '../../contexts/guildcontext/GuildContext';
 
 export function NavMenu(): JSX.Element {
 	const {t} = useLanguage();
-	const [opened, {toggle}] = useDisclosure();
+	const [opened, {set: setOpened}] = useDisclosure();
 	const [showLanguageMenu, setShowLanguageMenu] = useState(false);
 
 	return (
-		<Menu opened={opened} onChange={toggle}>
+		<Menu opened={opened} onChange={setOpened}>
 			<Menu.Target>
-				<Burger opened={opened} onClick={toggle} aria-label={t('nav.menu.aria')} />
+				<Burger opened={opened} aria-label={t('nav.menu.aria')} />
 			</Menu.Target>
 			<Menu.Dropdown>
 				{showLanguageMenu ? (

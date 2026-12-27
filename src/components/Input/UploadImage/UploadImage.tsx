@@ -4,10 +4,9 @@ import slotbotServerClient from '../../../hooks/slotbotServerClient';
 import {useMutation} from '@tanstack/react-query';
 import {AxiosError} from 'axios';
 import {T} from '../../T';
-import {Dropzone, MIME_TYPES} from '@mantine/dropzone';
+import {Dropzone, ErrorCode, FileRejection, MIME_TYPES} from '@mantine/dropzone';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faFileCircleXmark, faFileImport, faImage} from '@fortawesome/free-solid-svg-icons';
-import {FileRejection} from 'react-dropzone';
 import {useLanguage} from '../../../contexts/language/Language';
 
 export type UploadImageProps = {
@@ -61,12 +60,12 @@ export function UploadImage(props: Readonly<UploadImageProps>): JSX.Element {
 	function onReject(fileRejections: FileRejection[]): void {
 		const fileRejectionMessages = fileRejections.flatMap((rejection) =>
 			rejection.errors.map((rejectionError) => {
-				switch (rejectionError.code) {
-					case 'file-invalid-type':
+				switch (rejectionError.code as ErrorCode) {
+					case ErrorCode.FileInvalidType:
 						return t('dropzone.error.fileInvalidType.image');
-					case 'file-too-large':
+					case ErrorCode.FileTooLarge:
 						return t('dropzone.error.fileTooLarge');
-					case 'too-many-files':
+					case ErrorCode.TooManyFiles:
 						return t('dropzone.error.tooManyFiles');
 					default:
 						return rejectionError.message;

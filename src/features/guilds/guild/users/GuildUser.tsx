@@ -11,6 +11,7 @@ export function GuildUserCell(props: Readonly<TableCellProps>): JSX.Element {
 export function GuildUser(props: Readonly<DiscordUserDto>) {
 	const {id, avatarUrl, name} = props;
 
+	/*TODO Check if this is https://mantine.dev/core/persona/*/
 	return (
 		<AnchorLink to={`/profile/${id}`}>
 			<Group gap={'sm'}>

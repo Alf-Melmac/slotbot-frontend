@@ -2,15 +2,15 @@ import {TableCellProps} from './GuildUsers';
 import {DefaultMantineColor} from '@mantine/core';
 import {JSX} from 'react';
 import {useGuildPage} from '../../../../contexts/guild/GuildPageContext';
-import {Role, UserInGuildDto} from '../../guildTypes';
+import {Role} from '../../guildTypes';
 import {TextKey, useLanguage} from '../../../../contexts/language/Language';
 import slotbotServerClient, {voidFunction} from '../../../../hooks/slotbotServerClient';
-import {InfiniteData, useMutation, useQueryClient} from '@tanstack/react-query';
+import {useMutation, useQueryClient} from '@tanstack/react-query';
 import {errorNotification, successNotification} from '../../../../utils/notificationHelper';
 import {AxiosError} from 'axios';
 import {GuildUserRoleSelect} from './GuildUserRoleSelect';
 import {GuildUserRoleSelected} from './GuildUserRoleSelected';
-import {FrontendPageable} from '../../../../utils/pagination';
+import {guildUsersQueryOptions} from '../useGetGuild';
 import {useAuth} from '../../../../contexts/authentication/AuthProvider';
 
 export type RoleItem = {
@@ -51,7 +51,7 @@ export function GuildUserRole(props: Readonly<TableCellProps>): JSX.Element {
 	const {mutate, isPending, variables} = useMutation<void, AxiosError, RoleItem['value']>({
 		mutationFn: putRole,
 		onSuccess: (_, sentRole) => {
-			queryClient.setQueryData<InfiniteData<FrontendPageable<UserInGuildDto>>>(['guildUsers', guildId], (oldData) => {
+			queryClient.setQueryData(guildUsersQueryOptions(guildId).queryKey, (oldData) => {
 				if (!oldData) {
 					return oldData;
 				}

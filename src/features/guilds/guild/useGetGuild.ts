@@ -1,4 +1,4 @@
-import {useInfiniteQuery, useQuery, UseQueryResult} from '@tanstack/react-query';
+import {infiniteQueryOptions, useInfiniteQuery, useQuery, UseQueryResult} from '@tanstack/react-query';
 import {GuildConfigDto, GuildDetailsDto, GuildDiscordIntegrationDto, UserInGuildDto} from '../guildTypes';
 import slotbotServerClient from '../../../hooks/slotbotServerClient';
 import {FrontendPageable} from '../../../utils/pagination';
@@ -29,12 +29,15 @@ export function useGetDiscordIntegration(guildId: string): UseQueryResult<GuildD
 	});
 }
 
-export function useGetGuildUsers(guildId: string) {
+/**
+ * Query options for the paginated users of a guild. Use the `queryKey` to read or update the cached pages type-safely.
+ */
+export function guildUsersQueryOptions(guildId: string) {
 	const getGuildUsers = ({pageParam}: {pageParam: number}) =>
 		slotbotServerClient
 			.get<FrontendPageable<UserInGuildDto>>(`/guilds/${guildId}/users?size=5&page=${pageParam}`)
 			.then((res) => res.data);
-	return useInfiniteQuery({
+	return infiniteQueryOptions({
 		queryKey: ['guildUsers', guildId],
 		queryFn: getGuildUsers,
 		initialPageParam: 0,
@@ -46,4 +49,8 @@ export function useGetGuildUsers(guildId: string) {
 			return undefined;
 		},
 	});
+}
+
+export function useGetGuildUsers(guildId: string) {
+	return useInfiniteQuery(guildUsersQueryOptions(guildId));
 }

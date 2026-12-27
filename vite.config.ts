@@ -1,8 +1,8 @@
-import {lazyPlugins, UserConfig} from 'vite-plus';
+import {defineConfig, lazyPlugins} from 'vite-plus';
 import react from '@vitejs/plugin-react';
 
 // https://vitejs.dev/config/
-export default {
+export default defineConfig({
 	staged: {
 		'*': 'vp check --fix',
 	},
@@ -288,5 +288,8 @@ export default {
 		open: true,
 		port: 3000,
 		host: true, //Disable host check during development
+		fs: {
+			strict: 'extended',
+		},
 	},
-} satisfies UserConfig;
+});
